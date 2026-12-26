@@ -6,14 +6,40 @@ const demo = [['english','اللغة الإنجليزية','#5fc3a0'],['geograph
   ['tawhid','التوحيد','#d98cae'],['hadith','الحديث','#d6b27e'],['fiqh','الفقه الشافعي','#7cc487'],['mirath','الميراث','#62c2bd']]
   .map(([k,title,color]) => ({title, color, cover:`assets/${k}.webp`}));
 
-const arabic = m => /Invalid login/i.test(m) ? 'البريد أو كلمة السر غلط.'
+const arabic = m => /saving new user/i.test(m) ? 'ما قدرناش نعمل الحساب. جرّب تاني بالرقم الجديد.'
+  : /Invalid login/i.test(m) ? 'البريد أو كلمة السر غلط.'
   : /already registered/i.test(m) ? 'البريد ده متسجل قبل كده، سجّل دخول.'
   : /not confirmed/i.test(m) ? 'أكّد بريدك الأول من الرسالة اللي وصلتك.'
   : /rate limit/i.test(m) ? 'محاولات كتير، استنى شوية وجرّب تاني.'
   : 'حصلت مشكلة. اتأكد من النت وجرّب تاني.';
 
+// كابتشا من عندنا: قاعدة البيانات بترسم الرقم وبتتأكد منه (supabase/8-captcha.sql)
+function captcha() {
+  const box = document.createElement('div');
+  box.className = 'captcha su'; box.hidden = true;
+  box.innerHTML = `<div class="cap-row"><svg class="cap-img" viewBox="0 0 200 60" role="img" aria-label="صورة فيها 5 أرقام"><path/></svg>
+<button type="button" aria-label="رقم جديد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button></div>
+<label class="field"><span class="sr">اكتب الرقم اللي فوق</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><input name="captcha" placeholder="اكتب الرقم اللي فوق" inputmode="numeric" autocomplete="off" maxlength="5" dir="ltr"></label>`;
+  document.querySelector('.pw').after(box);
+  const input = box.querySelector('input'), path = box.querySelector('path');
+  let id = null, turn = 0;
+  const load = async () => {
+    if (!db) return;
+    const mine = ++turn;
+    id = null; input.value = ''; path.setAttribute('d', '');
+    const { data, error } = await db.rpc('new_captcha');
+    if (mine !== turn) return;   // اتطلب رقم أحدث
+    if (error) return $('msg').textContent = 'الكابتشا ما حمّلتش. دوس على زرار التحديث.';
+    id = data.id; path.setAttribute('d', data.d);
+  };
+  box.querySelector('button').onclick = load;
+  const solve = async () => (await db.rpc('check_captcha', { p_id: id, p_answer: input.value })).data === true ? id : null;
+  return { load, solve };
+}
+
 async function authPage() {
   let signup = false;
+  const guard = captcha();
   if (db && (await db.auth.getSession()).data.session) return location.replace('library.html');
   document.querySelectorAll('[data-mode]').forEach(tab => tab.onclick = () => {
     signup = tab.dataset.mode === 'signup';
@@ -22,6 +48,7 @@ async function authPage() {
     document.querySelectorAll('.su').forEach(el => { el.hidden = !signup; el.querySelector('input').required = signup; });
     $('submit').textContent = signup ? 'إنشاء الحساب' : 'دخول';
     $('msg').textContent = '';
+    if (signup) guard.load();
   });
   if (location.search === '?signup') document.querySelector('[data-mode=signup]').click();
   $('form').onsubmit = async e => {
@@ -29,10 +56,17 @@ async function authPage() {
     if (!db) return location.assign('library.html');
     const { name, phone, email, password } = Object.fromEntries(new FormData(e.target));
     $('submit').disabled = true;
+    const captcha_id = signup ? await guard.solve() : undefined;
+    if (signup && !captcha_id) {
+      guard.load();
+      $('submit').disabled = false;
+      return $('msg').textContent = 'الرقم غلط. اكتب الرقم الجديد.';
+    }
     const { data, error } = signup
-      ? await db.auth.signUp({ email, password, options: { data: { full_name: name, phone } } })
+      ? await db.auth.signUp({ email, password, options: { data: { full_name: name, phone, captcha_id } } })
       : await db.auth.signInWithPassword({ email, password });
     $('submit').disabled = false;
+    if (error && signup) guard.load();
     if (error) $('msg').textContent = arabic(error.message);
     else if (data.session) location.replace('library.html');
     else $('msg').textContent = 'بعتنالك رسالة على بريدك، أكّد الحساب وبعدين سجّل دخول.';

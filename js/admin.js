@@ -56,11 +56,9 @@ const row = cells => {
 
 function bookRow(b) {
   const mine = opens.filter(o => o.book_id === b.id);   // الأحدث الأول
-  const file = el('input', '', { type: 'file', accept: 'application/pdf', title: 'ارفع أو غيّر ملف PDF' });
-  file.onchange = () => run(() => uploadPages(b.id, file.files[0]), 'اترفع الكتاب.');
   const name = el('div', '', { className: 'bname' });
   name.append(el('img', '', { src: b.cover, alt: '' }), el('b', b.title));
-  return row([name, b.pages || 'لسه مترفعش', mine.length, new Set(mine.map(o => o.user_id)).size, day(mine[0]?.created_at), file]);
+  return row([name, b.pages || 'لسه مترفعش', mine.length, new Set(mine.map(o => o.user_id)).size, day(mine[0]?.created_at), `بأداة التشفير، رقم ${b.id}`]);
 }
 
 function showStudents() {

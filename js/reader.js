@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const say = text => $('msg').textContent = text;
 const id = Number(new URLSearchParams(location.search).get('book'));
 const key = `page-${id}`;
-let total = 0, page = 1, zoom = 1, turn = 0;
+let total = 0, page = 1, zoom = 1, turn = 0, ver = 0;
 
 const sheets = [], files = new Map();
 let ratio = 600 / 848, measured = false;
@@ -16,6 +16,39 @@ function layout() {
   for (const s of sheets) { s.style.width = `${width}px`; s.style.aspectRatio = ratio; }
 }
 
+// مفتاح الكتاب من جدول book_keys: قاعدة البيانات بترجّعه للمفعّل بس، وما بيتحفظش على الجهاز
+let bookKey = null;
+async function loadKey() {
+  const { data } = await db.from('book_keys').select('key').eq('book_id', id).maybeSingle();
+  if (!data) return false;
+  const raw = Uint8Array.from(atob(data.key), c => c.charCodeAt(0));
+  bookKey = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  return true;
+}
+
+// ملف الصفحة: أول 12 بايت هما الـ IV والباقي الصورة المشفّرة
+async function decrypt(buffer) {
+  const iv = new Uint8Array(buffer, 0, 12), sealed = new Uint8Array(buffer, 12);
+  return new Blob([await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, bookKey, sealed)], { type: 'image/webp' });
+}
+
+// الصفحة المشفّرة بتيجي من فولدر الموقع وتتحفظ على الجهاز مشفّرة
+async function fetchPage(n) {
+  const url = `books/${id}/${n}.bin?v=${ver}`;
+  const store = await window.caches?.open('qimma-books').catch(() => null);
+  const hit = await store?.match(url);
+  if (hit) {
+    try { return await decrypt(await hit.arrayBuffer()); }
+    catch { await store.delete(url); }   // نسخة بايظة: نحمّلها من جديد
+  }
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(res.status);
+  const data = await res.arrayBuffer();
+  const image = await decrypt(data);   // ما نحفظش غير اللي اتفك فعلاً
+  store?.put(url, new Response(data)).catch(() => {});   // لو الجهاز مليان نكمّل عادي
+  return image;
+}
+
 // الصفحة بتتحمّل لما الطالب يقرب منها بس، علشان الباندويدث
 async function load(s) {
   if (!s.near || s.firstChild || s.busy) return;
@@ -24,9 +57,7 @@ async function load(s) {
   try {
     let data = files.get(n);
     if (!data) {
-      const res = await db.storage.from('pages').download(`${id}/${n}.jpg`);
-      if (res.error) throw res.error;
-      files.set(n, data = res.data);
+      files.set(n, data = await fetchPage(n));
     }
     const img = await createImageBitmap(data);
     const canvas = document.createElement('canvas');
@@ -124,7 +155,10 @@ addEventListener('resize', () => {
   document.documentElement.style.setProperty('--c', book.color);
   $('title').textContent = book.title;
   total = book.pages;
+  ver = book.ver || 0;
   if (!total) return say('الكتاب لسه مترفعش.');
+  if (!window.crypto?.subtle) return say('افتح الموقع بـ https علشان الكتاب يفتح.');
+  if (!await loadKey()) return say('الكتاب لسه مترفعش.');
   $('done').max = $('num').max = total;
   $('total').textContent = `من ${total}`;
   let saved = 1;

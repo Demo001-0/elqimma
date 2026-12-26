@@ -90,8 +90,7 @@
 لحظة…|One moment…
 الحسابات المفعّلة|Active accounts
 مرات فتح الكتب|Book opens
-ارفع أو غيّر ملف PDF|Upload or replace the PDF
-اترفع الكتاب.|Book uploaded.
+افتح الموقع بـ https علشان الكتاب يفتح.|Open the site over https to read this book.
 امسح|Delete
 اتمسح الكتاب.|Book deleted.
 مفعّل، إيقاف|Active. Deactivate
@@ -112,6 +111,12 @@
 لسه مفيش كتب، هتنزل قريب.|No books yet. They’re coming soon.
 اختار المادة من الرف، أو اسحب الكتاب.|Pick a subject from the shelf, or swipe the book.
 وضع المعاينة: اربط Supabase علشان الكتب تفتح.|Preview mode: connect Supabase to open books.
+صورة فيها 5 أرقام|Image with 5 digits
+رقم جديد|New number
+اكتب الرقم اللي فوق|Type the number above
+الرقم غلط. اكتب الرقم الجديد.|Wrong number. Type the new one.
+الكابتشا ما حمّلتش. دوس على زرار التحديث.|The captcha didn’t load. Press the refresh button.
+ما قدرناش نعمل الحساب. جرّب تاني بالرقم الجديد.|Couldn’t create the account. Try again with the new number.
 الكتاب لسه مترفعش.|This book hasn’t been uploaded yet.
 اكتب بريدك الأول.|Enter your email first.
 لو البريد متسجل، هتوصلك رسالة فيها رابط.|If the email is registered, you’ll get a link.
@@ -270,7 +275,7 @@
     [/^من (\d+)$/, (_, n) => `of ${n}`],
     [/^(.+) \((\d+) صفحة\)$/, (_, t, n) => `${word(t)} (${n} pages)`],
     [/^تمسح كتاب (.+)؟$/, (_, t) => `Delete the ${word(t)} book?`],
-    [/^بنرفع صفحة (\d+) من (\d+).*$/, (_, a, b) => `Uploading page ${a} of ${b}. Keep this page open.`],
+    [/^بأداة التشفير، رقم (\d+)$/, (_, n) => `Encryption tool, ID ${n}`],
     [/^(العملية ماتمتش|البيانات محمّلتش): (.*)$/, (_, k, m) => `${k === 'العملية ماتمتش' ? 'That didn’t work' : 'Data didn’t load'}: ${m}`],
     [/^بنفتح الكتاب…$/, () => 'Opening the book…']
   ];
