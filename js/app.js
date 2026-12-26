@@ -48,7 +48,7 @@ async function libraryPage() {
     const name = session.user.user_metadata.full_name;
     if (name) $('hello').textContent = `أهلاً يا ${name.split(' ')[0]}`;
     const { data: admin } = await db.rpc('is_admin');
-    if (admin) $('logout').insertAdjacentHTML('beforebegin', '<a href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>');
+    if (admin) $('logout').insertAdjacentHTML('beforebegin', '<a href="iluv1.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>');
     else {
       const { data: me } = await db.from('students').select('active').eq('id', session.user.id).maybeSingle();
       if (me && !me.active) return $('msg').textContent = 'حسابك موقوف. كلّم إدارة المنصة علشان تفعّله.';

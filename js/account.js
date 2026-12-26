@@ -11,7 +11,7 @@
   const { data: { session } } = await db.auth.getSession();
   if (!session) return location.replace('login.html');
   const user = session.user, uid = user.id;
-  db.rpc('is_admin').then(({ data }) => data && document.getElementById('logout').insertAdjacentHTML('beforebegin', '<a href="admin.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>'));
+  db.rpc('is_admin').then(({ data }) => data && document.getElementById('logout').insertAdjacentHTML('beforebegin', '<a href="iluv1.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>'));
   const [me, books, study, opens] = await Promise.all([
     db.from('students').select('*').eq('id', uid).maybeSingle(),
     db.from('books').select('*').order('id'),
