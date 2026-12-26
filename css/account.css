@@ -1,0 +1,16 @@
+#me{max-width:1000px;margin:auto;padding:24px 20px 60px}
+#me h2{font-size:1.25rem;margin:40px 0 12px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.face{display:grid;place-items:center;width:76px;height:76px;border-radius:50% 50% 16px 16px;background:linear-gradient(var(--logo-a),var(--logo-b));color:var(--on-gold);font-size:2rem;font-weight:800}
+.who p,.peak small,.note small,.days+p{color:var(--muted);font-size:.875rem}
+.sum{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:20px;padding:14px 0;border-block:1px solid var(--line)}
+.sum b{font-size:1.5rem;color:var(--gold);margin-inline-end:6px}
+.ridge{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:20px 6px}
+.peak{display:grid;justify-items:center;padding:8px 4px;background:none;border-color:transparent}
+.peak i{width:100%;height:110px;clip-path:polygon(0 100%,38% 28%,47% 40%,60% 0,100% 100%);background:linear-gradient(to top,var(--k) var(--p),var(--line) var(--p))}
+.peak[aria-pressed=true]{background:var(--surface);border-color:var(--k)}
+.panel,.note{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;margin-top:12px;color:var(--text);text-decoration:none}
+.note{border-inline-start:4px solid var(--k);border-radius:var(--r)}
+.panel a{display:inline-block;margin-top:8px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;max-width:460px}
+.days i{aspect-ratio:1;border-radius:4px;background:var(--line)}.days .on{background:var(--gold)}
