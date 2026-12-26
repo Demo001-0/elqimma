@@ -33,9 +33,9 @@
   const stat = (n, label) => h('span', '', h('b', '', String(n)), label);
   const link = (b, page) => `reader.html?book=${b.id}${page ? `&page=${page}` : ''}`;
   const panel = h('div', 'panel');
-  const ridge = h('div', 'ridge');
+  const covers = h('div', 'covers');
   const pick = (r, btn) => {
-    [...ridge.children].forEach(c => c.setAttribute('aria-pressed', c === btn));
+    [...covers.children].forEach(c => c.setAttribute('aria-pressed', c === btn));
     const a = h('a', 'link', r.s ? t('كمّل المذاكرة', 'Continue studying') : t('ابدأ المادة', 'Start this subject'));
     a.href = link(r.b);
     panel.replaceChildren(h('h3', '', r.b.title),
@@ -45,11 +45,13 @@
       ...(r.b.pages ? [a] : [h('p', '', t('الكتاب لسه مترفعش.', 'This book is not uploaded yet.'))]));
   };
   rows.forEach(r => {
-    const btn = h('button', 'peak', h('i', ''), h('b', '', r.b.title), h('small', '', `${r.pct}%`));
+    // الغلاف بيتلوّن من تحت لفوق على قد ما الطالب ذاكر
+    const img = () => Object.assign(document.createElement('img'), { src: r.b.cover, alt: '', loading: 'lazy' });
+    const btn = h('button', 'tome', h('span', 'jacket', img(), img()), h('b', '', r.b.title), h('small', '', `${r.pct}%`));
     btn.type = 'button';
     btn.style.setProperty('--k', r.b.color); btn.style.setProperty('--p', `${r.pct}%`);
     btn.onclick = () => pick(r, btn);
-    ridge.append(btn);
+    covers.append(btn);
   });
   const notes = rows.flatMap(r => r.notes.map(([page, text]) => {
     const a = h('a', 'note', h('small', '', `${r.b.title}، ${t('صفحة', 'page')} ${page}`), h('p', '', text || t('علامة من غير ملاحظة', 'Bookmark without a note')));
@@ -64,7 +66,7 @@
     h('div', 'sum', stat(rows.filter(r => r.s).length, t('مادة بدأتها', 'subjects started')),
       stat(notes.length, t('علامة وملاحظة', 'bookmarks and notes')),
       stat(last28.filter(d => days.has(d.toDateString())).length, t('يوم نشاط في آخر 4 أسابيع', 'active days in the last 4 weeks'))),
-    h('h2', '', t('طريقك لقمّة كل مادة', 'Your climb in each subject')), ridge, panel,
+    h('h2', '', t('تقدّمك في كل مادة', 'Your progress in each subject')), covers, panel,
     h('h2', '', t('أيام نشاطك', 'Your active days')),
     h('div', 'days', ...last28.map(d => { const i = h('i', days.has(d.toDateString()) ? 'on' : ''); i.title = date(d); return i; })),
     h('p', '', t('آخر 28 يوم', 'Last 28 days')),
@@ -72,5 +74,5 @@
     ...(notes.length ? notes : [h('p', '', t('حط علامة على أي صفحة وأنت بتذاكر، وهتلاقيها هنا.', 'Bookmark any page while studying and it will show up here.'))])
   );
   const start = Math.max(0, rows.findIndex(r => r.b.id === study.data[0]?.book_id));
-  if (rows.length) pick(rows[start], ridge.children[start]);
+  if (rows.length) pick(rows[start], covers.children[start]);
 })();

@@ -15,11 +15,9 @@
   // رف الكتب
   const slider = document.querySelector('.slider'), track = slider.querySelector('.track');
   const nav = make('div', { className: 'deck-nav' });
-  const dots = make('div', { className: 'deck-dots' });
-  dots.setAttribute('aria-hidden', 'true');
   const toggle = make('button', { type: 'button', textContent: 'اعرض كل الكتب مرة واحدة' });
   toggle.setAttribute('aria-pressed', false);
-  nav.append(dots, toggle);
+  nav.append(toggle);
   slider.after(nav);
 
   const cards = () => all('.track .card').filter(c => !c.hidden);
@@ -41,8 +39,6 @@
       if (dist < bestD) { bestD = dist; best = c; }
     });
     centered = best;
-    if (dots.children.length !== list.length) dots.replaceChildren(...list.map(() => make('i', {})));
-    [...dots.children].forEach((d, i) => d.classList.toggle('on', list[i] === best));
     if (inView && best) root.style.setProperty('--c', best.dataset.c);
   }
 

@@ -143,9 +143,6 @@ dialog.bsheet[open]{animation:sheet-up .34s cubic-bezier(.2,.8,.2,1)}
   .landing .slider .card h3{font-size:1.25rem;padding:14px 8px 0;opacity:calc(1 - var(--ad,0)*1.4)}
   .landing .slider .card span+span{opacity:calc(1 - var(--ad,0)*1.4);margin:0}
   .deck-nav{display:grid;justify-items:center;gap:14px}
-  .deck-dots{display:flex;justify-content:center;gap:5px;height:8px}
-  .deck-dots i{width:6px;height:6px;border-radius:9px;background:var(--line);transition:width .25s,background .25s}
-  .deck-dots i.on{width:22px;background:var(--c)}
   .deck-nav button{border-radius:99px;padding:8px 20px;font-size:.875rem;background:none}
   .landing .slider.all .track{grid-template-columns:1fr 1fr;gap:12px;justify-items:stretch;align-items:start}
   .landing .slider.all .group{grid-column:1/-1}
