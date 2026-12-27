@@ -31,7 +31,7 @@
   addEventListener('DOMContentLoaded', () => {
     // شريط المتصفح بلون الثيم
     let meta = document.querySelector('meta[name=theme-color]');
-    const color = () => meta && (meta.content = !document.body.classList.contains('login') && root.dataset.theme === 'light' ? '#faf7f0' : '#100d09');
+    const color = () => meta && (meta.content = !document.body.classList.contains('login') && root.dataset.theme === 'light' ? '#f3f7fc' : '#080c11');
     new MutationObserver(color).observe(root, { attributeFilter: ['data-theme'] });
     color();
 

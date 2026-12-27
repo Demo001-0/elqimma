@@ -87,7 +87,7 @@
   function finish() {
     if (!once(`done-${id}`)) return;
     const pop = make('dialog', { className: 'summit-pop' });
-    pop.innerHTML = '<svg viewBox="0 0 150 100" aria-hidden="true"><path fill="#d6b27e33" d="M0 100L52 38l20 20 22-28 56 70z"/><path fill="none" stroke="#d6b27e" stroke-width="3" d="M94 30V4"/><path fill="#d6b27e" d="M95 4l26 8-26 9z"/></svg>';
+    pop.innerHTML = '<svg viewBox="0 0 150 100" aria-hidden="true"><path style="fill:var(--kd6b27e);fill-opacity:.2" d="M0 100L52 38l20 20 22-28 56 70z"/><path fill="none" style="stroke:var(--kd6b27e)" stroke-width="3" d="M94 30V4"/><path style="fill:var(--kd6b27e)" d="M95 4l26 8-26 9z"/></svg>';
     const review = make('button', { type: 'button', className: 'gold', textContent: 'راجع علاماتك' });
     const back = make('a', { href: 'library.html', className: 'link', textContent: 'ارجع للمكتبة' });
     const stay = make('button', { type: 'button', textContent: 'كمّل هنا' });
