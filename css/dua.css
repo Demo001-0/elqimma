@@ -1,0 +1,10 @@
+.dua-pop>svg{width:64px;height:64px;margin:0 auto;fill:var(--gold);filter:drop-shadow(0 0 14px var(--gold))}
+.dua-pop p{margin:0 0 22px;font-family:'Amiri','Alexandria',serif;font-size:1.35rem;line-height:2.1}
+.dua-pop button.gold{width:100%;min-height:50px;font-weight:700;cursor:pointer}
+.dua-pop .toast{display:none}
+
+/* تذكير الصلاة على النبي: مكان اسم الكتاب لمدة ثواني */
+.reading header.reminding h1{display:none}
+.salah{padding:5px 14px;white-space:nowrap;font-size:.85rem;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid var(--gold);border-radius:99px;animation:salah-in .4s ease-out}
+.salah.floating{position:fixed;top:14px;left:14px;z-index:6}
+@keyframes salah-in{from{opacity:0;translate:0 -8px}}

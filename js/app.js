@@ -192,9 +192,11 @@ async function libraryPage() {
         record(b);
         location.assign(`reader.html?book=${b.id}`);
       };
+      card.querySelector('b').dataset.book = books.indexOf(b);
       $('cards').append(card);
     });
   });
+  dispatchEvent(new CustomEvent('library:ready', { detail: books }));
   addEventListener('pageshow', e => { if (e.persisted) show(current); book.classList.remove('opening'); $('open').disabled = false; });
 }
 

@@ -23,7 +23,7 @@
   const name = info.full_name || meta.full_name || user.email;
   const rows = books.data.map(b => {
     const s = study.data.find(x => x.book_id === b.id);
-    const notes = Object.entries(s?.marks || {}).filter(([k]) => k !== 'stop');
+    const notes = Object.entries(s?.marks || {}).filter(([k]) => /^\d+$/.test(k));
     const pct = s && b.pages ? Math.min(100, Math.round(s.page / b.pages * 100)) : 0;
     return { b, s, notes, pct, opened: (opens.data || []).filter(o => o.book_id === b.id).length };
   });

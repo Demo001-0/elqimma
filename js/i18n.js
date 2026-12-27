@@ -141,6 +141,24 @@
 12 كتابًا، اختر القسم واعرض موادك.|12 books. Pick your section.
 الكل|All
 علمي|Science
+دعاء المذاكرة|Study supplication
+آمين، ابدأ المذاكرة|Ameen, start studying
+تراجع عن آخر تظليل|Undo last highlight
+تغيير لون القلم|Change pen color
+قلم التظليل|Highlighter
+مؤقّت التركيز|Focus timer
+اسحب على الصفحة للتظليل. أغلق القلم لتتمكن من التمرير.|Drag to highlight. Turn the pen off to scroll.
+انتهت الاستراحة، هيا نتابع.|Break is over. Let’s continue.
+أحسنت! خذ استراحة 5 دقائق.|Well done! Take a 5-minute break.
+الصفحات المتبقية:|Pages left:
+صباح الخير|Good morning
+مساء الخير|Good evening
+تابع القراءة|Continue reading
+ابدأ من هنا|Start here
+تابع من هنا|Resume
+إنجازك الكلي|Overall progress
+اقتراح لك|Suggested for you
+صفحة|Page
 ماذا تدرس؟|What do you study?
 وما شعبتك؟|And your branch?
 ثانوي عام|General Secondary

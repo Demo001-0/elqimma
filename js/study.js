@@ -45,7 +45,7 @@ function studyShow() {
     el$('note').value = study.marks[page] || '';
     el$('note').placeholder = `ملاحظتك على صفحة ${page}`;
   }
-  el$('marks').replaceChildren(...Object.keys(study.marks).filter(k => k !== 'stop').map(Number).sort((a, b) => a - b).map(n => {
+  el$('marks').replaceChildren(...Object.keys(study.marks).filter(k => /^\d+$/.test(k)).map(Number).sort((a, b) => a - b).map(n => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = `صفحة ${n}${study.marks[n] ? `: ${study.marks[n].slice(0, 30)}` : ''}`;
