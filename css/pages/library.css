@@ -26,3 +26,15 @@ body.lib-v2 :is(#cards,#shelf){display:none!important}
 .list .lb-open{grid-template-columns:80px 1fr;align-items:center}.list .lb-fav{top:12px;inset-inline-end:12px}
 .lb-empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 
+
+/* الهاتف: كتاب واحد في الصف، الغلاف مالي الكارت والاسم تحته في النص */
+@media(max-width:600px){
+  .lb-grid:not(.list){grid-template-columns:minmax(0,1fr);gap:20px;width:100%;max-width:420px;margin-inline:auto}
+  .lb-grid:not(.list) .lb-card{overflow:hidden;border-radius:24px;box-shadow:0 10px 26px var(--shadow)}
+  .lb-grid:not(.list) .lb-open{gap:0;padding:0}
+  .lb-grid:not(.list) .lb-cover{aspect-ratio:600/848;border-radius:0}
+  .lb-grid:not(.list) .lb-meta{justify-items:center;gap:2px;padding:14px 12px 16px;text-align:center}
+  .lb-grid:not(.list) .lb-meta small:first-child,.lb-grid:not(.list) .lb-bar{display:none}
+  .lb-grid:not(.list) .lb-meta b{font-size:1.05rem;font-weight:500}
+  .lb-grid:not(.list) .lb-meta small{color:var(--text);font-size:1.05rem;font-weight:800}
+}

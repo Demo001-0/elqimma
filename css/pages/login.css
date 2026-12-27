@@ -113,3 +113,10 @@ body.login:not(.signing) .switch [data-mode=login],body.login.signing .switch [d
 @media(max-width:900px){
   [data-theme=light] .login-bg::after{background:linear-gradient(#f3f7fc99,#f3f7fc00 20%,#f3f7fce0 75%)}
 }
+
+/* اللايت مود: من غير صورة الخلفية الداكنة، خلفية فاتحة بس */
+[data-theme=light] .login-bg .full{display:none}
+[data-theme=light] .login-bg::after{background:radial-gradient(circle at 15% 20%,#2c5b901f,#0000 45%),radial-gradient(circle at 90% 90%,#2c5b9014,#0000 40%)}
+@media(max-width:900px){
+  :root[data-theme=light] .login .login-card{margin-top:12px}
+}

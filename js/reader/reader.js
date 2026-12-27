@@ -12,8 +12,9 @@ let ratio = 600 / 848, measured = false;
 function layout() {
   const view = $('view'), top = view.getBoundingClientRect().top + scrollY;
   const room = Math.max(240, innerHeight - top - document.querySelector('footer').offsetHeight - 28);
-  // الديسكتوب: صفحة عريضة وتكمّل بالسكرول. الموبايل والتابلت: الصفحة كاملة على الشاشة
-  const width = Math.min(view.clientWidth - 16, innerWidth >= 1024 ? 1000 : room * ratio) * zoom;
+  // الديسكتوب والموبايل بالعرض: صفحة عريضة وتكمّل بالسكرول. بالطول: الصفحة كاملة على الشاشة
+  const wide = innerWidth >= 1024 || innerWidth > innerHeight;   // والموبايل بالعرض كمان: الصفحة تملا الشاشة
+  const width = Math.min(view.clientWidth - 16, wide ? 1000 : room * ratio) * zoom;
   for (const s of sheets) { s.style.width = `${width}px`; s.style.aspectRatio = ratio; }
 }
 
@@ -144,7 +145,8 @@ addEventListener('resize', () => {
   if (innerWidth === lastWidth) return;   // شريط المتصفح في الهاتف ما ينططش الصفحة
   lastWidth = innerWidth;
   clearTimeout(timer);
-  timer = setTimeout(() => { const at = page; layout(); go(at); }, 200);
+  const at = page;   // نمسك رقم الصفحة قبل ما لفّة الشاشة تحرّك الاسكرول
+  timer = setTimeout(() => { layout(); go(at); }, 200);
 });
 
 (async () => {

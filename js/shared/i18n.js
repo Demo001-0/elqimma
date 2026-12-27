@@ -163,7 +163,7 @@
 مدارس التربية والتعليم|Ministry of Education schools
 المعاهد الأزهرية|Al-Azhar institutes
 علوم ومعامل|Sciences and labs
-آداب وإنسانيات|Arts and humanities
+آداب|Arts
 رجوع|Back
 تغيير|Change
 هذه هي موادك.|These are your subjects.

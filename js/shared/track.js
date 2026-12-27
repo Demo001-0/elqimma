@@ -41,7 +41,7 @@
       type = v;
       step(2, 'وما شعبتك؟',
         option('sci', names.sci, 'علوم ومعامل', 'M9 3h6M10 3v6l-5 10a1.5 1.5 0 0 0 1.4 2h11.2a1.5 1.5 0 0 0 1.4-2L14 9V3M7.5 15h9') +
-        option('art', names.art, 'آداب وإنسانيات', 'M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zm0 0v14'));
+        option('art', names.art, 'آداب', 'M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zm0 0v14'));
     };
     const save = branch => {
       try { localStorage.setItem('track', JSON.stringify({ type, branch })); } catch { return box.close(); }
