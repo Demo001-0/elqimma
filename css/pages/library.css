@@ -38,3 +38,12 @@ body.lib-v2 :is(#cards,#shelf){display:none!important}
   .lb-grid:not(.list) .lb-meta b{font-size:1.05rem;font-weight:500}
   .lb-grid:not(.list) .lb-meta small{color:var(--text);font-size:1.05rem;font-weight:800}
 }
+
+/* الهاتف: أدوات المكتبة في شبكة مترتبة بنفس الارتفاع */
+@media(max-width:600px){
+  .lb-tools,.lb-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lb-tools input{grid-column:1/-1;min-width:0}
+  .lb-tools :is(input,select,.lb-chip),.lb-chips .lb-chip{box-sizing:border-box;width:100%;min-width:0;height:46px;min-height:0;margin:0;padding-block:0;font-size:.875rem;text-align:center}
+  .lb-chips{overflow:visible}
+  .lb-chips .lb-chip:last-child:nth-child(odd){grid-column:1/-1}
+}

@@ -45,6 +45,10 @@ async function currentSession() {
   return null;
 }
 
+function visitingAsGuest() {
+  try { return !!sessionStorage.getItem('guest'); } catch { return true; }
+}
+
 async function authPage() {
   let signup = false;
   const guard = captcha();
@@ -86,6 +90,8 @@ async function libraryPage() {
   $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.replace('index.html'); };
   if (db) {
     preview = !await currentSession();
+    // فتح المكتبة من برّه من غير حساب (ولا داس «ادخل كزائر» دلوقتي): يبدأ من الصفحة الرئيسية
+    if (preview && !visitingAsGuest()) return location.replace('index.html');
     if (preview) {
       $('logout').lastChild.textContent = 'تسجيل الدخول';
       $('logout').onclick = () => location.assign('login.html');

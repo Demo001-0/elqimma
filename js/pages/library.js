@@ -32,7 +32,7 @@ addEventListener('library:ready', async ({ detail: books }) => {
   // البحث والفلترة والترتيب
   let filter = '', favs;
   try { favs = new Set(JSON.parse(read('favs')) || []); } catch { favs = new Set(); }
-  const search = Object.assign(el('input'), { type: 'search', placeholder: 'ابحث عن مادة (اضغط /)', ariaLabel: 'ابحث عن مادة' });
+  const search = Object.assign(el('input'), { type: 'search', placeholder: matchMedia('(pointer:fine)').matches ? 'ابحث عن مادة (اضغط /)' : 'ابحث عن مادة', ariaLabel: 'ابحث عن مادة' });
   const sort = el('select');
   sort.ariaLabel = 'الترتيب';
   [['', 'الترتيب الأصلي'], ['most', 'الأكثر إنجازًا'], ['least', 'الأقل إنجازًا'], ['name', 'الاسم']].forEach(([v, t]) => sort.append(new Option(t, v)));

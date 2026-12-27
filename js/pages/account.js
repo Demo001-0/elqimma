@@ -9,7 +9,11 @@
   const fail = () => main.replaceChildren(h('p', '', t('تعذّر تحميل حسابك. تأكد من اتصالك بالإنترنت وحدّث الصفحة.', 'Could not load your account. Check your connection and refresh.')));
   if (!db) return fail();
   const { data: { session } } = await db.auth.getSession();
-  if (!session) return location.replace('login.html');
+  if (!session) {
+    let guest;
+    try { guest = sessionStorage.getItem('guest'); } catch {}
+    return location.replace(guest ? 'login.html' : 'index.html');
+  }
   const user = session.user, uid = user.id;
   // الأدمن مكانه لوحة التحكم، إلا لو فتح «حسابي» من جواها
   if (location.hash !== '#me' && (await db.rpc('is_admin')).data === true) return location.replace('iluv1.html');

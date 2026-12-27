@@ -13,13 +13,16 @@
 
   all('.card').forEach(f => f.onpointerenter = f.onfocus = () => document.documentElement.style.setProperty('--c', f.dataset.c));
 
-  // الطالب اللي مسجّل قبل كده يروح لمكتبته على طول
+  // صاحب الحساب يدخل على حسابه على طول، والأدمن على لوحة التحكم. الجديد والزائر يشوفوا الصفحة الرئيسية
   if (SUPABASE_URL.startsWith('http')) {
-    supabase.createClient(SUPABASE_URL, SUPABASE_KEY).auth.getSession().then(({ data }) => {
-      // أي حساب مسجّل يفتح على «حسابي» (والأدمن بيتحوّل منها للوحة التحكم)
-      if (data.session && !data.session.user.is_anonymous && !location.hash) return location.replace('account.html');
-      if (data.session) all('.card, .avatar').forEach(a => a.href = 'library.html');
-      if (data.session) all('.join, header .link').forEach(a => { a.href = 'account.html'; a.textContent = 'ادخل إلى لوحتك'; });
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    db.auth.getSession().then(async ({ data: { session } }) => {
+      if (!session) return;
+      if (session.user.is_anonymous) return db.auth.signOut({ scope: 'local' });
+      // index.html#reviews: الطالب جاي من «حسابي» يكتب رأيه، فيفضل هنا
+      if (location.hash !== '#reviews') return location.replace((await db.rpc('is_admin')).data === true ? 'iluv1.html' : 'account.html');
+      all('.card, .avatar').forEach(a => a.href = 'library.html');
+      all('.join, header .link').forEach(a => { a.href = 'account.html'; a.textContent = 'ادخل إلى لوحتك'; });
     });
   }
 
