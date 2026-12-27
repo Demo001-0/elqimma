@@ -12,7 +12,8 @@ let ratio = 600 / 848, measured = false;
 function layout() {
   const view = $('view'), top = view.getBoundingClientRect().top + scrollY;
   const room = Math.max(240, innerHeight - top - document.querySelector('footer').offsetHeight - 28);
-  const width = Math.min(view.clientWidth - 16, room * ratio) * zoom;
+  // الديسكتوب: صفحة عريضة وتكمّل بالسكرول. الموبايل والتابلت: الصفحة كاملة على الشاشة
+  const width = Math.min(view.clientWidth - 16, innerWidth >= 1024 ? 1000 : room * ratio) * zoom;
   for (const s of sheets) { s.style.width = `${width}px`; s.style.aspectRatio = ratio; }
 }
 

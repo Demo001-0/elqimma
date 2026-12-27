@@ -138,7 +138,7 @@
 6 مواد|6 subjects
 طالب يشير إلى العنوان|Student pointing at the headline
 اختر مادتك وابدأ|Pick your subject and start
-13 كتابًا، اختر القسم واعرض موادك.|13 books. Pick your section.
+16 كتابًا، اختر القسم واعرض موادك.|16 books. Pick your section.
 الكل|All
 علمي|Science
 دعاء المذاكرة|Study supplication
@@ -175,7 +175,7 @@
 لغات|Languages
 السابق|Previous
 التالي|Next
-13 كتابًا|13 books
+16 كتابًا|16 books
 الصف الثالث الثانوي|Third secondary
 علمي وأدبي|Science and Arts
 ثانوي أزهري|Al-Azhar Secondary
@@ -187,6 +187,9 @@
 الفقه الشافعي|Shafi’i Fiqh
 الميراث|Inheritance Law
 النحو|Arabic Grammar
+الصرف|Arabic Morphology
+البلاغة|Arabic Rhetoric
+الأدب والنصوص|Literature and Texts
 أقسام دراسية|Study sections
 كتاب متاح|Books available
 كتب للثانوي الأزهري|Al-Azhar Secondary books

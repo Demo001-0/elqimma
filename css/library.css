@@ -1,4 +1,4 @@
-body.lib-v2 :is(#stage,#cards,#shelf){display:none!important}
+body.lib-v2 :is(#cards,#shelf){display:none!important}
 :root body.acc.lib-v2 section{max-width:none;width:100%;margin:0;padding:12px;box-sizing:border-box;perspective:none}
 .lb{display:grid;gap:16px;text-align:start;width:100%}
 .lb-hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:28px;border-radius:24px;color:#fff;background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--k) 75%,transparent),transparent 55%),linear-gradient(120deg,#0f1426,#2a2668)}
@@ -26,31 +26,3 @@ body.lib-v2 :is(#stage,#cards,#shelf){display:none!important}
 .list .lb-open{grid-template-columns:80px 1fr;align-items:center}.list .lb-fav{top:12px;inset-inline-end:12px}
 .lb-empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 
-/* ===== رحلة للقمّة ===== */
-.peak{--k:#2c5b90;--ink:color-mix(in srgb,var(--k) 55%,var(--text));display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:36px;padding:32px 36px 0;text-align:start;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:linear-gradient(to top left,color-mix(in srgb,var(--k) 22%,var(--surface)),var(--surface) 70%);transition:background .4s}
-.peak-book{margin-bottom:32px}
-.peak-book img{display:block;width:200px;aspect-ratio:600/848;object-fit:cover;border-radius:6px 16px 16px 6px;transform:rotate(4deg);box-shadow:0 24px 40px #0005;transition:rotate .35s}
-.peak:hover .peak-book img{rotate:-4deg}
-.peak-info{display:grid;justify-items:start;gap:6px;padding-bottom:24px}
-.peak-info h2{font-size:2.25rem;font-weight:800;margin:0}
-.peak-where{font-weight:700}.peak-left{color:var(--muted);min-height:1.8em}
-.peak-go{margin-top:10px}
-.peak-pick{display:flex;align-items:center;gap:8px;margin-top:16px}
-.peak-nav{direction:ltr;unicode-bidi:bidi-override;width:38px;height:38px;padding:0;font-size:1.25rem;line-height:1}
-.peak-dots{display:flex;flex-wrap:wrap}
-.peak-dots button{width:20px;height:24px;padding:0;border:0;background:radial-gradient(circle,var(--line) 5px,#0000 6px)}
-.peak-dots [aria-pressed=true]{background:radial-gradient(circle,var(--ink) 7px,#0000 8px)}
-.peak-map{align-self:end;direction:ltr}
-.peak-map svg{display:block;width:100%;overflow:visible}
-.peak-map .far{fill:color-mix(in srgb,var(--k) 18%,var(--surface))}
-.peak-map .near{fill:color-mix(in srgb,var(--k) 40%,var(--surface))}
-.peak-map .way{fill:none;stroke:var(--text);stroke-width:2.5;stroke-dasharray:2 8;stroke-linecap:round;opacity:.45}
-.peak-map .walked{fill:none;stroke:var(--text);stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .8s}
-.peak-map .flag{fill:var(--gold);stroke:var(--text);stroke-width:2.5;stroke-linejoin:round}
-.peak-map .me{fill:var(--surface);stroke:var(--text);stroke-width:5;transition:transform .8s}
-@media(max-width:900px){
-  .peak{grid-template-columns:auto minmax(0,1fr);gap:18px;padding:20px 18px 0}
-  .peak-book img{width:110px}.peak-info h2{font-size:1.5rem}
-  .peak-map{grid-column:1/-1}
-}
-@media(prefers-reduced-motion:reduce){.peak *{transition:none!important}}

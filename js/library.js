@@ -26,47 +26,8 @@ addEventListener('library:ready', async ({ detail: books }) => {
     document.getElementById('msg').textContent = card.querySelector('small').textContent;
   };
 
-  // الواجهة الرئيسية: كل مادة جبل، ومكانك على الطريق هو نسبة اللي ذاكرته
-  let now = Math.max(0, books.findIndex(b => b.id === lastId));
-  const hero = el('div', 'peak');
-  const cover = img('');
-  const heading = el('h2'), where = el('p', 'peak-where'), left = el('p', 'peak-left');
-  const go = btn('gold peak-go', '', () => open(now));
-  const climb = el('div', 'peak-map');
-  climb.innerHTML = `<svg viewBox="0 0 400 240" aria-hidden="true">
-    <path class="far" d="M0 240 80 120 130 170 215 80 300 180 345 135 400 205V240Z"/>
-    <path class="near" d="M0 240 60 200 105 210 200 34 262 128 295 112 400 240Z"/>
-    <path class="way" d="M385 232C300 225 215 228 190 205S260 170 245 150 165 140 175 112 225 80 200 34"/>
-    <path class="walked"/><path class="flag" d="M200 34V6l30 9-30 10"/><circle class="me" r="9"/></svg>`;
-  const way = climb.querySelector('.way'), walked = climb.querySelector('.walked'), me = climb.querySelector('.me');
-  const dots = el('div', 'peak-dots');
-  const show = i => {
-    now = (i + books.length) % books.length;
-    const b = books[now], p = done(now);
-    cover.src = b.cover; cover.alt = heading.textContent = b.title;
-    where.textContent = !b.pages ? 'لم يُرفع بعد' : page[now] ? `أنت عند صفحة ${page[now]} من ${b.pages}` : 'لسه في أول الطريق';
-    left.textContent = !b.pages ? '' : p === 100 ? 'وصلت للقمّة!' : `فاضل ${b.pages - Math.min(page[now], b.pages)} صفحة على القمّة`;
-    go.textContent = page[now] ? 'كمّل الطلوع' : 'ابدأ الطلوع';
-    hero.style.setProperty('--k', b.color || '#2c5b90');
-    hero.classList.toggle('top', p === 100);
-    [...dots.children].forEach((d, n) => d.setAttribute('aria-pressed', n === now));
-    requestAnimationFrame(() => {
-      const total = way.getTotalLength(), at = total * p / 100, pt = way.getPointAtLength(at);
-      walked.setAttribute('d', way.getAttribute('d'));
-      walked.style.strokeDasharray = `${at} ${total}`;
-      me.style.transform = `translate(${pt.x}px,${pt.y}px)`;
-    });
-  };
-  books.forEach((b, i) => {
-    const d = btn('', '', () => show(i));
-    d.ariaLabel = d.title = b.title;
-    dots.append(d);
-  });
-  const prev = btn('peak-nav', '›', () => show(now - 1)), next = btn('peak-nav', '‹', () => show(now + 1));
-  prev.ariaLabel = 'المادة السابقة'; next.ariaLabel = 'المادة التالية';
-  hero.append(el('div', 'peak-book', cover),
-    el('div', 'peak-info', heading, where, left, go, el('div', 'peak-pick', prev, dots, next)), climb);
-  show(now);
+  // الواجهة الرئيسية: الكتاب الكبير اللي app.js بيشغّله
+  const hero = document.getElementById('stage');
 
   // البحث والفلترة والترتيب
   let filter = '', favs;
@@ -117,5 +78,5 @@ addEventListener('library:ready', async ({ detail: books }) => {
   paint();
   document.body.classList.add('lib-v2');
   document.getElementById('msg').textContent = '';
-  document.getElementById('stage').before(el('div', 'lb', hero, el('div', 'lb-tools', search, sort, view), chips, grid));
+  document.getElementById('cards').before(el('div', 'lb', hero, el('div', 'lb-tools', search, sort, view), chips, grid));
 });
