@@ -40,7 +40,7 @@ function captcha() {
 async function authPage() {
   let signup = false;
   const guard = captcha();
-  if (db && (await db.auth.getSession()).data.session) return location.replace('library.html');
+  if (db && (await db.auth.getSession()).data.session) return goHome();
   document.querySelectorAll('[data-mode]').forEach(tab => tab.onclick = () => {
     signup = tab.dataset.mode === 'signup';
     document.body.classList.toggle('signing', signup);
@@ -68,7 +68,7 @@ async function authPage() {
     $('submit').disabled = false;
     if (error && signup) guard.load();
     if (error) $('msg').textContent = arabic(error.message);
-    else if (data.session) location.replace('library.html');
+    else if (data.session) goHome();
     else $('msg').textContent = 'أرسلنا رسالة إلى بريدك، أكّد الحساب ثم سجّل الدخول.';
   };
 }
@@ -210,3 +210,8 @@ if ($('forgot')) $('forgot').onclick = async () => {
   $('msg').textContent = error ? arabic(error.message) : 'إذا كان البريد مسجّلًا، فستصلك رسالة تحتوي على رابط.';
 };
 $('form') ? authPage() : libraryPage();
+
+// بعد الدخول: الأستاذ للوحة التحكم، والطالب للوحته
+async function goHome() {
+  location.replace((await db.rpc('is_admin')).data ? 'iluv1.html' : 'account.html');
+}

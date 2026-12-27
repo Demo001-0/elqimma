@@ -4,7 +4,7 @@ const say = text => $('msg').textContent = text;
 // textContent دايماً: أسامي الطلاب مدخلات من برّه
 const el = (tag, text = '', props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
 const ok = res => { if (res.error) throw res.error; return res; };
-let books = [], students = [], opens = [];
+let books = [], students = [], opens = [], reviews = [], noReviews = false, isAdmin = false;
 const day = v => v ? new Date(v).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'ar-EG') : '—';
 
 // Supabase بيرجّع ١٠٠٠ صف في المرة
@@ -30,13 +30,19 @@ function label(id) {
 }
 
 async function load() {
-  if (db) {
+  if (db && isAdmin) {
     [books, students, opens] = await Promise.all([
       all(() => db.from('books').select('*').order('id')),
       all(() => db.from('students').select('*').order('created_at', { ascending: false })),
       all(() => db.from('opens').select('user_id,book_id,created_at').order('id', { ascending: false }))
     ]);
   }
+  if (db && isAdmin) {
+    try { reviews = await all(() => db.from('reviews').select('*').order('created_at', { ascending: false })); noReviews = false; }
+    catch { noReviews = true; }
+  }
+  showReviews();
+  showWeek();
   $('stats').replaceChildren(...[['الطلاب', students.length], ['الحسابات المفعّلة', students.filter(s => s.active).length],
     ['الكتب', books.length], ['مرات فتح الكتب', opens.length]].map(([title, n]) => {
       const card = el('div', '', { className: 'stat' });
@@ -61,9 +67,40 @@ function bookRow(b) {
   return row([name, b.pages || 'لم يُرفع بعد', mine.length, new Set(mine.map(o => o.user_id)).size, day(mine[0]?.created_at), `بأداة التشفير، رقم ${b.id}`]);
 }
 
+function showReviews() {
+  $('pending').textContent = reviews.filter(r => r.status === 'pending').length || '';
+  const items = reviews.filter(r => r.status === $('rvFilter').value).map(r => {
+    const card = el('div', '', { className: 'rv-item' });
+    const action = (text, job, done, ask) => el('button', text, { type: 'button', onclick: () => { if (!ask || confirm(ask)) run(async () => ok(await job()), done); } });
+    const set = status => () => db.from('reviews').update({ status }).eq('id', r.id);
+    card.append(el('b', r.name), el('span', ` ${'★'.repeat(r.rating)} · ${day(r.created_at)}`), el('p', r.body));
+    if (r.status !== 'approved') card.append(action('نشر', set('approved'), 'تم نشر الرأي.'));
+    if (r.status !== 'rejected') card.append(action(r.status === 'approved' ? 'إخفاء' : 'رفض', set('rejected'), 'تم رفض الرأي.'));
+    card.append(action('حذف', () => db.from('reviews').delete().eq('id', r.id), 'تم حذف الرأي.', 'حذف هذا الرأي نهائيًا؟'));
+    return card;
+  });
+  $('rvList').replaceChildren(...(items.length ? items : [el('p', noReviews ? 'شغّل ملف supabase/10-reviews.sql أولًا.' : 'لا توجد آراء هنا.')]));
+}
+
+function showWeek() {
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+  const counts = days.map(d => opens.filter(o => new Date(o.created_at).toDateString() === d.toDateString()).length);
+  const max = Math.max(1, ...counts);
+  $('week').replaceChildren(...days.map((d, i) => {
+    const col = el('div'), bar = el('i');
+    bar.style.height = `${counts[i] / max * 110}px`;
+    col.append(el('b', counts[i]), bar, el('span', d.toLocaleDateString('ar-EG', { weekday: 'short' })));
+    return col;
+  }));
+}
+
+const found = () => {
+  const q = $('search').value.trim().toLowerCase(), state = $('state').value;
+  return students.filter(s => `${s.full_name} ${s.phone} ${s.email}`.toLowerCase().includes(q) && (!state || String(s.active) === state));
+};
+
 function showStudents() {
-  const q = $('search').value.trim().toLowerCase();
-  $('rows').replaceChildren(...students.filter(s => `${s.full_name} ${s.phone} ${s.email}`.toLowerCase().includes(q)).map(s => {
+  $('rows').replaceChildren(...found().map(s => {
     const mine = opens.filter(o => o.user_id === s.id);
     const btn = el('button', s.active ? 'مفعّل، إيقاف' : 'موقوف، تفعيل');
     btn.onclick = () => run(async () => ok(await db.from('students').update({ active: !s.active }).eq('id', s.id)), 'تم تغيير حالة الطالب.');
@@ -73,7 +110,33 @@ function showStudents() {
   label('rows');
 }
 
-$('search').oninput = showStudents;
+$('search').oninput = $('state').onchange = showStudents;
+$('rvFilter').onchange = showReviews;
+document.querySelectorAll('[data-tab]').forEach(tab => tab.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(t => t.setAttribute('aria-pressed', t === tab));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== tab.dataset.tab);
+});
+// الطباعة من المتصفح بتطلّع العربي مظبوط، ومنها «حفظ بصيغة PDF»
+$('pdf').onclick = () => {
+  const list = [...found()].sort((a, b) => String(a.full_name ?? '').localeCompare(String(b.full_name ?? ''), 'ar'));
+  const report = el('div', '', { id: 'report', dir: 'rtl' });
+  const table = el('table'), head = el('thead'), body = el('tbody'), top = el('tr');
+  top.append(...['م', 'الاسم', 'الهاتف', 'البريد الإلكتروني', 'تاريخ التسجيل', 'الحالة'].map(t => el('th', t)));
+  head.append(top);
+  body.append(...list.map((s, i) => {
+    const tr = row([i + 1, s.full_name, s.phone, s.email, day(s.created_at), s.active ? 'مفعّل' : 'موقوف']);
+    tr.cells[2].dir = tr.cells[3].dir = 'ltr';
+    return tr;
+  }));
+  table.append(head, body);
+  report.append(el('h1', 'منصة القمّة: قائمة الطلاب'), el('p', `العدد: ${list.length} · التاريخ: ${day(Date.now())}`), table);
+  $('report')?.remove();
+  document.body.append(report);
+  const title = document.title;
+  document.title = `طلاب القمة ${new Date().toISOString().slice(0, 10)}`;   // اسم ملف الـ PDF
+  addEventListener('afterprint', () => { document.title = title; report.remove(); }, { once: true });
+  print();
+};
 $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.replace('index.html'); };
 
 (async () => {
@@ -81,8 +144,8 @@ $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.re
     books = [{ title: 'الفيزياء', cover: 'assets/physics.webp' }];
     students = [{ full_name: 'طالب تجريبي', phone: '01000000000', email: 'test@example.com', created_at: Date.now(), active: true }];
   } else {
-    if (!(await db.auth.getSession()).data.session) return location.replace('index.html');
-    if (!(await db.rpc('is_admin')).data) return location.replace('library.html');
+    // الصفحة تفتح للجميع، والبيانات للأستاذ بس
+    isAdmin = !!(await db.auth.getSession()).data.session && (await db.rpc('is_admin')).data === true;
   }
   load().catch(e => say(`تعذّر تحميل البيانات: ${e.message}`));
 })();

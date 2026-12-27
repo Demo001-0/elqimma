@@ -20,3 +20,37 @@
 .panel a{display:inline-block;margin-top:8px}
 .days{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;max-width:460px}
 .days i{aspect-ratio:1;border-radius:4px;background:var(--line)}.days .on{background:var(--gold)}
+
+.dz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin:20px 0}
+.dz-card{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);text-align:start}
+.dz-card h2{margin:0;font-size:1rem}.dz-card p{margin:0}
+.dz-big{font-size:1.5rem;font-weight:800;color:var(--gold)}
+.dz input:not([type=checkbox]){width:100%;padding:10px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.dz progress{width:100%;accent-color:var(--gold)}
+.dz-tasks{list-style:none;margin:0;padding:0}
+.dz-tasks li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.dz-tasks label{display:flex;gap:8px}.dz-tasks .done span{text-decoration:line-through;color:var(--muted)}
+.dz-tasks button{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}
+
+#me{max-width:1200px}
+.ac-banner{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:28px;border-radius:20px;color:#fff;background:linear-gradient(110deg,#141a33,#43389f)}
+.ac-banner h1,.ac-banner p{margin:0;color:#fff;overflow-wrap:anywhere}.ac-name{flex:1;min-width:180px;text-align:start}
+.ac-banner>button,.ac-banner>a{padding:10px 18px;border-radius:99px;border:1px solid #fff5;background:#ffffff1f;color:#fff;font:inherit;text-decoration:none;cursor:pointer}
+.ac-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.ac-side{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;text-align:start}
+.ac-side small{color:var(--muted);padding:4px 12px}
+.ac-side :is(button,a){padding:12px;border:0;border-radius:12px;background:none;color:var(--text);font:inherit;text-align:start;text-decoration:none;cursor:pointer;white-space:pre}
+.ac-side [aria-pressed=true]{background:#554fe0;color:#fff}.ac-side .out{color:#e5484d}
+.ac-main{display:grid;gap:16px}.ac-main .dz{margin:0}
+.ac-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ac-tile{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.ac-tile i{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#554fe033;font-style:normal;font-size:1.4rem}
+.ac-tile b{display:block;font-size:1.6rem}.ac-tile small{color:var(--muted)}
+@media(max-width:800px){.ac-grid{grid-template-columns:minmax(0,1fr)}.ac-side{display:flex;overflow-x:auto}.ac-side small{display:none}.ac-side :is(button,a){flex:none}}
+#me .ac-grid>div,#me .ac-main,#me .ac-main>*,#me .ac-main section{width:100%;max-width:none;min-width:0;margin:0;box-sizing:border-box;perspective:none}
+#me .ac-grid section{padding:18px}
+.ac-ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ac-side :is(button,a){display:flex;align-items:center;gap:10px}
+/* من غير فراغات على الجناب */
+body.acc #me{max-width:none;width:100%;margin:0;padding:12px;box-sizing:border-box}
+#me .ac-grid h2{margin:0 0 4px}

@@ -16,8 +16,10 @@
   // الطالب اللي مسجّل قبل كده يروح لمكتبته على طول
   if (SUPABASE_URL.startsWith('http')) {
     supabase.createClient(SUPABASE_URL, SUPABASE_KEY).auth.getSession().then(({ data }) => {
+      // أي حساب مسجّل يفتح على «حسابي» (والأدمن بيتحوّل منها للوحة التحكم)
+      if (data.session && !data.session.user.is_anonymous && !location.hash) return location.replace('account.html');
       if (data.session) all('.card, .avatar').forEach(a => a.href = 'library.html');
-      if (data.session) all('.join, header .link').forEach(a => { a.href = 'library.html'; a.textContent = 'ادخل إلى مكتبتك'; });
+      if (data.session) all('.join, header .link').forEach(a => { a.href = 'account.html'; a.textContent = 'ادخل إلى لوحتك'; });
     });
   }
 

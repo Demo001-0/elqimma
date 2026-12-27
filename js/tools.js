@@ -51,8 +51,11 @@ addEventListener('reader:ready', () => {
   };
   const undo = button('undo', '↶', 'تراجع عن آخر تظليل');
   const dot = button('ink-color', '●', 'تغيير لون القلم');
-  const pen = button('pen', '🖍', 'قلم التظليل');
-  const timer = button('focus', '⏱', 'مؤقّت التركيز');
+  const pen = button('pen', '', 'قلم التظليل');
+  pen.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/></svg>';
+  const timer = button('focus', '', 'مؤقّت التركيز');
+  const clockIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-12v4l3 2M9 2h6"/></svg>';
+  timer.innerHTML = clockIcon;
   dot.style.color = colors[0];
   dot.onclick = () => { color = (color + 1) % colors.length; dot.style.color = colors[color]; };
   pen.onclick = () => {
@@ -70,7 +73,7 @@ addEventListener('reader:ready', () => {
 
   // مؤقّت التركيز: 25 دقيقة مذاكرة وبعدها 5 استراحة
   let end = 0, resting = false, tick;
-  const stop = () => { clearInterval(tick); end = 0; resting = false; timer.textContent = '⏱'; timer.classList.remove('on'); };
+  const stop = () => { clearInterval(tick); end = 0; resting = false; timer.innerHTML = clockIcon; timer.classList.remove('on'); };
   const start = minutes => { end = Date.now() + minutes * 60000; clearInterval(tick); tick = setInterval(paint, 1000); timer.classList.add('on'); paint(); };
   function paint() {
     const left = Math.max(0, Math.round((end - Date.now()) / 1000));
