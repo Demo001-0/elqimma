@@ -1,6 +1,8 @@
 # الـ PDF الأصلي ومفاتيح الكتب ما يدخلوش git
 *.pdf
 *.PDF
+*.zip
+*.ZIP
 *.key
 *book-key*
 *book_key*
