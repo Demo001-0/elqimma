@@ -267,7 +267,8 @@ dialog.bsheet[open]{animation:sheet-up .34s cubic-bezier(.2,.8,.2,1)}
   .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .tabbar [aria-current=page]{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,#0000)}
 
-  /* ---------- القارئ ---------- */
+}
+  /* ---------- القارئ: نفس الشكل على الموبايل والديسك توب ---------- */
   .reading header{position:sticky;top:0;z-index:4;min-height:54px;justify-content:flex-start;gap:12px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;padding-left:104px;transition:translate .3s}
   [dir=ltr] .reading header{padding-left:12px;padding-right:104px}
   .reading header .link{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:12px;font-size:0;text-decoration:none}
@@ -309,6 +310,14 @@ dialog.bsheet[open]{animation:sheet-up .34s cubic-bezier(.2,.8,.2,1)}
   body.reading.immersive footer{translate:0 calc(100% + 24px)}
   .reading .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 
+  .reading footer{flex-wrap:wrap;font-size:.75rem;white-space:nowrap}
+  .reading footer #full{font-size:0}.reading footer #full::after{content:"⛶";font-size:1rem}
+@media(min-width:601px){
+  .reading footer{left:0;right:0;margin-inline:auto;width:calc(100% - 16px);max-width:560px}
+  body.reading #study.open:not([hidden]){max-width:560px;margin:0 auto}
+  .reading footer button,.reading footer .scrub input{cursor:pointer}
+}
+@media(max-width:600px){
   /* ---------- لوحة التحكم: كروت بدل الجداول ---------- */
   .dash{padding-inline:12px}
   #stats{grid-template-columns:1fr 1fr;gap:10px}

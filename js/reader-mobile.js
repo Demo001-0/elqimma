@@ -2,7 +2,6 @@
 (() => {
   const el = id => document.getElementById(id);
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
-  const phone = matchMedia('(max-width:600px)');
   const body = document.body, view = el('view'), panel = el('study'), foot = document.querySelector('footer');
   const toast = text => window.qimma?.toast(text);
   const once = key => { try { if (localStorage.getItem(key)) return false; localStorage.setItem(key, '1'); } catch {} return true; };
@@ -21,7 +20,7 @@
   // ----- لمسة تخفي الأدوات، ولمستين للتكبير -----
   let lastTap = 0, tapTimer;
   view.addEventListener('click', e => {
-    if (!phone.matches || !sheets.length) return;
+    if (!sheets.length) return;
     if (panel.classList.contains('open')) return shut();
     const now = Date.now();
     if (now - lastTap < 300) {
@@ -54,6 +53,7 @@
     const bubble = make('output', {});
     wrap.append(range, bubble);
     foot.prepend(wrap);
+    layout(); go(page);   // الشريط زوّد ارتفاع الأدوات، فنظبط مقاس الصفحة
     let dragging = false;
     range.oninput = () => { dragging = true; wrap.classList.add('on'); bubble.textContent = `صفحة ${range.value}`; };
     range.onchange = () => { dragging = false; wrap.classList.remove('on'); go(+range.value); };
@@ -78,7 +78,7 @@
     });
 
     if (page > 1) toast(`رجعناك لصفحة ${page}.`);
-    else if (phone.matches && once('reader-tip')) toast('لمسة تخفي الأدوات، ولمستين للتكبير.');
+    else if (once('reader-tip')) toast('لمسة تخفي الأدوات، ولمستين للتكبير.');
   });
 
   addEventListener('study:minute', ({ detail: m }) => { if (m % 25 === 0) toast('بقالك 25 دقيقة. خد راحة 5 دقايق.'); });
