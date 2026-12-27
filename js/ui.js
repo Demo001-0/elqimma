@@ -21,12 +21,12 @@
     })();
   }
 
-  // إظهار كلمة السر
+  // إظهار كلمة المرور
   document.querySelectorAll('input[type=password]').forEach(input => {
-    const btn = make('button', { type: 'button', className: 'peek', textContent: 'إظهار كلمة السر' });
+    const btn = make('button', { type: 'button', className: 'peek', textContent: 'إظهار كلمة المرور' });
     btn.onclick = () => {
       input.type = input.type === 'password' ? 'text' : 'password';
-      btn.textContent = input.type === 'password' ? 'إظهار كلمة السر' : 'إخفاء كلمة السر';
+      btn.textContent = input.type === 'password' ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور';
     };
     (input.closest('label') || input).after(btn);
   });

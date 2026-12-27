@@ -1,0 +1,19 @@
+/* نافذة اختيار الدراسة */
+.track-pop{margin:auto;outline:none;width:min(92vw,480px);max-height:92dvh;padding:28px 22px;text-align:center;color:var(--text);background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 14%,var(--surface)),var(--surface) 60%);border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px #000a}
+.track-pop[open]{animation:track-in .45s cubic-bezier(.2,.9,.3,1.2)}
+.track-pop::backdrop{background:#04070bcc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.track-pop .logo{width:120px}
+.track-pop h2{margin:14px 0 18px;font-size:1.4rem}
+.track-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.track-dots i{width:26px;height:5px;border-radius:9px;background:var(--line)}
+.track-dots[data-n="1"] i:first-child,.track-dots[data-n="2"] i{background:var(--gold)}
+.track-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.track-options button{display:grid;justify-items:center;gap:8px;padding:22px 8px;color:var(--text);background:color-mix(in srgb,var(--bg) 60%,#0000);border:1px solid var(--line);border-radius:20px;cursor:pointer;transition:translate .2s,border-color .2s,box-shadow .2s}
+.track-options button:hover,.track-options button:focus-visible{translate:0 -4px;border-color:var(--gold);box-shadow:0 12px 28px color-mix(in srgb,var(--gold) 28%,#0000)}
+.track-options i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:color-mix(in srgb,var(--gold) 16%,#0000)}
+.track-options svg{width:32px;height:32px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.track-options small{color:var(--muted);font-size:.75rem}
+.track-back{margin-top:16px;background:none;border:0;color:var(--muted);cursor:pointer}
+.track-chip{display:block;width:max-content;margin:10px auto;padding:8px 18px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;font-size:.85rem;cursor:pointer}
+.track-chip b{color:var(--gold);margin-inline-start:10px}
+@keyframes track-in{from{opacity:0;transform:translateY(30px) scale(.94)}}

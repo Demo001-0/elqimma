@@ -6,7 +6,7 @@
   const date = d => new Date(d).toLocaleDateString(en ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
   const db = SUPABASE_URL.startsWith('http') ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
   document.getElementById('logout').onclick = async () => { await db?.auth.signOut(); location.replace('index.html'); };
-  const fail = () => main.replaceChildren(h('p', '', t('مقدرناش نحمّل حسابك. اتأكد من النت وحدّث الصفحة.', 'Could not load your account. Check your connection and refresh.')));
+  const fail = () => main.replaceChildren(h('p', '', t('تعذّر تحميل حسابك. تأكد من اتصالك بالإنترنت وحدّث الصفحة.', 'Could not load your account. Check your connection and refresh.')));
   if (!db) return fail();
   const { data: { session } } = await db.auth.getSession();
   if (!session) return location.replace('login.html');
@@ -36,13 +36,13 @@
   const covers = h('div', 'covers');
   const pick = (r, btn) => {
     [...covers.children].forEach(c => c.setAttribute('aria-pressed', c === btn));
-    const a = h('a', 'link', r.s ? t('كمّل المذاكرة', 'Continue studying') : t('ابدأ المادة', 'Start this subject'));
+    const a = h('a', 'link', r.s ? t('تابع المذاكرة', 'Continue studying') : t('ابدأ المادة', 'Start this subject'));
     a.href = link(r.b);
     panel.replaceChildren(h('h3', '', r.b.title),
-      h('p', '', r.s ? t(`وصلت لصفحة ${r.s.page} من ${r.b.pages}. علامات: ${r.notes.length}. آخر مذاكرة: ${date(r.s.updated_at)}.`,
-        `Page ${r.s.page} of ${r.b.pages}. Bookmarks: ${r.notes.length}. Last studied: ${date(r.s.updated_at)}.`) : t('لسه ما بدأتش المادة دي.', 'You have not started this subject yet.')),
+      h('p', '', r.s ? t(`وصلت إلى صفحة ${r.s.page} من ${r.b.pages}. علامات: ${r.notes.length}. آخر مذاكرة: ${date(r.s.updated_at)}.`,
+        `Page ${r.s.page} of ${r.b.pages}. Bookmarks: ${r.notes.length}. Last studied: ${date(r.s.updated_at)}.`) : t('لم تبدأ هذه المادة بعد.', 'You have not started this subject yet.')),
       ...(r.opened ? [h('p', '', t(`عدد مرات الفتح: ${r.opened}`, `Times opened: ${r.opened}`))] : []),
-      ...(r.b.pages ? [a] : [h('p', '', t('الكتاب لسه مترفعش.', 'This book is not uploaded yet.'))]));
+      ...(r.b.pages ? [a] : [h('p', '', t('لم يُرفع الكتاب بعد.', 'This book is not uploaded yet.'))]));
   };
   rows.forEach(r => {
     // الغلاف بيتلوّن من تحت لفوق على قد ما الطالب ذاكر
@@ -54,15 +54,15 @@
     covers.append(btn);
   });
   const notes = rows.flatMap(r => r.notes.map(([page, text]) => {
-    const a = h('a', 'note', h('small', '', `${r.b.title}، ${t('صفحة', 'page')} ${page}`), h('p', '', text || t('علامة من غير ملاحظة', 'Bookmark without a note')));
+    const a = h('a', 'note', h('small', '', `${r.b.title}، ${t('صفحة', 'page')} ${page}`), h('p', '', text || t('علامة بلا ملاحظة', 'Bookmark without a note')));
     a.href = link(r.b, page); a.style.setProperty('--k', r.b.color);
     return a;
   }));
   main.replaceChildren(
     h('div', 'who', h('div', 'face', name[0]), h('div', '', h('h1', '', name),
       h('p', '', user.email), h('p', '', info.phone || meta.phone || ''),
-      h('p', '', t('معانا من ', 'Member since ') + date(user.created_at)),
-      h('p', '', info.active === false ? t('الحساب موقوف، كلّم الإدارة.', 'Account paused. Contact the administration.') : t('الحساب مفعّل', 'Account active')))),
+      h('p', '', t('معنا منذ ', 'Member since ') + date(user.created_at)),
+      h('p', '', info.active === false ? t('الحساب موقوف، تواصل مع الإدارة.', 'Account paused. Contact the administration.') : t('الحساب مفعّل', 'Account active')))),
     h('div', 'sum', stat(rows.filter(r => r.s).length, t('مادة بدأتها', 'subjects started')),
       stat(notes.length, t('علامة وملاحظة', 'bookmarks and notes')),
       stat(last28.filter(d => days.has(d.toDateString())).length, t('يوم نشاط في آخر 4 أسابيع', 'active days in the last 4 weeks'))),
@@ -71,7 +71,7 @@
     h('div', 'days', ...last28.map(d => { const i = h('i', days.has(d.toDateString()) ? 'on' : ''); i.title = date(d); return i; })),
     h('p', '', t('آخر 28 يوم', 'Last 28 days')),
     h('h2', '', t('دفتر ملاحظاتك', 'Your notebook')),
-    ...(notes.length ? notes : [h('p', '', t('حط علامة على أي صفحة وأنت بتذاكر، وهتلاقيها هنا.', 'Bookmark any page while studying and it will show up here.'))])
+    ...(notes.length ? notes : [h('p', '', t('ضع علامة على أي صفحة أثناء المذاكرة، وستجدها هنا.', 'Bookmark any page while studying and it will show up here.'))])
   );
   const start = Math.max(0, rows.findIndex(r => r.b.id === study.data[0]?.book_id));
   if (rows.length) pick(rows[start], covers.children[start]);

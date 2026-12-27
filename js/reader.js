@@ -70,7 +70,7 @@ async function load(s) {
     }
     say('');
   } catch {
-    say(`صفحة ${n} ما فتحتش. انزل واطلع تاني علشان تتحمّل.`);
+    say(`صفحة ${n} لم تُفتح. مرّر للأسفل ثم للأعلى لإعادة تحميلها.`);
   }
   s.busy = false;
 }
@@ -140,14 +140,14 @@ addEventListener('keydown', e => {
 });
 let timer, lastWidth = innerWidth;
 addEventListener('resize', () => {
-  if (innerWidth === lastWidth) return;   // شريط المتصفح في الموبايل ما ينططش الصفحة
+  if (innerWidth === lastWidth) return;   // شريط المتصفح في الهاتف ما ينططش الصفحة
   lastWidth = innerWidth;
   clearTimeout(timer);
   timer = setTimeout(() => { const at = page; layout(); go(at); }, 200);
 });
 
 (async () => {
-  if (!db) return say('وضع المعاينة: القارئ محتاج Supabase وملف PDF.');
+  if (!db) return say('وضع المعاينة: يحتاج القارئ إلى Supabase وملف PDF.');
   const { data: { session } } = await db.auth.getSession();
   if (!session) return location.replace('index.html');
   const { data: book } = await db.from('books').select('*').eq('id', id).maybeSingle();
@@ -156,9 +156,9 @@ addEventListener('resize', () => {
   $('title').textContent = book.title;
   total = book.pages;
   ver = book.ver || 0;
-  if (!total) return say('الكتاب لسه مترفعش.');
-  if (!window.crypto?.subtle) return say('افتح الموقع بـ https علشان الكتاب يفتح.');
-  if (!await loadKey()) return say('الكتاب لسه مترفعش.');
+  if (!total) return say('لم يُرفع الكتاب بعد.');
+  if (!window.crypto?.subtle) return say('افتح الموقع عبر https ليفتح الكتاب.');
+  if (!await loadKey()) return say('لم يُرفع الكتاب بعد.');
   $('done').max = $('num').max = total;
   $('total').textContent = `من ${total}`;
   let saved = 1;

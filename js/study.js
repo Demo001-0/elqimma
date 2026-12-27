@@ -10,7 +10,7 @@ async function studyLoad(uid, saved) {
   const remote = data && { page: data.page, marks: data.marks, t: Date.parse(data.updated_at) };
   study = (local && (!remote || local.t > remote.t) ? local : remote) || { page: saved, marks: {}, t: 0 };
   el$('study').hidden = false;
-  if (error) el$('saved').textContent = 'الحفظ على الجهاز ده بس حالياً.';
+  if (error) el$('saved').textContent = 'الحفظ على هذا الجهاز فقط حاليًا.';
   return study.marks.stop || study.page;
 }
 
@@ -24,7 +24,7 @@ function studyStore() {
 async function studyPush() {
   clearTimeout(saveTimer); saveTimer = 0;
   const { error } = await db.from('study').upsert({ user_id: studyUser, book_id: id, page: study.page, marks: study.marks, updated_at: new Date(study.t).toISOString() });
-  el$('saved').textContent = error ? 'الحفظ على الجهاز ده بس حالياً.' : 'اتحفظ.';
+  el$('saved').textContent = error ? 'الحفظ على هذا الجهاز فقط حاليًا.' : 'تم الحفظ.';
 }
 
 // بتتنادى مع كل تغيير صفحة
@@ -39,7 +39,7 @@ function studyShow() {
   document.querySelectorAll('.pg').forEach(s => s.classList.toggle('stopped', +s.dataset.n === stop));
   el$('stop').setAttribute('aria-pressed', stop === page);
   const marked = page in study.marks;
-  el$('mark').textContent = marked ? '★ شيل العلامة' : '☆ حط علامة';
+  el$('mark').textContent = marked ? '★ أزل العلامة' : '☆ ضع علامة';
   if (document.activeElement !== el$('note')) {
     notePage = page;
     el$('note').value = study.marks[page] || '';
@@ -56,12 +56,12 @@ function studyShow() {
 
 el$('mark').onclick = () => {
   if (page in study.marks) {
-    if (study.marks[page] && !confirm('الملاحظة اللي على الصفحة دي هتتمسح. متأكد؟')) return;
+    if (study.marks[page] && !confirm('ستُحذف الملاحظة المكتوبة على هذه الصفحة. هل أنت متأكد؟')) return;
     delete study.marks[page]; if (notePage === page) el$('note').value = '';
   } else study.marks[page] = '';
   studyStore(); studyShow();
 };
-// علامة واحدة «وقفت هنا»: بتتنقل للصفحة اللي الطالب يختارها
+// علامة واحدة «توقفت هنا»: بتتنقل للصفحة اللي الطالب يختارها
 el$('stop').onclick = () => {
   if (study.marks.stop === page) delete study.marks.stop;
   else study.marks.stop = page;
@@ -69,7 +69,7 @@ el$('stop').onclick = () => {
 };
 el$('note').oninput = e => { study.marks[notePage] = e.target.value; studyStore(); studyShow(); };
 
-const modes = [['', 'إضاءة عادية'], ['sepia(.5)', 'ورق دافي'], ['invert(.9) hue-rotate(180deg)', 'وضع ليلي']];
+const modes = [['', 'إضاءة عادية'], ['sepia(.5)', 'ورق دافئ'], ['invert(.9) hue-rotate(180deg)', 'وضع ليلي']];
 let mode = 0;
 try { mode = +localStorage.getItem('paper') % 3 || 0; } catch {}
 const paintMode = () => { el$('view').style.setProperty('--paper', modes[mode][0] || 'none'); el$('mode').textContent = modes[mode][1]; };
@@ -81,6 +81,6 @@ setInterval(() => {
   if (document.hidden || !study) return;
   minutes++;
   dispatchEvent(new CustomEvent('study:minute', { detail: minutes }));
-  el$('time').textContent = `بتذاكر من ${minutes} دقيقة.${minutes % 25 ? '' : ' خد راحة 5 دقايق.'}`;
+  el$('time').textContent = `أنت تذاكر منذ ${minutes} دقيقة.${minutes % 25 ? '' : ' خذ استراحة 5 دقائق.'}`;
 }, 60000);
 addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) studyPush(); });

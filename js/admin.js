@@ -20,10 +20,10 @@ async function all(query) {
 async function run(job, done) {
   say('لحظة…');
   try { await job(); await load(); say(done); }
-  catch (e) { say(`العملية ماتمتش: ${e.message}`); }
+  catch (e) { say(`لم تتم العملية: ${e.message}`); }
 }
 
-// على الموبايل كل صف بيبقى كارت، فكل خانة محتاجة عنوانها
+// على الهاتف كل صف بيبقى كارت، فكل خانة محتاجة عنوانها
 function label(id) {
   const heads = $(id).closest('table').querySelectorAll('th');
   [...$(id).rows].forEach(tr => [...tr.cells].forEach((td, i) => td.dataset.label = heads[i].textContent));
@@ -58,7 +58,7 @@ function bookRow(b) {
   const mine = opens.filter(o => o.book_id === b.id);   // الأحدث الأول
   const name = el('div', '', { className: 'bname' });
   name.append(el('img', '', { src: b.cover, alt: '' }), el('b', b.title));
-  return row([name, b.pages || 'لسه مترفعش', mine.length, new Set(mine.map(o => o.user_id)).size, day(mine[0]?.created_at), `بأداة التشفير، رقم ${b.id}`]);
+  return row([name, b.pages || 'لم يُرفع بعد', mine.length, new Set(mine.map(o => o.user_id)).size, day(mine[0]?.created_at), `بأداة التشفير، رقم ${b.id}`]);
 }
 
 function showStudents() {
@@ -66,7 +66,7 @@ function showStudents() {
   $('rows').replaceChildren(...students.filter(s => `${s.full_name} ${s.phone} ${s.email}`.toLowerCase().includes(q)).map(s => {
     const mine = opens.filter(o => o.user_id === s.id);
     const btn = el('button', s.active ? 'مفعّل، إيقاف' : 'موقوف، تفعيل');
-    btn.onclick = () => run(async () => ok(await db.from('students').update({ active: !s.active }).eq('id', s.id)), 'اتغيرت حالة الطالب.');
+    btn.onclick = () => run(async () => ok(await db.from('students').update({ active: !s.active }).eq('id', s.id)), 'تم تغيير حالة الطالب.');
     return row([s.full_name, s.phone, s.email, day(s.created_at), mine.length,
       books.find(b => b.id === mine[0]?.book_id)?.title || '—', day(mine[0]?.created_at), btn]);
   }));
@@ -84,5 +84,5 @@ $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.re
     if (!(await db.auth.getSession()).data.session) return location.replace('index.html');
     if (!(await db.rpc('is_admin')).data) return location.replace('library.html');
   }
-  load().catch(e => say(`البيانات محمّلتش: ${e.message}`));
+  load().catch(e => say(`تعذّر تحميل البيانات: ${e.message}`));
 })();

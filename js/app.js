@@ -6,12 +6,12 @@ const demo = [['english','اللغة الإنجليزية','#5fc3a0'],['geograph
   ['tawhid','التوحيد','#d98cae'],['hadith','الحديث','#d6b27e'],['fiqh','الفقه الشافعي','#7cc487'],['mirath','الميراث','#62c2bd']]
   .map(([k,title,color]) => ({title, color, cover:`assets/${k}.webp`}));
 
-const arabic = m => /saving new user/i.test(m) ? 'ما قدرناش نعمل الحساب. جرّب تاني بالرقم الجديد.'
-  : /Invalid login/i.test(m) ? 'البريد أو كلمة السر غلط.'
-  : /already registered/i.test(m) ? 'البريد ده متسجل قبل كده، سجّل دخول.'
-  : /not confirmed/i.test(m) ? 'أكّد بريدك الأول من الرسالة اللي وصلتك.'
-  : /rate limit/i.test(m) ? 'محاولات كتير، استنى شوية وجرّب تاني.'
-  : 'حصلت مشكلة. اتأكد من النت وجرّب تاني.';
+const arabic = m => /saving new user/i.test(m) ? 'تعذّر إنشاء الحساب. حاول مرة أخرى بالرقم الجديد.'
+  : /Invalid login/i.test(m) ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'
+  : /already registered/i.test(m) ? 'هذا البريد مسجّل من قبل، سجّل الدخول.'
+  : /not confirmed/i.test(m) ? 'أكّد بريدك أولًا من الرسالة التي وصلتك.'
+  : /rate limit/i.test(m) ? 'محاولات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.'
+  : 'حدثت مشكلة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.';
 
 // كابتشا من عندنا: قاعدة البيانات بترسم الرقم وبتتأكد منه (supabase/8-captcha.sql)
 function captcha() {
@@ -19,7 +19,7 @@ function captcha() {
   box.className = 'captcha su'; box.hidden = true;
   box.innerHTML = `<div class="cap-row"><svg class="cap-img" viewBox="0 0 200 60" role="img" aria-label="صورة فيها 5 أرقام"><path/></svg>
 <button type="button" aria-label="رقم جديد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button></div>
-<label class="field"><span class="sr">اكتب الرقم اللي فوق</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><input name="captcha" placeholder="اكتب الرقم اللي فوق" inputmode="numeric" autocomplete="off" maxlength="5" dir="ltr"></label>`;
+<label class="field"><span class="sr">اكتب الرقم الظاهر أعلاه</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg><input name="captcha" placeholder="اكتب الرقم الظاهر أعلاه" inputmode="numeric" autocomplete="off" maxlength="5" dir="ltr"></label>`;
   document.querySelector('.pw').after(box);
   const input = box.querySelector('input'), path = box.querySelector('path');
   let id = null, turn = 0;
@@ -29,7 +29,7 @@ function captcha() {
     id = null; input.value = ''; path.setAttribute('d', '');
     const { data, error } = await db.rpc('new_captcha');
     if (mine !== turn) return;   // اتطلب رقم أحدث
-    if (error) return $('msg').textContent = 'الكابتشا ما حمّلتش. دوس على زرار التحديث.';
+    if (error) return $('msg').textContent = 'تعذّر تحميل رمز التحقق. اضغط على زر التحديث.';
     id = data.id; path.setAttribute('d', data.d);
   };
   box.querySelector('button').onclick = load;
@@ -60,7 +60,7 @@ async function authPage() {
     if (signup && !captcha_id) {
       guard.load();
       $('submit').disabled = false;
-      return $('msg').textContent = 'الرقم غلط. اكتب الرقم الجديد.';
+      return $('msg').textContent = 'الرقم غير صحيح. اكتب الرقم الجديد.';
     }
     const { data, error } = signup
       ? await db.auth.signUp({ email, password, options: { data: { full_name: name, phone, captcha_id } } })
@@ -69,7 +69,7 @@ async function authPage() {
     if (error && signup) guard.load();
     if (error) $('msg').textContent = arabic(error.message);
     else if (data.session) location.replace('library.html');
-    else $('msg').textContent = 'بعتنالك رسالة على بريدك، أكّد الحساب وبعدين سجّل دخول.';
+    else $('msg').textContent = 'أرسلنا رسالة إلى بريدك، أكّد الحساب ثم سجّل الدخول.';
   };
 }
 
@@ -84,21 +84,22 @@ async function libraryPage() {
   if (db && !preview) {
     const { data: { session } } = await db.auth.getSession();
     const name = session.user.user_metadata.full_name;
-    if (name) $('hello').textContent = `أهلاً يا ${name.split(' ')[0]}`;
+    if (name) $('hello').textContent = `أهلًا ${name.split(' ')[0]}`;
     const { data: admin } = await db.rpc('is_admin');
     if (admin) $('logout').insertAdjacentHTML('beforebegin', '<a href="iluv1.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>');
     else {
       const { data: me } = await db.from('students').select('active').eq('id', session.user.id).maybeSingle();
-      if (me && !me.active) return $('msg').textContent = 'حسابك موقوف. كلّم إدارة المنصة علشان تفعّله.';
+      if (me && !me.active) return $('msg').textContent = 'حسابك موقوف. تواصل مع إدارة المنصة لتفعيله.';
     }
     const { data, error } = await db.from('books').select('*').order('id');
     // لو جدول الكتب لسه فاضي أو مش موجود، اعرض الأغلفة الثابتة
     if (error) console.error('books:', error.message);
     if (data?.length) books = data;
   }
-  if (!books.length) return $('msg').textContent = 'لسه مفيش كتب، هتنزل قريب.';
+  books = books.filter(b => window.track?.has(b.title) ?? true);
+  if (!books.length) return $('msg').textContent = 'لا توجد كتب بعد، ستُضاف قريبًا.';
   const phone = matchMedia('(max-width:600px)').matches;
-  $('msg').textContent = phone ? 'اختار الكتاب اللي عايز تذاكره.' : 'اختار المادة من الرف، أو اسحب الكتاب.';
+  $('msg').textContent = phone ? 'اختر الكتاب الذي تريد مذاكرته.' : 'اختر المادة من الرف، أو اسحب الكتاب.';
   $('stage').hidden = false;
   const book = $('book');
   let current = 0, last = '';
@@ -112,7 +113,7 @@ async function libraryPage() {
     $('title').textContent = b.title;
     let at;
     try { at = localStorage.getItem(`page-${b.id}`); } catch {}
-    $('last').textContent = [b.file_path && b.file_path === last ? 'آخر كتاب فتحته.' : '', at ? `وصلت لصفحة ${at}.` : ''].join(' ').trim();
+    $('last').textContent = [b.file_path && b.file_path === last ? 'آخر كتاب فتحته.' : '', at ? `وصلت إلى صفحة ${at}.` : ''].join(' ').trim();
     [...$('shelf').children].forEach((t, n) => t.setAttribute('aria-pressed', n === current));
     book.classList.remove('turn', 'opening'); void book.offsetWidth; book.classList.add('turn');
   };
@@ -127,7 +128,7 @@ async function libraryPage() {
   });
   show(Math.max(0, books.findIndex(b => b.file_path && b.file_path === last)));
 
-  // ميلان الكتاب مع الماوس، والسحب على الموبايل
+  // ميلان الكتاب مع الماوس، والسحب على الهاتف
   const zone = $('zone');
   let startX = null;
   zone.onpointermove = e => {
@@ -152,10 +153,10 @@ async function libraryPage() {
     const b = books[current];
     book.classList.remove('turn'); book.classList.add('opening');
     const fail = text => { book.classList.remove('opening'); $('open').disabled = false; $('msg').textContent = text; };
-    if (!db) return setTimeout(() => fail('وضع المعاينة: اربط Supabase علشان الكتب تفتح.'), 900);
+    if (!db) return setTimeout(() => fail('وضع المعاينة: اربط Supabase لتفتح الكتب.'), 900);
     if (preview) return location.assign('login.html?signup');
     $('open').disabled = true;
-    if (!b.pages) return fail('الكتاب لسه مترفعش.');
+    if (!b.pages) return fail('لم يُرفع الكتاب بعد.');
     record(b);
     setTimeout(() => location.assign(`reader.html?book=${b.id}`), 700);
   };
@@ -164,7 +165,7 @@ async function libraryPage() {
     db.from('opens').insert({ book_id: b.id }).then();
   }
 
-  // الموبايل: كل كتاب في كارت لوحده، متقسمين بالأقسام
+  // الهاتف: كل كتاب في كارت لوحده، متقسمين بالأقسام
   const section = {
     'الأحياء': 'علمي', 'الفيزياء': 'علمي', 'الكيمياء': 'علمي',
     'اللغة العربية': 'علمي وأدبي', 'اللغة الإنجليزية': 'علمي وأدبي',
@@ -173,21 +174,21 @@ async function libraryPage() {
     'الفقه الشافعي': 'الثانوي الأزهري', 'الميراث': 'الثانوي الأزهري'
   };
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
-  ['علمي', 'علمي وأدبي', 'أدبي', 'الثانوي الأزهري', 'مواد تانية'].forEach(name => {
-    const mine = books.filter(b => (section[b.title] || 'مواد تانية') === name);
+  ['علمي', 'علمي وأدبي', 'أدبي', 'الثانوي الأزهري', 'مواد أخرى'].forEach(name => {
+    const mine = books.filter(b => (section[b.title] || 'مواد أخرى') === name);
     if (!mine.length) return;
     $('cards').append(make('h2', { textContent: name }));
     mine.forEach(b => {
       const card = make('button', { type: 'button', className: 'bcard' });
       let at;
       try { at = localStorage.getItem(`page-${b.id}`); } catch {}
-      const note = make('small', { textContent: at ? `وصلت لصفحة ${at}.` : '' });
+      const note = make('small', { textContent: at ? `وصلت إلى صفحة ${at}.` : '' });
       note.setAttribute('role', 'status');
       card.append(make('img', { src: b.cover, alt: '', loading: 'lazy' }), make('b', { textContent: b.title }), note);
       card.onclick = () => {
-        if (!db) return note.textContent = 'وضع المعاينة: اربط Supabase علشان الكتب تفتح.';
+        if (!db) return note.textContent = 'وضع المعاينة: اربط Supabase لتفتح الكتب.';
         if (preview) return location.assign('login.html?signup');
-        if (!b.pages) return note.textContent = 'الكتاب لسه مترفعش.';
+        if (!b.pages) return note.textContent = 'لم يُرفع الكتاب بعد.';
         record(b);
         location.assign(`reader.html?book=${b.id}`);
       };
@@ -201,9 +202,9 @@ function paint(color) { document.documentElement.style.setProperty('--c', color)
 document.querySelectorAll('.fan img').forEach(img => img.onpointerenter = img.onclick = () => paint(img.dataset.c));
 if ($('forgot')) $('forgot').onclick = async () => {
   const email = $('form').elements.email.value.trim();
-  if (!email) return $('msg').textContent = 'اكتب بريدك الأول.';
-  if (!db) return $('msg').textContent = 'اربط Supabase الأول.';
+  if (!email) return $('msg').textContent = 'اكتب بريدك أولًا.';
+  if (!db) return $('msg').textContent = 'اربط Supabase أولًا.';
   const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL('reset.html', location.href).href });
-  $('msg').textContent = error ? arabic(error.message) : 'لو البريد متسجل، هتوصلك رسالة فيها رابط.';
+  $('msg').textContent = error ? arabic(error.message) : 'إذا كان البريد مسجّلًا، فستصلك رسالة تحتوي على رابط.';
 };
 $('form') ? authPage() : libraryPage();

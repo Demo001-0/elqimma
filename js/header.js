@@ -1,4 +1,4 @@
-// هيدر الموبايل: الزراير بتتنقل جوه القايمة
+// هيدر الهاتف: الزراير بتتنقل جوه القائمة
 addEventListener('DOMContentLoaded', () => {
   const menu = document.querySelector('header .menu'), burger = document.querySelector('.burger');
   const login = document.querySelector('header .link'), header = menu.parentNode;

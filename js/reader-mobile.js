@@ -8,7 +8,7 @@
 
   // ----- لوحة الملاحظات من تحت -----
   const handle = make('div', { className: 'sheet-handle' });
-  const close = make('button', { type: 'button', className: 'sheet-close', textContent: 'قفل' });
+  const close = make('button', { type: 'button', className: 'sheet-close', textContent: 'إغلاق' });
   panel.prepend(handle, close);
   const shut = () => panel.classList.remove('open');
   close.onclick = shut;
@@ -60,13 +60,13 @@
 
     // ورق القراءة بزرار واحد
     const paper = make('button', { type: 'button', id: 'paperbtn' });
-    paper.setAttribute('aria-label', 'غيّر ورق القراءة');
+    paper.setAttribute('aria-label', 'تغيير ورق القراءة');
     paper.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>';
     paper.onclick = () => { el('mode').click(); setTimeout(() => toast(el('mode').textContent)); };
     el('notes').before(paper);
 
     el('stop').addEventListener('click', () => toast(el('stop').getAttribute('aria-pressed') === 'true'
-      ? 'علّمنا إنك وقفت هنا.' : 'شيلنا علامة «وقفت هنا».'));
+      ? 'حدّدنا أنك توقفت هنا.' : 'أزلنا علامة «توقفت هنا».'));
 
     let previous = page, finishTimer;
     addEventListener('reader:page', ({ detail: n }) => {
@@ -77,11 +77,11 @@
       previous = n;
     });
 
-    if (page > 1) toast(`رجعناك لصفحة ${page}.`);
-    else if (once('reader-tip')) toast('لمسة تخفي الأدوات، ولمستين للتكبير.');
+    if (page > 1) toast(`أعدناك إلى صفحة ${page}.`);
+    else if (once('reader-tip')) toast('لمسة لإخفاء الأدوات، ولمستان للتكبير.');
   });
 
-  addEventListener('study:minute', ({ detail: m }) => { if (m % 25 === 0) toast('بقالك 25 دقيقة. خد راحة 5 دقايق.'); });
+  addEventListener('study:minute', ({ detail: m }) => { if (m % 25 === 0) toast('أنت تذاكر منذ 25 دقيقة. خذ استراحة 5 دقائق.'); });
 
   // ----- وصلت للقمّة -----
   function finish() {
@@ -89,12 +89,12 @@
     const pop = make('dialog', { className: 'summit-pop' });
     pop.innerHTML = '<svg viewBox="0 0 150 100" aria-hidden="true"><path style="fill:var(--kd6b27e);fill-opacity:.2" d="M0 100L52 38l20 20 22-28 56 70z"/><path fill="none" style="stroke:var(--kd6b27e)" stroke-width="3" d="M94 30V4"/><path style="fill:var(--kd6b27e)" d="M95 4l26 8-26 9z"/></svg>';
     const review = make('button', { type: 'button', className: 'gold', textContent: 'راجع علاماتك' });
-    const back = make('a', { href: 'library.html', className: 'link', textContent: 'ارجع للمكتبة' });
-    const stay = make('button', { type: 'button', textContent: 'كمّل هنا' });
+    const back = make('a', { href: 'library.html', className: 'link', textContent: 'العودة إلى المكتبة' });
+    const stay = make('button', { type: 'button', textContent: 'تابع هنا' });
     review.style.cssText = stay.style.cssText = 'width:100%;margin-bottom:8px';
     review.onclick = () => { pop.close(); body.classList.remove('immersive'); panel.classList.add('open'); };
     stay.onclick = () => pop.close();
-    pop.append(make('h2', { textContent: 'وصلت للقمّة!' }), make('p', { textContent: 'خلصت آخر صفحة في الكتاب.' }), review, stay, back);
+    pop.append(make('h2', { textContent: 'وصلت للقمّة!' }), make('p', { textContent: 'أنهيت آخر صفحة في الكتاب.' }), review, stay, back);
     pop.onclose = () => pop.remove();
     body.append(pop);
     pop.showModal();

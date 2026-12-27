@@ -1,4 +1,4 @@
-// الأساسيات المشتركة: التثبيت على الموبايل، رسائل سريعة، حالة النت، لون شريط المتصفح
+// الأساسيات المشتركة: التثبيت على الهاتف، رسائل سريعة، حالة النت، لون شريط المتصفح
 (() => {
   const root = document.documentElement;
   let installEvent = null, toastTimer;
@@ -16,11 +16,11 @@
   const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
   const install = async () => {
-    if (installed()) return toast('المنصة متثبتة على جهازك بالفعل.');
+    if (installed()) return toast('المنصة مثبّتة على جهازك بالفعل.');
     if (installEvent) { installEvent.prompt(); await installEvent.userChoice; installEvent = null; return; }
     toast(/iphone|ipad|ipod/i.test(navigator.userAgent)
-      ? 'في سفاري: دوس زرار المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».'
-      : 'من قايمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».', 6000);
+      ? 'في سفاري: اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».'
+      : 'من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».', 6000);
   };
 
   window.qimma = { toast, install, installed };
@@ -38,10 +38,10 @@
     let bar;
     const net = () => {
       if (!navigator.onLine && !bar) {
-        bar = Object.assign(document.createElement('div'), { className: 'offline', textContent: 'مفيش نت دلوقتي. بعض الحاجات مش هتشتغل لحد ما يرجع.' });
+        bar = Object.assign(document.createElement('div'), { className: 'offline', textContent: 'لا يوجد اتصال بالإنترنت الآن. لن تعمل بعض الخصائص حتى يعود.' });
         bar.setAttribute('role', 'alert');
         document.body.append(bar);
-      } else if (navigator.onLine && bar) { bar.remove(); bar = null; toast('النت رجع.'); }
+      } else if (navigator.onLine && bar) { bar.remove(); bar = null; toast('عاد الاتصال بالإنترنت.'); }
     };
     addEventListener('online', net); addEventListener('offline', net);
     net();

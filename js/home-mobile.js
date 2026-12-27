@@ -1,4 +1,4 @@
-// الصفحة الرئيسية على الموبايل: رف كتب بيتقلّب، زرار عائم، وتوقيتات فصول الإعلان
+// الصفحة الرئيسية على الهاتف: رف كتب بيتقلّب، زرار عائم، وتوقيتات فصول الإعلان
 (() => {
   const all = s => [...document.querySelectorAll(s)];
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
@@ -15,7 +15,7 @@
   // رف الكتب
   const slider = document.querySelector('.slider'), track = slider.querySelector('.track');
   const nav = make('div', { className: 'deck-nav' });
-  const toggle = make('button', { type: 'button', textContent: 'اعرض كل الكتب مرة واحدة' });
+  const toggle = make('button', { type: 'button', textContent: 'عرض جميع الكتب دفعة واحدة' });
   toggle.setAttribute('aria-pressed', false);
   nav.append(toggle);
   slider.after(nav);
@@ -63,7 +63,7 @@
   toggle.onclick = () => {
     const on = slider.classList.toggle('all');
     toggle.setAttribute('aria-pressed', on);
-    toggle.textContent = on ? 'ارجع للرف' : 'اعرض كل الكتب مرة واحدة';
+    toggle.textContent = on ? 'العودة إلى الرف' : 'عرض جميع الكتب دفعة واحدة';
     cards().forEach(c => c.removeAttribute('style'));
     track.scrollLeft = 0;
     if (!on) soon();
@@ -77,7 +77,7 @@
   }, { rootMargin: '-35% 0px -35% 0px' }).observe(document.getElementById('subjects'));
   paintDeck();
 
-  // الزرار العائم: يظهر بعد الهيرو ويختفي لما زرار «اعمل حساب» الأخير يبان
+  // الزرار العائم: يظهر بعد الهيرو ويختفي لما زرار «أنشئ حسابًا» الأخير يبان
   const dock = document.querySelector('.dock');
   const hero = document.querySelector('.hero .cta'), last = document.querySelector('.final');
   const orbit = document.querySelector('.orbit');

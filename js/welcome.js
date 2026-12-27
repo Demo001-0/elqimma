@@ -17,11 +17,11 @@
   if (SUPABASE_URL.startsWith('http')) {
     supabase.createClient(SUPABASE_URL, SUPABASE_KEY).auth.getSession().then(({ data }) => {
       if (data.session) all('.card, .avatar').forEach(a => a.href = 'library.html');
-      if (data.session) all('.join, header .link').forEach(a => { a.href = 'library.html'; a.textContent = 'ادخل مكتبتك'; });
+      if (data.session) all('.join, header .link').forEach(a => { a.href = 'library.html'; a.textContent = 'ادخل إلى مكتبتك'; });
     });
   }
 
-  // عناوين الأقسام (بتظهر على الموبايل بس)
+  // عناوين الأقسام (بتظهر على الهاتف بس)
   const groups = { sci: 'علمي', 'sci art': 'علمي وأدبي', art: 'أدبي', din: 'الثانوي الأزهري' };
   let group;
   all('.card').forEach(c => {
