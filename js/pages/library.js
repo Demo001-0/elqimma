@@ -1,5 +1,6 @@
 // الشكل الجديد للمكتبة. فتح الكتاب بيعدّي على كروت app.js المخفية علشان نفس القواعد تتطبق
 addEventListener('library:ready', async ({ detail: books }) => {
+  const admin = document.body.classList.contains('is-admin');   // من غير تقدّم قراءة للأستاذ
   const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const keep = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const el = (tag, cls = '', ...kids) => { const n = document.createElement(tag); n.className = cls; n.append(...kids); return n; };
@@ -13,9 +14,9 @@ addEventListener('library:ready', async ({ detail: books }) => {
     group[n.querySelector('b').dataset.book] = title;
   });
 
-  const page = books.map(b => +read(`page-${b.id}`) || 0);
-  let lastId = books.find(b => b.file_path && b.file_path === read('last'))?.id;
-  if (db) {
+  const page = books.map(b => admin ? 0 : +read(`page-${b.id}`) || 0);
+  let lastId = admin ? undefined : books.find(b => b.file_path && b.file_path === read('last'))?.id;
+  if (db && !admin) {
     const { data } = await db.from('study').select('book_id,page,updated_at').order('updated_at');
     data?.forEach(r => { const i = books.findIndex(b => b.id === r.book_id); if (i >= 0) { page[i] = r.page; lastId = r.book_id; } });
   }
@@ -35,11 +36,11 @@ addEventListener('library:ready', async ({ detail: books }) => {
   const search = Object.assign(el('input'), { type: 'search', placeholder: matchMedia('(pointer:fine)').matches ? 'ابحث عن مادة (اضغط /)' : 'ابحث عن مادة', ariaLabel: 'ابحث عن مادة' });
   const sort = el('select');
   sort.ariaLabel = 'الترتيب';
-  [['', 'الترتيب الأصلي'], ['most', 'الأكثر إنجازًا'], ['least', 'الأقل إنجازًا'], ['name', 'الاسم']].forEach(([v, t]) => sort.append(new Option(t, v)));
+  [['', 'الترتيب الأصلي'], ...(admin ? [] : [['most', 'الأكثر إنجازًا'], ['least', 'الأقل إنجازًا']]), ['name', 'الاسم']].forEach(([v, t]) => sort.append(new Option(t, v)));
   const grid = el('div', `lb-grid${read('libview') === 'list' ? ' list' : ''}`);
   const view = btn('lb-chip', 'تغيير العرض', () => keep('libview', grid.classList.toggle('list') ? 'list' : 'grid'));
   const chips = el('div', 'lb-chips');
-  [['', 'الكل'], ...[...new Set(group)].map(g => [g, g]), ['fav', 'المفضلة'], ['now', 'قيد القراءة']].forEach(([key, text]) => {
+  [['', 'الكل'], ...[...new Set(group)].map(g => [g, g]), ['fav', 'المفضلة'], ...(admin ? [] : [['now', 'قيد القراءة']])].forEach(([key, text]) => {
     const c = btn('lb-chip', text, () => { filter = key; paint(); });
     c.dataset.key = key;
     chips.append(c);
@@ -57,7 +58,7 @@ addEventListener('library:ready', async ({ detail: books }) => {
     fav.ariaLabel = `المفضلة: ${bk.title}`;
     const main = btn('lb-open', '', () => open(i));
     main.append(el('span', 'lb-cover', img(bk.cover)), el('span', 'lb-meta', el('small', '', group[i] || ''), el('b', '', bk.title),
-      el('small', '', !bk.pages ? 'لم يُرفع بعد' : page[i] ? `${done(i)}% · صفحة ${page[i]}` : `${bk.pages} صفحة`), el('span', 'lb-bar', bar)));
+      el('small', '', !bk.pages ? 'لم يُرفع بعد' : page[i] ? `${done(i)}% · صفحة ${page[i]}` : `${bk.pages} صفحة`), ...(admin ? [] : [el('span', 'lb-bar', bar)])));
     const card = el('article', 'lb-card', main, fav);
     card.style.setProperty('--k', bk.color || '#554fe0');
     return card;

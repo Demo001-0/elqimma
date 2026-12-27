@@ -16,10 +16,12 @@
   }
   const user = session.user, uid = user.id;
   // الأدمن مكانه لوحة التحكم، إلا لو فتح «حسابي» من جواها
-  if (location.hash !== '#me' && (await db.rpc('is_admin')).data === true) return location.replace('iluv1.html');
-  window.track?.ask();   // أول مرة بعد الدخول: ماذا تدرس؟
-  db.rpc('is_admin').then(({ data }) => data && document.getElementById('logout').insertAdjacentHTML('beforebegin', '<a href="iluv1.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>'));
-  const [me, books, study, opens] = await Promise.all([
+  const admin = (await db.rpc('is_admin')).data === true;
+  if (location.hash !== '#me' && admin) return location.replace('iluv1.html');
+  // الأستاذ مش طالب: لا سؤال الشعبة ولا بيانات مذاكرة
+  if (!admin) window.track?.ask();   // أول مرة بعد الدخول: ماذا تدرس؟
+  if (admin) document.getElementById('logout').insertAdjacentHTML('beforebegin', '<a href="iluv1.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>');
+  const [me, books, study, opens] = admin ? Array(4).fill({ data: [] }) : await Promise.all([
     db.from('students').select('*').eq('id', uid).maybeSingle(),
     db.from('books').select('*').order('id'),
     db.from('study').select('*').eq('user_id', uid).order('updated_at', { ascending: false }),
@@ -130,7 +132,8 @@
     book: 'M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zm0 0v14', check: 'M5 13l4 4L19 7',
     streak: 'M4 17l6-6 4 4 6-8m-5 0h5v5', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     stack: 'M5 4h4v16H5zM10 4h4v16h-4zM16 5l3-1 3 15-3 1z', mark: 'M6 3h12v18l-6-4-6 4z',
-    plan: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4', gear: 'M4 7h10m4 0h2M4 17h2m4 0h10M16 5v4M8 15v4'
+    plan: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4', gear: 'M4 7h10m4 0h2M4 17h2m4 0h10M16 5v4M8 15v4',
+    out: 'M14 4h5v16h-5M4 12h11m-4-4 4 4-4 4', cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'
   };
   const icon = key => {
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
@@ -160,7 +163,7 @@
     plan: [h('div', 'dz', card(t('خطة مذاكرتي', 'My study plan'), list, input, btn('link', t('أضف', 'Add'), add)), card(t('مؤقّت التركيز', 'Focus timer'), clock, start25))],
     settings: [block(t('بيانات الحساب', 'Account details'), h('p', '', name), h('p', '', user.email || ''),
         h('p', '', t('معنا منذ ', 'Member since ') + date(user.created_at)),
-        h('p', '', info.active === false ? t('الحساب موقوف، تواصل مع الإدارة.', 'Account paused. Contact the administration.') : t('الحساب مفعّل', 'Account active'))),
+        h('p', '', admin ? t('حساب الأستاذ', 'Teacher account') : info.active === false ? t('الحساب موقوف، تواصل مع الإدارة.', 'Account paused. Contact the administration.') : t('الحساب مفعّل', 'Account active'))),
       ...(user.email ? [block(t('تغيير كلمة المرور', 'Change password'), pass, btn('link', t('حفظ', 'Save'), changePass))] : [])]
   };
   const content = h('div', 'ac-main');
@@ -172,17 +175,18 @@
   [['home', 'grid', t('لوحتي', 'Dashboard')], ['subjects', 'stack', t('موادي', 'My subjects')], ['notes', 'mark', t('دفتر ملاحظاتي', 'Notebook')],
     ['plan', 'plan', t('خطة المذاكرة', 'Study plan')], ['settings', 'gear', t('الإعدادات', 'Settings')]]
     .forEach(([key, pic, text]) => { nav[key] = btn('', text, () => show(key)); nav[key].prepend(icon(pic)); });
-  const side = h('nav', 'ac-side', h('small', '', t(`أهلًا، ${name.split(' ')[0]}`, `Hi, ${name.split(' ')[0]}`)), ...Object.values(nav),
-    el('a', { href: 'library.html' }, icon('book'), t('المكتبة', 'Library')),
-    btn('out', t('تسجيل الخروج', 'Log out'), () => document.getElementById('logout').click()));
-  db.rpc('is_admin').then(({ data }) => data && side.append(el('a', { href: 'iluv1.html' }, icon('grid'), t('لوحة الأستاذ', 'Teacher panel'))));
+  const out = btn('out', t('تسجيل الخروج', 'Log out'), () => document.getElementById('logout').click());
+  out.prepend(icon('out'));
+  const library = el('a', { href: 'library.html' }, icon('book'), t('المكتبة', 'Library'));
+  const side = h('nav', admin ? 'ac-side admin' : 'ac-side', h('small', '', t(`أهلًا، ${name.split(' ')[0]}`, `Hi, ${name.split(' ')[0]}`)), ...(admin ? [el('a', { href: 'iluv1.html' }, icon('cap'), t('لوحة الأستاذ', 'Teacher panel'))] : Object.values(nav)),
+    library, out);
 
   const banner = h('div', 'ac-banner', h('div', 'face', name[0]),
     h('div', 'ac-name', h('h1', '', name), h('p', '', user.email || '')),
-    btn('', t('إعدادات الحساب', 'Account settings'), () => show('settings')),
-    el('a', { href: 'library.html' }, t('اذهب إلى المكتبة', 'Go to library')));
+    ...(admin ? [] : [btn('', t('إعدادات الحساب', 'Account settings'), () => show('settings')),
+      el('a', { href: 'library.html' }, t('اذهب إلى المكتبة', 'Go to library'))]));
   main.replaceChildren(banner, h('div', 'ac-grid', side, h('div', '', status, content)));
-  show('home');
+  show(admin ? 'settings' : 'home');
   const start = Math.max(0, rows.findIndex(r => r.b.id === study.data[0]?.book_id));
   if (rows.length) pick(rows[start], covers.children[start]);
 })();

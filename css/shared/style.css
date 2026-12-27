@@ -508,16 +508,22 @@ button:not(.cc,.bcard,.resume,.summit,#shelf>*,.filters>*,.chapters>*),
 .reading header .brand{display:none}
 
 /* آراء الطلاب ولوحة المراجعة */
-.rv-list{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.rv-list figure{flex:0 1 340px}
+.rv-list{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .rv-list figure,.rv-form,.rv-item{margin:0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);text-align:start}
-.rv-list blockquote{margin:8px 0;overflow-wrap:anywhere}.rv-list figcaption{color:var(--muted)}
-.rv-stars{color:var(--gold)}
-.rv-form{display:grid;gap:10px;max-width:560px;margin:20px auto 0}
+.rv-list figure{flex:0 1 288px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 20px 18px;text-align:center}
+.rv-stars{color:var(--gold);font-size:1.25rem;line-height:1;letter-spacing:3px;direction:ltr}
+.rv-list blockquote{margin:0;max-width:100%;font-size:1.0625rem;font-weight:500;line-height:1.8;overflow-wrap:anywhere}
+.rv-list figcaption{margin-top:auto;min-width:96px;max-width:100%;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem;overflow-wrap:anywhere}
+.rv-form{display:grid;gap:14px;max-width:520px;margin:24px auto 0;padding:22px 20px;text-align:center}
 .rv-form[hidden]{display:none}
+.rv-form label{gap:6px}
 .rv-form button{margin:0;width:100%}
 .rv-form .rv-name[hidden]{display:none}
-.rv-form :is(input,textarea,select){width:100%;padding:10px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.rv-form :is(input,textarea,select){width:100%;padding:10px 14px;font:inherit;text-align:center;justify-content:center;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.rv-form textarea{min-height:96px;resize:vertical}
+.rv-form select::picker-icon{margin-inline-start:0}
+.rv-form [role=status]:empty{display:none}
+@media(max-width:600px){.rv-list figure{flex-basis:100%}}
 .rv-item{margin-top:10px;background:var(--bg);overflow-wrap:anywhere}.rv-item button{margin-inline-end:8px}
 .bars{display:flex;gap:8px;align-items:end;height:160px}
 .bars div{flex:1;display:grid;justify-items:center;gap:4px;font-size:.75rem;color:var(--muted)}

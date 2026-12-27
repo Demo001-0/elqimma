@@ -58,8 +58,13 @@ body.acc #me{max-width:none;width:100%;margin:0;padding:12px;box-sizing:border-b
 @media(max-width:800px){
   body.acc #me{padding:8px}
   #me .ac-grid{gap:10px;margin-top:10px}
-  #me .ac-side{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;overflow:visible}
-  #me .ac-side :is(button,a){flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:10px 2px;font-size:.72rem;line-height:1.4;text-align:center;white-space:normal}
+  /* صف للأقسام الخمسة، وتحته صف لأزرار الخروج من الصفحة */
+  #me .ac-side{display:flex;flex-wrap:wrap;gap:4px;padding:6px;overflow:visible}
+  #me .ac-side>button:not(.out){flex:0 0 calc((100% - 16px)/5);flex-direction:column;justify-content:flex-start;gap:6px;min-width:0;min-height:68px;margin:0;padding:10px 1px 6px;font-size:.68rem;line-height:1.5;text-align:center;white-space:normal}
+  #me .ac-side>:is(a,.out){flex:1 1 0;justify-content:center;gap:6px;min-width:0;min-height:44px;margin:6px 0 0;padding:6px 4px;border:1px solid var(--line);border-radius:var(--btn)!important;font-size:.72rem;line-height:1.4;text-align:center;white-space:normal}
+  #me .ac-side.admin>:is(a,.out){margin-top:0}
+  #me .ac-side>.out{order:1;border-color:#e5484d55;background:#e5484d12}
+  #me .ac-side>:is(a,.out) .ac-ico{width:17px;height:17px}
   #me .ac-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   #me .ac-tile{flex-direction:column;gap:8px;padding:12px 4px;text-align:center}
   #me .ac-tile i{width:40px;height:40px}

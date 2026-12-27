@@ -86,7 +86,7 @@ async function authPage() {
 }
 
 async function libraryPage() {
-  let books = demo, preview = false;   // preview: زائر من غير جلسة، يشوف الكتب بس
+  let books = demo, preview = false, admin = false;   // preview: زائر من غير جلسة، يشوف الكتب بس
   $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.replace('index.html'); };
   if (db) {
     preview = !await currentSession();
@@ -101,27 +101,31 @@ async function libraryPage() {
     const { data: { session } } = await db.auth.getSession();
     const name = session.user.user_metadata.full_name;
     if (name) $('hello').textContent = `أهلًا ${name.split(' ')[0]}`;
-    const { data: admin } = await db.rpc('is_admin');
+    admin = (await db.rpc('is_admin')).data === true;
     if (admin) $('logout').insertAdjacentHTML('beforebegin', '<a href="iluv1.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>');
     else {
       const { data: me } = await db.from('students').select('active').eq('id', session.user.id).maybeSingle();
       if (me && !me.active) return $('msg').textContent = 'حسابك موقوف. تواصل مع إدارة المنصة لتفعيله.';
     }
   }
+  // الأستاذ مش طالب: من غير سؤال الشعبة ولا سجل قراءة
+  document.body.classList.toggle('is-admin', admin);
+  if (admin) document.querySelector('.track-chip')?.remove();
+  else window.track?.ask();
   if (db) {
     const { data, error } = await db.from('books').select('*').order('id');
     // لو جدول الكتب لسه فاضي أو مش موجود، اعرض الأغلفة الثابتة
     if (error) console.error('books:', error.message);
     if (data?.length) books = data;
   }
-  books = books.filter(b => window.track?.has(b.title) ?? true);
+  if (!admin) books = books.filter(b => window.track?.has(b.title) ?? true);
   if (!books.length) return $('msg').textContent = 'لا توجد كتب بعد، ستُضاف قريبًا.';
   const phone = matchMedia('(max-width:600px)').matches;
   $('msg').textContent = phone ? 'اختر الكتاب الذي تريد مذاكرته.' : 'اختر المادة من الرف، أو اسحب الكتاب.';
   $('stage').hidden = false;
   const book = $('book');
   let current = 0, last = '';
-  try { last = localStorage.getItem('last'); } catch {}
+  try { if (!admin) last = localStorage.getItem('last'); } catch {}
 
   const show = i => {
     current = (i + books.length) % books.length;
@@ -130,7 +134,7 @@ async function libraryPage() {
     $('cover').src = b.cover; $('cover').alt = b.title;
     $('title').textContent = b.title;
     let at;
-    try { at = localStorage.getItem(`page-${b.id}`); } catch {}
+    try { if (!admin) at = localStorage.getItem(`page-${b.id}`); } catch {}
     $('last').textContent = [b.file_path && b.file_path === last ? 'آخر كتاب فتحته.' : '', at ? `وصلت إلى صفحة ${at}.` : ''].join(' ').trim();
     [...$('shelf').children].forEach((t, n) => t.setAttribute('aria-pressed', n === current));
     book.classList.remove('turn', 'opening'); void book.offsetWidth; book.classList.add('turn');
@@ -178,6 +182,7 @@ async function libraryPage() {
     setTimeout(() => location.assign(`reader.html?book=${b.id}`), 700);
   };
   function record(b) {
+    if (admin) return;
     try { localStorage.setItem('last', b.file_path); } catch {}
     if (!preview) db.from('opens').insert({ book_id: b.id }).then();
   }
@@ -198,7 +203,7 @@ async function libraryPage() {
     mine.forEach(b => {
       const card = make('button', { type: 'button', className: 'bcard' });
       let at;
-      try { at = localStorage.getItem(`page-${b.id}`); } catch {}
+      try { if (!admin) at = localStorage.getItem(`page-${b.id}`); } catch {}
       const note = make('small', { textContent: at ? `وصلت إلى صفحة ${at}.` : '' });
       note.setAttribute('role', 'status');
       card.append(make('img', { src: b.cover, alt: '', loading: 'lazy' }), make('b', { textContent: b.title }), note);
