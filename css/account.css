@@ -54,3 +54,22 @@
 /* من غير فراغات على الجناب */
 body.acc #me{max-width:none;width:100%;margin:0;padding:12px;box-sizing:border-box}
 #me .ac-grid h2{margin:0 0 4px}
+/* الموبايل: القائمة كلها ظاهرة من غير سحب */
+@media(max-width:800px){
+  body.acc #me{padding:8px}
+  #me .ac-grid{gap:10px;margin-top:10px}
+  #me .ac-side{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;overflow:visible}
+  #me .ac-side :is(button,a){flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:10px 2px;font-size:.72rem;line-height:1.4;text-align:center;white-space:normal}
+  #me .ac-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #me .ac-tile{flex-direction:column;gap:8px;padding:12px 4px;text-align:center}
+  #me .ac-tile i{width:40px;height:40px}
+}
+/* البانر: الأزرار بشكل ومقاس واحد، ومتوسّط على الموبايل */
+#me .ac-banner>:is(button,a){display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;border-radius:99px!important;box-sizing:border-box;line-height:1.4}
+@media(max-width:800px){
+  #me .ac-banner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;gap:10px;padding:22px 12px}
+  #me .ac-banner :is(.face,.ac-name){grid-column:1/-1;margin:0}
+  #me .ac-name{min-width:0;max-width:100%;margin-bottom:6px}
+  #me .ac-name :is(h1,p){text-align:center}
+  #me .ac-banner>:is(button,a){width:100%;padding:10px 6px;font-size:.875rem;text-align:center}
+}

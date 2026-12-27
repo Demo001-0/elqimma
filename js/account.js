@@ -73,7 +73,7 @@
   const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
   const card = (title, ...kids) => h('section', 'dz-card', h('h2', '', title), ...kids);
   const status = el('p', { role: 'status' });
-  // الخطة وتاريخ الامتحان محفوظين في حساب الطالب، فبيظهروا على أي جهاز
+  // الخطة محفوظة في حساب الطالب، فبيظهروا على أي جهاز
   let queue = Promise.resolve();
   const save = data => queue = queue.then(async () => {
     const { error } = await db.auth.updateUser({ data });
@@ -86,17 +86,6 @@
     h('p', '', last ? t(`${last.b.title}، صفحة ${last.s.page} من ${last.b.pages}`, `${last.b.title}, page ${last.s.page} of ${last.b.pages}`) : t('اختر أول مادة وابدأ.', 'Choose your first subject.')),
     ...(last ? [el('progress', { max: 100, value: last.pct })] : []), go,
     el('a', { className: 'link', href: 'index.html#reviews' }, t('شاركنا رأيك', 'Share your opinion')));
-
-  const count = h('p', 'dz-big');
-  const exam = el('input', { type: 'date', value: meta.exam || '' });
-  const paintExam = () => {
-    if (!exam.value) return count.textContent = t('حدّد موعد امتحانك', 'Set your exam date');
-    const n = Math.round((new Date(`${exam.value}T00:00`) - new Date().setHours(0, 0, 0, 0)) / 864e5);
-    count.textContent = n < 0 ? t('الموعد فات، حدّثه', 'That date has passed') : n === 0 ? t('امتحانك اليوم، بالتوفيق!', 'Exam day, good luck!')
-      : t(`باقي ${n} يوم`, `${n} days left`) + (left ? t(` · حوالي ${Math.ceil(left / n)} صفحة يوميًا`, ` · about ${Math.ceil(left / n)} pages a day`) : '');
-  };
-  exam.onchange = () => { paintExam(); save({ exam: exam.value }); };
-  paintExam();
 
   let plan = Array.isArray(meta.plan) ? meta.plan : [];
   const list = el('ul', { className: 'dz-tasks' });
@@ -158,7 +147,7 @@
         tile('book', rows.filter(r => r.s).length, t('مادة بدأتها', 'subjects started')),
         tile('check', `${overall}%`, t('إنجازك', 'progress')),
         tile('streak', streak, t('أيام متتالية', 'day streak')))),
-      h('div', 'dz', hero, card(t('العد التنازلي للامتحان', 'Exam countdown'), count, exam)),
+      h('div', 'dz', hero),
       block(t('دفتر ملاحظاتي', 'My notebook'), h('p', 'dz-big', String(notes.length)), btn('link', t('افتح الدفتر', 'Open notebook'), () => show('notes'))),
       block(t('أيام نشاطك في آخر 28 يوم', 'Active days, last 28'), h('div', 'days', ...last28.map(d => el('i', { className: days.has(d.toDateString()) ? 'on' : '', title: date(d) }))))],
     subjects: [block(t('تقدّمك في كل مادة', 'Your progress'), covers, panel)],

@@ -23,6 +23,7 @@ function studyStore() {
 
 async function studyPush() {
   clearTimeout(saveTimer); saveTimer = 0;
+  if (!studyUser) return void (el$('saved').textContent = 'الحفظ على هذا الجهاز فقط.');
   const { error } = await db.from('study').upsert({ user_id: studyUser, book_id: id, page: study.page, marks: study.marks, updated_at: new Date(study.t).toISOString() });
   el$('saved').textContent = error ? 'الحفظ على هذا الجهاز فقط حاليًا.' : 'تم الحفظ.';
 }

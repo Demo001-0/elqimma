@@ -149,7 +149,6 @@ addEventListener('resize', () => {
 (async () => {
   if (!db) return say('وضع المعاينة: يحتاج القارئ إلى Supabase وملف PDF.');
   const { data: { session } } = await db.auth.getSession();
-  if (!session) return location.replace('index.html');
   const { data: book } = await db.from('books').select('*').eq('id', id).maybeSingle();
   if (!book) return location.replace('library.html');
   document.documentElement.style.setProperty('--c', book.color);
@@ -163,7 +162,7 @@ addEventListener('resize', () => {
   $('total').textContent = `من ${total}`;
   let saved = 1;
   try { saved = +localStorage.getItem(key) || 1; } catch {}
-  const resume = await studyLoad(session.user.id, saved);
+  const resume = await studyLoad(session?.user.id || '', saved);
   const start = Number(new URLSearchParams(location.search).get('page')) || resume;
   page = Math.min(Math.max(1, start), total);
   build();

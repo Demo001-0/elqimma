@@ -95,3 +95,21 @@ body.login:not(.signing) .switch [data-mode=login],body.login.signing .switch [d
 
 /* المتصفح بيلوّن الخانة لما يملاها لوحده (autofill): نأجّل اللون ده علشان تفضل شفافة */
 .field input:-webkit-autofill,.field input:-webkit-autofill:hover,.field input:-webkit-autofill:focus{-webkit-text-fill-color:var(--text);caret-color:var(--text);transition:background-color 0s 600000s!important}
+
+/* ===== اللايت مود ===== */
+:root[data-theme=light] body.login{--bg:#f3f7fc;--surface:#fff;--line:#d5e1ef;--text:#111f2e;--muted:#52667d;--gold:#2c5b90;--on-gold:#fff;--logo-a:#3c608a;--logo-b:#1e3957;color-scheme:light}
+[data-theme=light] .login-bg{background:var(--bg)}
+[data-theme=light] .login-bg::after{background:linear-gradient(270deg,#f3f7fcf5 4%,#f3f7fcd9 34%,#f3f7fc00 58%),linear-gradient(#f3f7fcb3,#f3f7fc00 22%)}
+[data-theme=light] .login .top-bar{background:#ffffffd9;border-color:#2c5b9026}
+[data-theme=light] .pitch h1{text-shadow:0 2px 18px #fff}
+[data-theme=light] .pitch li i{background:#2c5b9014;border-color:#2c5b9040}
+[data-theme=light] .login .pitch .motto{border-color:#2c5b9040}
+[data-theme=light] .login-card{background:#ffffffe6;border-color:#2c5b9033;box-shadow:0 24px 60px #1a2f4626}
+[data-theme=light] .field,[data-theme=light] .cap-row button{background:#fff}
+[data-theme=light] .switch{background:#eaf1f9;border-color:#2c5b9040}
+[data-theme=light] .login .cap-img{background:radial-gradient(#2c5b9026 1px,#0000 1.6px) 0 0/11px 11px,#fff}
+[data-theme=light] .login #guest{border-color:#2c5b9066}
+[data-theme=light] .login #guest:hover{background:#2c5b9012}
+@media(max-width:900px){
+  [data-theme=light] .login-bg::after{background:linear-gradient(#f3f7fc99,#f3f7fc00 20%,#f3f7fce0 75%)}
+}

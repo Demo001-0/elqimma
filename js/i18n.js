@@ -138,7 +138,7 @@
 6 مواد|6 subjects
 طالب يشير إلى العنوان|Student pointing at the headline
 اختر مادتك وابدأ|Pick your subject and start
-12 كتابًا، اختر القسم واعرض موادك.|12 books. Pick your section.
+13 كتابًا، اختر القسم واعرض موادك.|13 books. Pick your section.
 الكل|All
 علمي|Science
 دعاء المذاكرة|Study supplication
@@ -175,7 +175,7 @@
 لغات|Languages
 السابق|Previous
 التالي|Next
-12 كتابًا|12 books
+13 كتابًا|13 books
 الصف الثالث الثانوي|Third secondary
 علمي وأدبي|Science and Arts
 ثانوي أزهري|Al-Azhar Secondary
@@ -186,6 +186,7 @@
 الحديث|Hadith
 الفقه الشافعي|Shafi’i Fiqh
 الميراث|Inheritance Law
+النحو|Arabic Grammar
 أقسام دراسية|Study sections
 كتاب متاح|Books available
 كتب للثانوي الأزهري|Al-Azhar Secondary books
@@ -196,6 +197,7 @@
 مقارنات|Comparisons
 بنك أسئلة|Question bank
 امتحانات شاملة|Full exams
+اسمك|Your name
 مراجعة وملخص|Review and summary
 الإعلان|The ad
 دقيقة ونصف تعرّفك على سلسلة القمّة من الداخل.|A minute and a half inside the Al-Qimma series.

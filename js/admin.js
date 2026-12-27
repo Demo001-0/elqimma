@@ -36,6 +36,10 @@ async function load() {
       all(() => db.from('students').select('*').order('created_at', { ascending: false })),
       all(() => db.from('opens').select('user_id,book_id,created_at').order('id', { ascending: false }))
     ]);
+    // حساب الأدمن مش طالب: ما يظهرش في الجدول ولا يتحسب في الأرقام
+    const me = (await db.auth.getSession()).data.session.user.id;
+    students = students.filter(s => s.id !== me);
+    opens = opens.filter(o => o.user_id !== me);
   }
   if (db && isAdmin) {
     try { reviews = await all(() => db.from('reviews').select('*').order('created_at', { ascending: false })); noReviews = false; }

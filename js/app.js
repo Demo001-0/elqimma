@@ -78,8 +78,11 @@ async function libraryPage() {
   $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.replace('index.html'); };
   if (db) {
     const { data: { session } } = await db.auth.getSession();
-    preview = !session && location.search === '?guest';
-    if (!session && !preview) return location.replace('index.html');
+    preview = !session;
+    if (preview) {
+      $('logout').lastChild.textContent = 'تسجيل الدخول';
+      $('logout').onclick = () => location.assign('login.html');
+    }
   }
   if (db && !preview) {
     const { data: { session } } = await db.auth.getSession();
@@ -91,6 +94,8 @@ async function libraryPage() {
       const { data: me } = await db.from('students').select('active').eq('id', session.user.id).maybeSingle();
       if (me && !me.active) return $('msg').textContent = 'حسابك موقوف. تواصل مع إدارة المنصة لتفعيله.';
     }
+  }
+  if (db) {
     const { data, error } = await db.from('books').select('*').order('id');
     // لو جدول الكتب لسه فاضي أو مش موجود، اعرض الأغلفة الثابتة
     if (error) console.error('books:', error.message);
@@ -154,7 +159,6 @@ async function libraryPage() {
     book.classList.remove('turn'); book.classList.add('opening');
     const fail = text => { book.classList.remove('opening'); $('open').disabled = false; $('msg').textContent = text; };
     if (!db) return setTimeout(() => fail('وضع المعاينة: اربط Supabase لتفتح الكتب.'), 900);
-    if (preview) return location.assign('login.html?signup');
     $('open').disabled = true;
     if (!b.pages) return fail('لم يُرفع الكتاب بعد.');
     record(b);
@@ -162,7 +166,7 @@ async function libraryPage() {
   };
   function record(b) {
     try { localStorage.setItem('last', b.file_path); } catch {}
-    db.from('opens').insert({ book_id: b.id }).then();
+    if (!preview) db.from('opens').insert({ book_id: b.id }).then();
   }
 
   // الهاتف: كل كتاب في كارت لوحده، متقسمين بالأقسام
@@ -171,7 +175,7 @@ async function libraryPage() {
     'اللغة العربية': 'علمي وأدبي', 'اللغة الإنجليزية': 'علمي وأدبي',
     'التاريخ': 'أدبي', 'الجغرافيا': 'أدبي',
     'التفسير': 'الثانوي الأزهري', 'التوحيد': 'الثانوي الأزهري', 'الحديث': 'الثانوي الأزهري',
-    'الفقه الشافعي': 'الثانوي الأزهري', 'الميراث': 'الثانوي الأزهري'
+    'الفقه الشافعي': 'الثانوي الأزهري', 'الميراث': 'الثانوي الأزهري', 'النحو': 'الثانوي الأزهري'
   };
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
   ['علمي', 'علمي وأدبي', 'أدبي', 'الثانوي الأزهري', 'مواد أخرى'].forEach(name => {
@@ -187,8 +191,7 @@ async function libraryPage() {
       card.append(make('img', { src: b.cover, alt: '', loading: 'lazy' }), make('b', { textContent: b.title }), note);
       card.onclick = () => {
         if (!db) return note.textContent = 'وضع المعاينة: اربط Supabase لتفتح الكتب.';
-        if (preview) return location.assign('login.html?signup');
-        if (!b.pages) return note.textContent = 'لم يُرفع الكتاب بعد.';
+            if (!b.pages) return note.textContent = 'لم يُرفع الكتاب بعد.';
         record(b);
         location.assign(`reader.html?book=${b.id}`);
       };
