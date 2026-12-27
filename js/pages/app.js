@@ -13,7 +13,7 @@ const arabic = m => /saving new user/i.test(m) ? 'تعذّر إنشاء الحس
   : /rate limit/i.test(m) ? 'محاولات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.'
   : 'حدثت مشكلة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.';
 
-// كابتشا من عندنا: قاعدة البيانات بترسم الرقم وبتتأكد منه (supabase/8-captcha.sql)
+// كابتشا من عندنا: قاعدة البيانات بترسم الرقم وبتتأكد منه (supabase/08-captcha.sql)
 function captcha() {
   const box = document.createElement('div');
   box.className = 'captcha su'; box.hidden = true;
@@ -37,10 +37,18 @@ function captcha() {
   return { load, solve };
 }
 
+// حساب زائر قديم لسه متسجّل على الجهاز: نخرّجه ويتعامل كزائر من غير حساب
+async function currentSession() {
+  const { session } = (await db.auth.getSession()).data;
+  if (!session?.user.is_anonymous) return session;
+  await db.auth.signOut({ scope: 'local' });
+  return null;
+}
+
 async function authPage() {
   let signup = false;
   const guard = captcha();
-  if (db && (await db.auth.getSession()).data.session) return goHome();
+  if (db && await currentSession()) return goHome();
   document.querySelectorAll('[data-mode]').forEach(tab => tab.onclick = () => {
     signup = tab.dataset.mode === 'signup';
     document.body.classList.toggle('signing', signup);
@@ -54,7 +62,7 @@ async function authPage() {
   $('form').onsubmit = async e => {
     e.preventDefault();
     if (!db) return location.assign('library.html');
-    const { name, phone, email, password } = Object.fromEntries(new FormData(e.target));
+    const { name, email, password } = Object.fromEntries(new FormData(e.target));
     $('submit').disabled = true;
     const captcha_id = signup ? await guard.solve() : undefined;
     if (signup && !captcha_id) {
@@ -63,7 +71,7 @@ async function authPage() {
       return $('msg').textContent = 'الرقم غير صحيح. اكتب الرقم الجديد.';
     }
     const { data, error } = signup
-      ? await db.auth.signUp({ email, password, options: { data: { full_name: name, phone, captcha_id } } })
+      ? await db.auth.signUp({ email, password, options: { data: { full_name: name, captcha_id } } })
       : await db.auth.signInWithPassword({ email, password });
     $('submit').disabled = false;
     if (error && signup) guard.load();
@@ -77,8 +85,7 @@ async function libraryPage() {
   let books = demo, preview = false;   // preview: زائر من غير جلسة، يشوف الكتب بس
   $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.replace('index.html'); };
   if (db) {
-    const { data: { session } } = await db.auth.getSession();
-    preview = !session;
+    preview = !await currentSession();
     if (preview) {
       $('logout').lastChild.textContent = 'تسجيل الدخول';
       $('logout').onclick = () => location.assign('login.html');

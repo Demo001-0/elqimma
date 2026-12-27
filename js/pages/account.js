@@ -13,6 +13,7 @@
   const user = session.user, uid = user.id;
   // الأدمن مكانه لوحة التحكم، إلا لو فتح «حسابي» من جواها
   if (location.hash !== '#me' && (await db.rpc('is_admin')).data === true) return location.replace('iluv1.html');
+  window.track?.ask();   // أول مرة بعد الدخول: ماذا تدرس؟
   db.rpc('is_admin').then(({ data }) => data && document.getElementById('logout').insertAdjacentHTML('beforebegin', '<a href="iluv1.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>لوحة التحكم</a>'));
   const [me, books, study, opens] = await Promise.all([
     db.from('students').select('*').eq('id', uid).maybeSingle(),
@@ -153,7 +154,7 @@
     subjects: [block(t('تقدّمك في كل مادة', 'Your progress'), covers, panel)],
     notes: [block(t('دفتر ملاحظاتي', 'My notebook'), ...(notes.length ? notes : [h('p', '', t('ضع علامة على أي صفحة أثناء المذاكرة، وستجدها هنا.', 'Bookmark any page while studying and it will show up here.'))]))],
     plan: [h('div', 'dz', card(t('خطة مذاكرتي', 'My study plan'), list, input, btn('link', t('أضف', 'Add'), add)), card(t('مؤقّت التركيز', 'Focus timer'), clock, start25))],
-    settings: [block(t('بيانات الحساب', 'Account details'), h('p', '', name), h('p', '', user.email || ''), h('p', '', info.phone || meta.phone || ''),
+    settings: [block(t('بيانات الحساب', 'Account details'), h('p', '', name), h('p', '', user.email || ''),
         h('p', '', t('معنا منذ ', 'Member since ') + date(user.created_at)),
         h('p', '', info.active === false ? t('الحساب موقوف، تواصل مع الإدارة.', 'Account paused. Contact the administration.') : t('الحساب مفعّل', 'Account active'))),
       ...(user.email ? [block(t('تغيير كلمة المرور', 'Change password'), pass, btn('link', t('حفظ', 'Save'), changePass))] : [])]

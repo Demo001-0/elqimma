@@ -1,4 +1,4 @@
--- شغّله مرة واحدة بعد 3-protect.sql : علامات وملاحظات كل طالب وآخر صفحة وصلها
+-- شغّله مرة واحدة بعد 03-protect.sql : علامات وملاحظات كل طالب وآخر صفحة وصلها
 create table public.study (
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
   book_id int not null references public.books on delete cascade,

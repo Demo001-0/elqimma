@@ -30,12 +30,11 @@
 أضف الكتاب|Add book
 الطلاب|Students
 الاسم|Name
-الهاتف|Phone
 البريد الإلكتروني|Email
 تاريخ التسجيل|Joined
 الحالة|Status
 اسم المادة|Subject name
-ابحث بالاسم أو الهاتف أو البريد الإلكتروني|Search by name, phone or email
+ابحث بالاسم أو البريد الإلكتروني|Search by name or email
 تسجيل الدخول|Log in
 طريقك للقمّة|Your way to the top
 كتب الصف الثالث الثانوي، العلمي والأدبي، وكذلك الثانوي الأزهري. على الهاتف أو الحاسوب.|Third-year secondary books for science, arts and Al-Azhar students. On your phone or laptop.
@@ -47,7 +46,7 @@
 اقرأ وتابع من حيث توقفت|Read and pick up where you left off
 يتذكّر القارئ آخر صفحة وصلت إليها على جهازك.|The reader remembers your last page on this device.
 كيف تبدأ؟|How to start
-باسمك ورقم هاتفك وبريدك.|With your name, phone number and email.
+باسمك وبريدك.|With your name and email.
 اختر المادة|Choose a subject
 من رف الكتب.|From the bookshelf.
 ذاكر|Study
@@ -68,7 +67,6 @@
 تسجيل الدخول|Log in
 حساب جديد|Sign up
 الاسم بالكامل|Full name
-رقم الهاتف|Phone number
 البريد الإلكتروني|Email
 كلمة المرور|Password
 دخول|Log in

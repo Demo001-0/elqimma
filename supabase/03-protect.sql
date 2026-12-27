@@ -1,4 +1,4 @@
--- شغّله مرة واحدة بعد 2-dashboard.sql : الطلاب يشوفوا صور الصفحات بس، مش ملف PDF
+-- شغّله مرة واحدة بعد 02-dashboard.sql : الطلاب يشوفوا صور الصفحات بس، مش ملف PDF
 alter table public.books add column pages int not null default 0;
 insert into storage.buckets (id,name,public) values ('pages','pages',false);
 drop policy "students open pdfs" on storage.objects;

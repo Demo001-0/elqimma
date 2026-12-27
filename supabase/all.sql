@@ -1,6 +1,6 @@
 -- كل حاجة مرة واحدة: لمشروع Supabase جديد. انسخ الملف كله في SQL Editor واضغط Run.
 
--- ===== 1-setup =====
+-- ===== 01-setup =====
 -- شغّل الملف كله مرة واحدة في SQL Editor
 create table public.books (
   id int generated always as identity primary key,
@@ -36,7 +36,7 @@ end $$;
 create trigger on_signup after insert on auth.users for each row execute function public.add_student();
 
 
--- ===== 4-new-books =====
+-- ===== 04-new-books =====
 -- شغّله مرة واحدة: بيضيف الكتب الجديدة
 insert into public.books (title,color,cover,file_path) values
 ('اللغة العربية','#c99a5b','assets/arabic.webp','arabic.pdf'),
@@ -47,8 +47,8 @@ insert into public.books (title,color,cover,file_path) values
 ('الميراث','#62c2bd','assets/mirath.webp','mirath.pdf');
 
 
--- ===== 2-dashboard =====
--- شغّله مرة واحدة بعد 1-setup.sql
+-- ===== 02-dashboard =====
+-- شغّله مرة واحدة بعد 01-setup.sql
 alter table public.students add column active boolean not null default true;
 insert into public.students (id,full_name,phone,email)
   select id, raw_user_meta_data->>'full_name', raw_user_meta_data->>'phone', email from auth.users on conflict do nothing;
@@ -91,8 +91,8 @@ grant execute on function public.is_admin(), public.is_active() to authenticated
 insert into public.admins select id from auth.users where email = 'teacher@example.com';
 
 
--- ===== 3-protect =====
--- شغّله مرة واحدة بعد 2-dashboard.sql : الطلاب يشوفوا صور الصفحات بس، مش ملف PDF
+-- ===== 03-protect =====
+-- شغّله مرة واحدة بعد 02-dashboard.sql : الطلاب يشوفوا صور الصفحات بس، مش ملف PDF
 alter table public.books add column pages int not null default 0;
 insert into storage.buckets (id,name,public) values ('pages','pages',false);
 drop policy "students open pdfs" on storage.objects;
@@ -103,8 +103,8 @@ create policy "admin manages files" on storage.objects for all to authenticated
   with check (bucket_id in ('books','covers','pages') and public.is_admin());
 
 
--- ===== 5-study =====
--- شغّله مرة واحدة بعد 3-protect.sql : علامات وملاحظات كل طالب وآخر صفحة وصلها
+-- ===== 05-study =====
+-- شغّله مرة واحدة بعد 03-protect.sql : علامات وملاحظات كل طالب وآخر صفحة وصلها
 create table public.study (
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
   book_id int not null references public.books on delete cascade,

@@ -1,4 +1,4 @@
--- شغّله مرة واحدة بعد 1-setup.sql
+-- شغّله مرة واحدة بعد 01-setup.sql
 alter table public.students add column active boolean not null default true;
 insert into public.students (id,full_name,phone,email)
   select id, raw_user_meta_data->>'full_name', raw_user_meta_data->>'phone', email from auth.users on conflict do nothing;

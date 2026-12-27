@@ -14,7 +14,10 @@
   if (!['gen', 'azh'].includes(pick?.type) || !['sci', 'art'].includes(pick?.branch)) pick = null;
   const mine = pick && subjects[pick.type === 'azh' ? 'azh' : pick.branch];
   // المكتبة بتسأل هنا. أي مادة جديدة مش في القوايم بتظهر للكل
-  window.track = { has: title => !mine || !known.includes(title) || mine.includes(title) };
+  window.track = {
+    has: title => !mine || !known.includes(title) || mine.includes(title),
+    ask: () => { if (!pick) open(false); }   // بتفتح النافذة لو لسه ما اختارش
+  };
 
   const icon = d => `<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i>`;
   const option = (value, title, hint, d) => `<button type="button" data-v="${value}">${icon(d)}<b>${title}</b><small>${hint}</small></button>`;
@@ -72,5 +75,6 @@
     chip.onclick = () => open(true);
     spot.id === 'msg' ? spot.after(chip) : spot.append(chip);
   }
-  if (!pick) open(false);
+  // النافذة ما بتظهرش غير بعد الدخول: هنا في المكتبة (طالب أو زائر)، و«حسابي» بينادي track.ask() بعد ما يتأكد من الحساب
+  if ($('#msg.track-here')) window.track.ask();
 })();

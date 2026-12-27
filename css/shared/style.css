@@ -548,3 +548,13 @@ button:not(.cc,.bcard,.resume,.summit,#shelf>*,.filters>*,.chapters>*),
   :root body.acc .dash table th,:root body.acc .dash table td{white-space:normal;padding:10px 6px}
   :root body.acc .dash table td{overflow-wrap:anywhere}
 }
+
+/* لوحة التحكم على الهاتف: خط وكروت أصغر */
+@media(max-width:600px){
+  :root body.acc .dash h1{font-size:1.35rem}
+  :root body.acc .dash h2{font-size:1.05rem}
+  :root body.acc .dash .views button{font-size:.8125rem;padding:6px 12px;min-height:38px}
+  :root body.acc .dash .stat{padding:12px 14px;font-size:.75rem}
+  :root body.acc .dash .stat b{font-size:1.4rem}
+  :root body.acc .dash .box{padding:12px}
+}

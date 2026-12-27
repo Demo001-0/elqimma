@@ -1,24 +1,27 @@
 # منصة القمّة
 
 ## الملفات
-- `*.html` : صفحات المنصة (البداية `index.html`)
-- `css/` : التنسيق
-- `js/` : الكود، ومفاتيح Supabase في `js/config.js`
+- `*.html` : صفحات المنصة (البداية `index.html`، ولوحة الأستاذ `iluv1.html`)
+- `css/shared/` و`js/shared/` : المشترك بين الصفحات (مفاتيح Supabase في `js/shared/config.js`)
+- `css/pages/` و`js/pages/` : الدخول، «حسابي»، المكتبة، لوحة التحكم
+- `css/reader/` و`js/reader/` : صفحة القراءة
+- `js/home/` : الصفحة الرئيسية
+- `supabase/` : ملفات قاعدة البيانات بالترتيب
+- `tools/` : تشفير الكتب
 - `assets/` : اللوجو وأغلفة الكتب
-- `supabase/` : ملفات قاعدة البيانات
 
 ## التشغيل
-1. في SQL Editor شغّل `supabase/1-setup.sql`.
-2. حط الـ URL ومفتاح anon في `js/config.js`.
+1. في SQL Editor شغّل `supabase/01-setup.sql`.
+2. حط الـ URL ومفتاح anon في `js/shared/config.js`.
 3. ارفع الفولدر على Netlify أو Vercel.
 4. اعمل حساب الأستاذ من المنصة.
-**مهم:** بعد الخطوة 1 شغّل كمان `supabase/4-new-books.sql` مرة واحدة، وإلا هيظهر 6 كتب بس من 12.
-5. حط إيميله في آخر سطر في `2-dashboard.sql` وشغّله، وبعده `3-protect.sql`.
-- بعد `3-protect.sql` شغّل `5-study.sql` علشان علامات وملاحظات الطلاب تتحفظ على حسابهم.
+**مهم:** بعد الخطوة 1 شغّل كمان `supabase/04-new-books.sql` مرة واحدة، وإلا هيظهر 6 كتب بس من 12.
+5. حط إيميله في آخر سطر في `02-dashboard.sql` وشغّله، وبعده `03-protect.sql`.
+- بعد `03-protect.sql` شغّل `05-study.sql` علشان علامات وملاحظات الطلاب تتحفظ على حسابهم.
 6. لكل كتاب: افتح `tools/encrypt.html` في Chrome أو Edge، اختار رقم الكتاب والـ PDF وفولدر الموقع، وبعدين ارفع الموقع والزق الـ SQL في SQL Editor.
 
 ## الكابتشا
-بعد رفع الموقع شغّل `supabase/8-captcha.sql` مرة واحدة. الرقم بيتولّد ويتأكد منه في قاعدة البيانات، على التسجيل بس.
+بعد رفع الموقع شغّل `supabase/08-captcha.sql` مرة واحدة. الرقم بيتولّد ويتأكد منه في قاعدة البيانات، على التسجيل بس.
 
 ## صفحات الكتب
 - `books/{id}/{n}.bin`: صفحات WebP مشفّرة بـ AES-GCM، وكل كتاب ليه مفتاح في جدول `book_keys`.
@@ -30,6 +33,6 @@
 
 
 ## دخول الزائر
-1. في Supabase: Authentication ← Sign In / Providers ← فعّل Allow anonymous sign-ins.
-2. شغّل `supabase/9-guest.sql` في SQL Editor.
-- من غير الخطوتين الزائر بيشوف الكتب بس، ولما يفتح كتاب بيتحوّل لصفحة التسجيل.
+الزائر بيتصفح ويقرا من غير ما يتعمل له حساب.
+1. في Supabase: Authentication ← Sign In / Providers ← اقفل Allow anonymous sign-ins.
+2. شغّل `supabase/14-no-guest-accounts.sql` في SQL Editor.

@@ -100,7 +100,7 @@ function showWeek() {
 
 const found = () => {
   const q = $('search').value.trim().toLowerCase(), state = $('state').value;
-  return students.filter(s => `${s.full_name} ${s.phone} ${s.email}`.toLowerCase().includes(q) && (!state || String(s.active) === state));
+  return students.filter(s => `${s.full_name} ${s.email}`.toLowerCase().includes(q) && (!state || String(s.active) === state));
 };
 
 function showStudents() {
@@ -108,7 +108,7 @@ function showStudents() {
     const mine = opens.filter(o => o.user_id === s.id);
     const btn = el('button', s.active ? 'مفعّل، إيقاف' : 'موقوف، تفعيل');
     btn.onclick = () => run(async () => ok(await db.from('students').update({ active: !s.active }).eq('id', s.id)), 'تم تغيير حالة الطالب.');
-    return row([s.full_name, s.phone, s.email, day(s.created_at), mine.length,
+    return row([s.full_name, s.email, day(s.created_at), mine.length,
       books.find(b => b.id === mine[0]?.book_id)?.title || '—', day(mine[0]?.created_at), btn]);
   }));
   label('rows');
@@ -125,11 +125,11 @@ $('pdf').onclick = () => {
   const list = [...found()].sort((a, b) => String(a.full_name ?? '').localeCompare(String(b.full_name ?? ''), 'ar'));
   const report = el('div', '', { id: 'report', dir: 'rtl' });
   const table = el('table'), head = el('thead'), body = el('tbody'), top = el('tr');
-  top.append(...['م', 'الاسم', 'الهاتف', 'البريد الإلكتروني', 'تاريخ التسجيل', 'الحالة'].map(t => el('th', t)));
+  top.append(...['م', 'الاسم', 'البريد الإلكتروني', 'تاريخ التسجيل', 'الحالة'].map(t => el('th', t)));
   head.append(top);
   body.append(...list.map((s, i) => {
-    const tr = row([i + 1, s.full_name, s.phone, s.email, day(s.created_at), s.active ? 'مفعّل' : 'موقوف']);
-    tr.cells[2].dir = tr.cells[3].dir = 'ltr';
+    const tr = row([i + 1, s.full_name, s.email, day(s.created_at), s.active ? 'مفعّل' : 'موقوف']);
+    tr.cells[2].dir = 'ltr';
     return tr;
   }));
   table.append(head, body);
@@ -146,7 +146,7 @@ $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.re
 (async () => {
   if (!db) {   // معاينة ببيانات تجريبية
     books = [{ title: 'الفيزياء', cover: 'assets/physics.webp' }];
-    students = [{ full_name: 'طالب تجريبي', phone: '01000000000', email: 'test@example.com', created_at: Date.now(), active: true }];
+    students = [{ full_name: 'طالب تجريبي', email: 'test@example.com', created_at: Date.now(), active: true }];
   } else {
     // الصفحة تفتح للجميع، والبيانات للأستاذ بس
     isAdmin = !!(await db.auth.getSession()).data.session && (await db.rpc('is_admin')).data === true;
