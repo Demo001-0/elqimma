@@ -27,3 +27,9 @@
 ## إعدادات Supabase
 - للدخول فوراً بعد التسجيل: اقفل Confirm email.
 - علشان "نسيت كلمة السر": ضيف رابط `reset.html` في Redirect URLs واربط Custom SMTP.
+
+
+## دخول الزائر
+1. في Supabase: Authentication ← Sign In / Providers ← فعّل Allow anonymous sign-ins.
+2. شغّل `supabase/9-guest.sql` في SQL Editor.
+- من غير الخطوتين الزائر بيشوف الكتب بس، ولما يفتح كتاب بيتحوّل لصفحة التسجيل.

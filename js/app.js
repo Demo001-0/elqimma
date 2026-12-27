@@ -74,11 +74,15 @@ async function authPage() {
 }
 
 async function libraryPage() {
-  let books = demo;
+  let books = demo, preview = false;   // preview: زائر من غير جلسة، يشوف الكتب بس
   $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.replace('index.html'); };
   if (db) {
     const { data: { session } } = await db.auth.getSession();
-    if (!session) return location.replace('index.html');
+    preview = !session && location.search === '?guest';
+    if (!session && !preview) return location.replace('index.html');
+  }
+  if (db && !preview) {
+    const { data: { session } } = await db.auth.getSession();
     const name = session.user.user_metadata.full_name;
     if (name) $('hello').textContent = `أهلاً يا ${name.split(' ')[0]}`;
     const { data: admin } = await db.rpc('is_admin');
@@ -149,6 +153,7 @@ async function libraryPage() {
     book.classList.remove('turn'); book.classList.add('opening');
     const fail = text => { book.classList.remove('opening'); $('open').disabled = false; $('msg').textContent = text; };
     if (!db) return setTimeout(() => fail('وضع المعاينة: اربط Supabase علشان الكتب تفتح.'), 900);
+    if (preview) return location.assign('login.html?signup');
     $('open').disabled = true;
     if (!b.pages) return fail('الكتاب لسه مترفعش.');
     record(b);
@@ -181,6 +186,7 @@ async function libraryPage() {
       card.append(make('img', { src: b.cover, alt: '', loading: 'lazy' }), make('b', { textContent: b.title }), note);
       card.onclick = () => {
         if (!db) return note.textContent = 'وضع المعاينة: اربط Supabase علشان الكتب تفتح.';
+        if (preview) return location.assign('login.html?signup');
         if (!b.pages) return note.textContent = 'الكتاب لسه مترفعش.';
         record(b);
         location.assign(`reader.html?book=${b.id}`);
