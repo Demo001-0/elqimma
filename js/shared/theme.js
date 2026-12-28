@@ -1,3 +1,17 @@
+// كل حساب ليه تقدّمه: لما الحساب يتغيّر على نفس الجهاز، نركن بيانات القديم ونرجّع بيانات الجديد
+(() => {
+  try {
+    const token = Object.keys(localStorage).find(k => /^sb-.+-auth-token$/.test(k));
+    const now = (token && JSON.parse(localStorage.getItem(token))?.user?.id) || 'guest';
+    const before = localStorage.getItem('owner') || 'old';   // old: بيانات قديمة مش معروف صاحبها
+    if (before === now) return;
+    const mine = Object.keys(localStorage).filter(k => /^(page-\d+|last|streak|planner)$/.test(k));
+    if (mine.length) localStorage.setItem(`keep-${before}`, JSON.stringify(Object.fromEntries(mine.map(k => [k, localStorage.getItem(k)]))));
+    mine.forEach(k => localStorage.removeItem(k));
+    Object.entries(JSON.parse(localStorage.getItem(`keep-${now}`)) || {}).forEach(([k, v]) => localStorage.setItem(k, v));
+    localStorage.setItem('owner', now);
+  } catch {}
+})();
 (() => {
   const root = document.documentElement;
   let saved;
