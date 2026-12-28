@@ -142,7 +142,9 @@
         el('small', '', t('تقدر ترجع للشرح ده في أي وقت من القائمة.', 'You can reopen this any time from the menu.')), ok);
       pop.onclose = () => { try { localStorage.setItem(seen, '1'); } catch {} pop.remove(); };
       document.body.append(pop);
+      pop.tabIndex = -1;
       pop.showModal();
+      pop.focus();
       pop.scrollTop = 0;
     }
 
