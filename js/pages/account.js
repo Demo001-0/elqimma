@@ -72,7 +72,7 @@
   // كل ملاحظة كارت لوحدها، وبعدها العلامات اللي صفحتها مفيهاش ملاحظات
   const notes = rows.flatMap(r => {
     const mine = written.filter(n => n.book_id === r.b.id);
-    return [...mine.map(n => noteCard(r, n.page, n.body)),
+    return [...(r.s?.marks?.pins || []).map(n => noteCard(r, n.page, `★ ${n.body}`)), ...mine.map(n => noteCard(r, n.page, n.body)),
       ...r.notes.filter(([p]) => !mine.some(n => String(n.page) === p)).map(([p, text]) => noteCard(r, p, own.error ? text : ''))];
   });
   // ===== لوحة الطالب =====

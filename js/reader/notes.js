@@ -41,12 +41,79 @@
     return el('li', {}, el('p', { dir: 'auto' }, note.body), el('div', { className: 'mn-row' }, edit, del));
   }
 
+  // ملاحظة على مكان في الصفحة: بتتحفظ مع التظليل (study.marks) من غير جداول ولا أعمدة جديدة
+  const loaded = () => typeof study !== 'undefined' && !!study;
+  const pins = () => loaded() ? study.marks.pins || [] : [];
+  const view = document.getElementById('view');
+  const stars = sheet => {
+    sheet.querySelectorAll('.pin').forEach(p => p.remove());
+    pins().filter(n => n.page === Number(sheet.dataset.n)).forEach(n => {
+      const star = el('button', { type: 'button', className: 'pin', title: n.body, ariaLabel: t('ملاحظة', 'Note') }, '★');
+      star.style.left = `${n.x / 10}%`; star.style.top = `${n.y / 10}%`;
+      star.onclick = e => { e.stopPropagation(); popup(n); };
+      sheet.append(star);
+    });
+  };
+  const allStars = () => view?.querySelectorAll('.pg').forEach(stars);
+
+  function popup(note, spot) {
+    const text = el('textarea', { rows: 4, maxLength: 1000, value: note?.body || '', placeholder: t('اكتب ملاحظتك', 'Write your note') });
+    const save = el('button', { type: 'button' }, t('حفظ', 'Save')), close = el('button', { type: 'button' }, t('إلغاء', 'Cancel'));
+    const del = el('button', { type: 'button', hidden: !note }, t('مسح', 'Delete'));
+    const info = el('p', { role: 'status' });
+    const box = el('dialog', { className: 'pin-pop' }, text, info, save, close, del);
+    const finish = () => { box.close(); paint(); };
+    box.onkeydown = e => e.stopPropagation();
+    box.onclose = () => box.remove();
+    close.onclick = () => box.close();
+    const store = list => { study.marks.pins = list; studyStore(); finish(); };
+    save.onclick = () => {
+      const body = text.value.trim();
+      if (!body) return text.focus();
+      if (!loaded()) return info.textContent = t('الكتاب لسه بيحمّل. حاول تاني.', 'The book is still loading. Try again.');
+      if (note) { note.body = body; store(pins()); }
+      else store([...pins(), { ...spot, body }]);
+    };
+    del.onclick = () => {
+      if (confirm(t('تمسح الملاحظة دي؟', 'Delete this note?'))) store(pins().filter(n => n !== note));
+    };
+    document.body.append(box);
+    box.showModal();
+    text.focus();
+  }
+
+  const pinning = on => document.body.classList.toggle('pinning', on);
+  addEventListener('notes:pin', () => {
+    if (document.body.classList.contains('pen')) document.getElementById('pen')?.click();
+    panel.classList.remove('open');
+    pinning(true);
+    window.qimma?.toast(t('المس المكان اللي عايز تكتب عنده.', 'Tap the spot for your note.'));
+  });
+  view?.addEventListener('click', e => {
+    const sheet = e.target.closest('.pg');
+    if (!document.body.classList.contains('pinning') || !sheet) return;
+    e.stopPropagation();
+    pinning(false);
+    const r = sheet.getBoundingClientRect(), at = v => Math.max(0, Math.min(1000, Math.round(v * 1000)));
+    popup(null, { page: Number(sheet.dataset.n), x: at((e.clientX - r.left) / r.width), y: at((e.clientY - r.top) / r.height) });
+  }, true);
+  // الصفحات بتتحمّل وتتفضّى وإنت بتقلّب، فالنجوم بتترسم مع كل صفحة
+  if (view) new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(x => x.nodeName === 'CANVAS' && stars(x.parentNode))))
+    .observe(view, { subtree: true, childList: true });
+
+  const pinButton = el('button', { type: 'button', onclick: () => dispatchEvent(new Event('notes:pin')) }, t('★ ملاحظة على مكان في الصفحة', '★ Note on a spot'));
+  root.prepend(el('div', { className: 'mn-row' }, pinButton));
+
   function paint() {
+    allStars();
     shown = current();
     const page = editing?.page || draftPage || shown;
     add.textContent = editing ? t(`احفظ التعديل (صفحة ${page})`, `Save changes (page ${page})`) : t(`احفظ في صفحة ${page}`, `Save to page ${page}`);
     const here = notes.filter(n => n.page === shown);
-    list.replaceChildren(...(here.length ? here.map(card) : [el('li', { className: 'mn-empty' }, t('لا توجد ملاحظات في هذه الصفحة.', 'No notes on this page.'))]));
+    const starred = pins().filter(n => n.page === shown).map(n => el('li', {}, el('p', { dir: 'auto' }, `★ ${n.body}`),
+      el('div', { className: 'mn-row' }, el('button', { type: 'button', onclick: () => popup(n) }, t('فتح', 'Open')))));
+    const all = [...starred, ...here.map(card)];
+    list.replaceChildren(...(all.length ? all : [el('li', { className: 'mn-empty' }, t('لا توجد ملاحظات في هذه الصفحة.', 'No notes on this page.'))]));
   }
 
   // الملاحظة تفضل مربوطة بالصفحة اللي بدأ يكتب فيها
@@ -70,5 +137,9 @@
   if (error) status.textContent = t('تعذّر تحميل ملاحظاتك. حدّث الصفحة.', 'Could not load your notes. Refresh the page.');
   notes = data || [];
   paint();
-  setInterval(() => { if (!panel.hidden && current() !== shown) paint(); }, 400);
+  let ready = loaded();
+  setInterval(() => {
+    if (panel.hidden || (current() === shown && ready === loaded())) return;
+    ready = loaded(); paint();
+  }, 400);
 })();

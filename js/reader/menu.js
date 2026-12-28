@@ -92,6 +92,10 @@ addEventListener('DOMContentLoaded', () => {
     const fabs = pen.parentNode;
     (el('tocbtn') ? el('tocbtn').after.bind(el('tocbtn')) : tools.prepend.bind(tools))(item(pen, t('قلم التظليل', 'Highlighter')), item(timer, ''));
 
+    const pin = make('button', { type: 'button' });
+    pin.onclick = () => dispatchEvent(new Event('notes:pin'));
+    el('notes').after(item(pin, t('ملاحظة على مكان', 'Note on a spot'), 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z'));
+
     pen.after(
       item(el('ink-clear'), t('مسح آخر تظليل', 'Remove last highlight'), 'M8 20h12M4 15l9-10 7 6-8 9H8zM9 10l7 6'),
       item(el('ink-clear-all'), t('مسح تظليل الكتاب كله', 'Erase all highlights in the book'), 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'));
@@ -102,9 +106,12 @@ addEventListener('DOMContentLoaded', () => {
     done.onclick = () => pen.click();
     fabs.append(done);
 
+    const reset = el('focus-reset');
+    timer.after(item(reset, t('إنهاء المؤقّت', 'End the timer'), 'M6 6l12 12M18 6L6 18'));
+
     const paint = () => {
       const on = timer.classList.contains('on');
-      timer.dataset.label = on ? t('إيقاف المؤقّت', 'Stop the timer') : t('مؤقّت التركيز', 'Focus timer');
+      timer.dataset.label = on ? (timer.classList.contains('paused') ? t('استئناف المؤقّت', 'Resume the timer') : t('إيقاف مؤقت', 'Pause the timer')) : t('مؤقّت التركيز', 'Focus timer');
       timer.setAttribute('aria-label', timer.dataset.label);
       clock.hidden = !on;
       clock.textContent = on ? timer.textContent : '';

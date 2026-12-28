@@ -129,9 +129,12 @@ addEventListener('reader:ready', () => {
   };
 
   // مؤقّت التركيز: 30 دقيقة مذاكرة وبعدها 5 استراحة
-  let end = 0, resting = false, tick;
-  const stop = () => { clearInterval(tick); end = 0; resting = false; timer.innerHTML = clockIcon; timer.classList.remove('on'); };
-  const start = minutes => { end = Date.now() + minutes * 60000; clearInterval(tick); tick = setInterval(paint, 1000); timer.classList.add('on'); paint(); };
+  let end = 0, left = 0, resting = false, tick;   // left: الباقي وهو واقف مؤقتًا
+  const reset = button('focus-reset', '✕', 'إنهاء المؤقّت');
+  reset.hidden = true;
+  const stop = () => { clearInterval(tick); end = left = 0; resting = false; reset.hidden = true; timer.innerHTML = clockIcon; timer.classList.remove('on', 'paused'); };
+  const pause = () => { left = Math.max(1000, end - Date.now()); clearInterval(tick); end = 0; timer.classList.add('paused'); };
+  const start = minutes => { end = Date.now() + minutes * 60000; left = 0; reset.hidden = false; clearInterval(tick); tick = setInterval(paint, 1000); timer.classList.remove('paused'); timer.classList.add('on'); paint(); };
   function paint() {
     const left = Math.max(0, Math.round((end - Date.now()) / 1000));
     timer.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
@@ -139,7 +142,8 @@ addEventListener('reader:ready', () => {
     if (resting) { stop(); return toast('انتهت الاستراحة، هيا نتابع.'); }
     resting = true; toast('أحسنت! خذ استراحة 5 دقائق.'); start(5);
   }
-  timer.onclick = () => end ? stop() : start(30);
+  timer.onclick = () => end ? pause() : start(left ? left / 60000 : 30);
+  reset.onclick = stop;
   document.body.append(box);
 
   const info = make('p', {});

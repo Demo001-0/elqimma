@@ -8,3 +8,10 @@
 #mynotes li{margin-bottom:10px;padding:10px 12px;border:1px solid var(--line,#8886);border-inline-start:4px solid #c9a24b;border-radius:10px;background:var(--surface,transparent);color:var(--text,inherit)}
 #mynotes li p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 #mynotes .mn-empty{border-style:dashed;font-size:.875rem}
+.pin{position:absolute;z-index:3;translate:-50% -50%;width:34px;height:34px;padding:0;border:0;background:none;color:#ffb300;font-size:28px;line-height:1;text-shadow:0 0 3px #000,0 1px 4px #0008;cursor:pointer}
+body.pen .pin{pointer-events:none}
+body.pinning #view .pg{cursor:crosshair}
+.pin-pop{box-sizing:border-box;width:min(92vw,420px);padding:16px;border:2px solid #c9a24b;border-radius:14px;background:var(--surface);color:var(--text)}
+.pin-pop::backdrop{background:#0009}
+.pin-pop textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.pin-pop button{font:inherit;min-height:44px;margin:10px 0 0;margin-inline-end:8px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
