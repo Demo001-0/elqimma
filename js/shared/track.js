@@ -9,16 +9,19 @@
   const known = Object.values(subjects).flat();
   const names = { gen: 'ثانوي عام', azh: 'ثانوي أزهري', sci: 'علمي', art: 'أدبي' };
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+  // الزائر (مش عامل دخول) بيشوف كل المواد ومابيتسألش عن شعبته
+  const member = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token/.test(k)); } catch { return false; } };
   let pick;
   try { pick = JSON.parse(localStorage.getItem('track')); } catch {}
   if (!['gen', 'azh'].includes(pick?.type) || !['sci', 'art'].includes(pick?.branch)) pick = null;
+  if (!member()) pick = null;
   const mine = pick && subjects[pick.type === 'azh' ? 'azh' : pick.branch];
   // المكتبة بتسأل هنا. أي مادة جديدة مش في القوايم بتظهر للكل
   window.track = {
     label: () => pick ? `${names[pick.type]}، ${names[pick.branch]}` : '',
     change: () => open(true),
     has: title => !mine || !known.includes(title) || mine.includes(title),
-    ask: () => { if (!pick) open(false); }   // بتفتح النافذة لو لسه ما اختارش
+    ask: () => { if (!pick && member()) open(false); }   // بتفتح النافذة لو لسه ما اختارش
   };
 
   const icon = d => `<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i>`;
