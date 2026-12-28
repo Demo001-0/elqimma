@@ -14,3 +14,8 @@
 .done .dh-tap{border-color:var(--gold);color:var(--gold)}
 /* الموبايل: 6 تبويبات في صفين */
 @media(max-width:800px){#me .ac-side>button:not(.out){flex-basis:calc((100% - 8px)/3)}}
+/* قايمة الأستاذ على الموبايل: 3 أزرار فوق، وتحتهم المكتبة والخروج */
+@media(max-width:800px){
+  #me .ac-side.admin>:is(a,button){flex:0 0 calc((100% - 8px)/3);flex-direction:column;justify-content:center;gap:6px;min-width:0;min-height:68px;margin:0;padding:8px 4px;font-size:.72rem;line-height:1.4;text-align:center;white-space:normal}
+  #me .ac-side.admin>a[href="library.html"],#me .ac-side.admin>.out{flex:1 1 40%;flex-direction:row;min-height:44px}
+}
