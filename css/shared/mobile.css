@@ -29,15 +29,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .mk-bar i{display:block;width:var(--v,50%);height:100%;border-radius:inherit;background:var(--k,var(--kd6b27e))}
 .mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mk-grid img{display:block;width:100%;border-radius:8px;aspect-ratio:600/848;object-fit:cover}
-.mk-page{flex:1;display:flex;flex-direction:column;gap:9px;padding:14px 12px;border-radius:10px;background:var(--kf4ecdb);color:var(--k2a2115);overflow:hidden}
-.mk-page i{display:block;height:4px;border-radius:9px;background:var(--k2a211533)}
-.mk-page i:nth-child(3n){width:66%}
-.mk-page mark{display:block;height:9px;width:80%;border-radius:3px;background:var(--kf0cd7a)}
 .mk-dock{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:7px 10px;border-radius:14px;background:#ffffff12}
 .mk-note{padding:8px 10px;border-radius:12px;background:#ffffff0f;border-inline-start:3px solid var(--k,var(--kd6b27e))}
 .mk-note small{display:block;opacity:.65}
-.mk-papers{display:grid;gap:8px;flex:1}
-.mk-papers span{display:grid;place-items:center;border-radius:10px;font-weight:700}
 
 /* ===== 3. أسئلة بتتكرر + الفوتر ===== */
 .faq{max-width:760px}
@@ -129,18 +123,7 @@ dialog.bsheet[open]{animation:sheet-up .34s cubic-bezier(.2,.8,.2,1)}
 
   /* ---------- الأرقام / المنصة / الخطوات ---------- */
   .landing .screen{padding:20px 14px}
-  .landing .views{justify-content:start;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}
-  .landing .views button{flex:none;border-radius:99px}
-  .landing .scene{grid-template-columns:1fr;gap:20px;min-height:470px;align-content:start;justify-items:center;text-align:center}
-  .landing .scene .mock{width:200px}
-  .landing .scene h3+p{max-width:30ch}
 
-  .landing .steps{position:relative;gap:12px}
-  .landing .steps::before{content:"";position:absolute;top:30px;bottom:30px;inset-inline-start:35px;border-inline-start:2px dashed color-mix(in srgb,var(--gold) 55%,#0000)}
-  .landing .steps li{position:relative;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;padding:16px;text-align:start}
-  .landing .steps li::before{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-size:1.125rem}
-  .landing .steps b{grid-column:2}
-  .landing .steps li{font-size:.875rem;line-height:1.7}
 
   /* ---------- زرار «اعمل حساب» العائم ---------- */
   .dock{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:8px;padding:8px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--surface) 82%,#0000);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 12px 32px var(--shadow);translate:0 160%;visibility:hidden;transition:translate .4s cubic-bezier(.2,.9,.3,1.1),visibility 0s .4s}

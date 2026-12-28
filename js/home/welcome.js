@@ -1,15 +1,22 @@
 (() => {
   const all = s => [...document.querySelectorAll(s)];
-  const tabs = all('.views button'), scenes = all('.scene');
-  let current = 0, timer;
+  // رحلة الطالب: 4 خطوات بالترتيب، بتبدأ من الأولى لما القسم يظهر وبتقف لما يختار بنفسه
+  const tour = document.querySelector('.tour'), tabs = all('.tour-steps button'), scenes = all('.tour-scene');
+  let current = 0, timer, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show = i => {
     current = i;
     scenes.forEach((s, n) => s.hidden = n !== i);
     tabs.forEach((t, n) => t.setAttribute('aria-pressed', n === i));
   };
-  tabs.forEach((t, i) => t.onclick = () => { clearInterval(timer); show(i); });
+  tabs.forEach((t, i) => t.onclick = () => { auto = false; clearInterval(timer); tour.classList.remove('auto'); show(i); });
   show(0);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((current + 1) % scenes.length), 4000);
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    tour.classList.toggle('auto', auto && e.isIntersecting);
+    if (!auto || !e.isIntersecting) return;
+    show(current);
+    timer = setInterval(() => show((current + 1) % scenes.length), 5000);
+  }, { threshold: .4 }).observe(tour);
 
   // صاحب الحساب يدخل على حسابه على طول، والأدمن على لوحة التحكم. الجديد والزائر يشوفوا الصفحة الرئيسية
   if (SUPABASE_URL.startsWith('http')) {

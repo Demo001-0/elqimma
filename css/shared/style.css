@@ -471,15 +471,6 @@ body.reading>#theme,body.reading>#lang{position:absolute}
   #shelf [aria-pressed=true]{translate:0 -22px;outline:2px solid var(--own);outline-offset:2px}
 }
 
-/* «تبدأ إزاي؟» مقاس وسط (ديسك توب) */
-@media(min-width:1051px){
-  .landing #start{width:100%;max-width:1360px;margin-inline:auto;padding:52px 30px}
-  #start h2{font-size:2.25rem;margin-bottom:28px}
-  #start .steps{gap:22px}
-  #start .steps li{min-height:290px;display:flex;flex-direction:column;justify-content:center;padding:32px 24px;font-size:1.125rem;text-align:center}
-  #start .steps li::before{font-size:4.25rem;line-height:1.2;margin-bottom:10px}
-  #start .steps b{font-size:1.5rem;margin-bottom:6px}
-}
 
 /* اختار قسمك: عرض دائري 3D */
 #sections{text-align:center;padding:48px 20px;overflow:hidden}

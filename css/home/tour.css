@@ -1,0 +1,47 @@
+/* «تعرّف على المنصة»: خطوات على اليمين والموبايل بيعرض الخطوة المختارة */
+.tour{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:40px;max-width:940px;margin-inline:auto;text-align:start}
+.tour-steps{display:grid;gap:10px}
+.tour-steps button{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;padding:14px 16px;text-align:start;background:none;overflow:hidden}
+.tour-steps i{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:800}
+.tour-steps b{font-size:1.0625rem}
+.tour-steps span{color:var(--muted);font-size:.875rem;font-weight:400;line-height:1.7}
+.tour-steps [aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.tour-steps [aria-pressed=true] i{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.tour.auto .tour-steps [aria-pressed=true]::after{content:"";position:absolute;bottom:0;inset-inline:0;height:3px;background:var(--gold);transform-origin:right;animation:tour-time 5s linear forwards}
+[dir=ltr] .tour.auto .tour-steps [aria-pressed=true]::after{transform-origin:left}
+@keyframes tour-time{from{transform:scaleX(0)}}
+.tour-scene>p{display:none}
+.tour .mock{width:240px;font-size:.75rem;gap:8px}
+.tm-head{font-size:.875rem;text-align:center}
+.mk-row small{display:block;opacity:.7}
+.tm-pick{position:relative;border-radius:8px;box-shadow:0 0 0 2px #7ea7d6}
+.tm-pick::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#ffffffb3;animation:tour-tap 1.5s ease-out infinite}
+@keyframes tour-tap{from{transform:scale(.4)}to{transform:scale(1.6);opacity:0}}
+.tm-page{position:relative;flex:1;display:flex;flex-direction:column;gap:11px;padding:16px 14px;border-radius:10px;background:#fdfbf4;color:#2a2115;overflow:hidden}
+.tm-page b{font-size:.9375rem;text-align:center}
+.tm-page i{display:block;height:4px;border-radius:9px;background:#2a211533}
+.tm-page i:nth-of-type(3n){width:64%}
+.tm-page mark{display:block;padding:6px;border-radius:6px;background:#ffe27a;color:#2a2115;text-align:center;font-weight:800;font-size:.875rem}
+.tm-page small{margin-top:auto;text-align:center;opacity:.6}
+.tm-stop{padding:2px 8px;border-radius:99px;background:#7ea7d6;color:#0c1f31;font-weight:700;white-space:nowrap}
+.tm-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.tm-modes span{padding:6px 2px;border-radius:8px;border:2px solid transparent;background:#ffffff14;font-size:.625rem;white-space:nowrap}
+/* نفس فلاتر القارئ الحقيقي (js/reader/study.js) */
+.tm-paper .tm-page{animation:tour-paper 4.8s steps(1) infinite}
+.tm-paper .tm-modes span{animation:tour-mode 4.8s steps(1) infinite}
+.tm-paper .tm-modes span:nth-child(2){animation-delay:-3.2s}
+.tm-paper .tm-modes span:nth-child(3){animation-delay:-1.6s}
+@keyframes tour-paper{0%{filter:none}33.33%{filter:sepia(.5)}66.66%{filter:invert(.9) hue-rotate(180deg)}}
+@keyframes tour-mode{0%{border-color:#7ea7d6}33.33%{border-color:transparent}}
+.tm-new{box-shadow:0 0 0 2px #7ea7d6}
+@media(max-width:820px){
+  .tour{grid-template-columns:minmax(0,1fr);gap:20px}
+  .tour-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .tour-steps button{display:flex;flex-direction:column;justify-content:start;gap:6px;padding:10px 2px;text-align:center}
+  .tour-steps b{font-size:.75rem;line-height:1.5}
+  .tour-steps i{width:32px;height:32px}
+  .tour-steps span{display:none}
+  .tour-scene{text-align:center}
+  .tour-scene>p{display:block;min-height:3.4em;margin:16px auto 0;max-width:32ch;color:var(--muted)}
+  .tour .mock{width:220px;text-align:right}
+}

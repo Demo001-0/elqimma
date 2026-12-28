@@ -46,6 +46,51 @@
 اقرأ وتابع من حيث توقفت|Read and pick up where you left off
 يتذكّر القارئ آخر صفحة وصلت إليها على جهازك.|The reader remembers your last page on this device.
 كيف تبدأ؟|How to start
+خطة كاملة من أول دخول حتى ليلة الامتحان.|A full plan, from your first visit to the night before the exam.
+أنشئ حسابًا باسمك وبريدك. للتجربة يمكنك الدخول كزائر، لكن تقدّم الزائر يبقى على جهازه فقط.|Create an account with your name and email. You can try as a guest, but guest progress stays on that device only.
+اختر نوع دراستك وشعبتك، لتظهر لك موادك فقط.|Pick your school type and branch so you only see your subjects.
+أضف المنصة إلى الشاشة الرئيسية لتفتحها كأي تطبيق.|Add the platform to your home screen and open it like any app.
+مرة واحدة|Once
+جهّز مكانك|Set up your space
+من «حسابي» افتح «خطة المذاكرة» واكتب مهامًا صغيرة ومحددة، مثل: الفيزياء من صفحة 20 إلى 30.|In My account, open Study plan and write small, specific tasks, such as: Physics, pages 20 to 30.
+وزّع موادك على الأيام، وابدأ كل يوم بالأصعب وأنت في أفضل تركيزك.|Spread your subjects across the days, and start each day with the hardest one while you are fresh.
+اترك يومًا خفيفًا للمراجعة وتعويض ما فاتك.|Keep one light day for review and catching up.
+أول كل أسبوع|Start of each week
+خطّط لأسبوعك|Plan your week
+دقيقتان|2 minutes
+استعد|Get ready
+افتح كتابك، واقرأ دعاء المذاكرة، واختر الإضاءة المريحة، وشغّل مؤقّت التركيز.|Open your book, read the study prayer, choose comfortable lighting and start the focus timer.
+18 دقيقة|18 minutes
+افهم|Understand
+اقرأ بتركيز، وظلّل الفكرة الأساسية فقط، واكتب ما لم تفهمه في ملاحظة الصفحة.|Read with focus, highlight only the key idea, and write what you did not understand in a page note.
+5 دقائق|5 minutes
+سمّع لنفسك|Test yourself
+أبعد عينيك عن الشاشة وقل أهم النقاط من ذاكرتك، ثم ارجع وتأكد، واكتب ما نسيته.|Look away and say the main points from memory, then check and write down what you missed.
+استرح|Rest
+اضغط «توقفت هنا»، ثم قم من مكانك وابتعد عن الهاتف.|Press “Stopped here”, then get up and step away from your phone.
+كل يوم|Every day
+جلسة المذاكرة المثالية|The ideal study session
+آخر اليوم|End of day
+اقرأ ملاحظات اليوم من دفتر ملاحظاتك.|Read today’s notes in your notebook.
+اليوم التالي|Next day
+سمّع العناوين والقوانين قبل أن تفتح الصفحة.|Recall headings and rules before opening the page.
+بعد 3 أيام|After 3 days
+حل أسئلة الدرس دون النظر إلى الإجابة.|Solve the lesson questions without looking at the answers.
+بعد أسبوع|After a week
+راجع ما أخطأت فيه فقط.|Review only what you got wrong.
+لكل درس|For every lesson
+راجع قبل أن تنسى|Review before you forget
+من «لوحتي» راجع نسبة إنجازك وأيام نشاطك.|On your Dashboard, check your progress and active days.
+علّم المهام المنتهية، وانقل الباقي إلى الأسبوع الجديد.|Tick finished tasks and move the rest to the new week.
+المادة الأقل إنجازًا تأخذ وقتًا أكبر في الأسبوع القادم.|Give your weakest subject more time next week.
+آخر كل أسبوع|End of each week
+قيّم نفسك|Check yourself
+ابدأ بدفتر ملاحظاتك، ثم الصفحات التي ظلّلتها.|Start with your notebook, then the pages you highlighted.
+حل امتحانًا شاملًا بوقت محدد وكأنك في اللجنة.|Take a full exam against the clock, as if in the exam hall.
+ليلة الامتحان: مراجعة خفيفة ونوم كافٍ.|The night before: a light review and enough sleep.
+قبل الامتحان|Before the exam
+المراجعة الأخيرة|The final review
+القاعدة الذهبية: قليل كل يوم أفضل من كثير مرة واحدة.|The golden rule: a little every day beats a lot all at once.
 باسمك وبريدك.|With your name and email.
 اختر المادة|Choose a subject
 من رف الكتب.|From the bookshelf.
@@ -206,6 +251,12 @@
 هل تريد مشاهدة ميزة معينة؟|Looking for a specific feature?
 ▶ شرح المنصة|▶ How it works
 ادخل كزائر|Continue as guest
+اقرأ الكتاب|Read the book
+اضبط الورقة|Set your paper
+علّم وراجع|Mark and revise
+ضع علامة واكتب ملاحظتك، وتجدها في دفتر المراجعة.|Bookmark a page, write a note, and find it in your revision notebook.
+خطوات المذاكرة|Study steps
+قانون أوم|Ohm’s law
 اسحب للاستكشاف|Drag to explore
 388 صفحة|388 pages
 228 صفحة|228 pages
