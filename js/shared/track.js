@@ -64,7 +64,6 @@
     all('#sections, .filters, .numbers').forEach(e => e.remove());
     const covers = all('.track .card img:not(.blur)');
     all('.orbit img').forEach((img, i) => img.src = covers[i].getAttribute('src'));
-    $('.badge b').textContent = `${covers.length} كتب`;
     $('.shead p').textContent = 'هذه هي موادك.';
   }
   const spot = $('.shead') || $('#msg.track-here');

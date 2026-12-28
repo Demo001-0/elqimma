@@ -204,7 +204,9 @@
 دقيقة ونصف تعرّفك على سلسلة القمّة من الداخل.|A minute and a half inside the Al-Qimma series.
 شغّل بالصوت من البداية|Play from the start with sound
 هل تريد مشاهدة ميزة معينة؟|Looking for a specific feature?
-▶ شاهد الإعلان|▶ Watch the ad
+▶ شرح المنصة|▶ How it works
+ادخل كزائر|Continue as guest
+اسحب للاستكشاف|Drag to explore
 388 صفحة|388 pages
 228 صفحة|228 pages
 278 صفحة|278 pages
