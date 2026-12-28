@@ -1,0 +1,6 @@
+.planner{box-sizing:border-box;width:min(94vw,640px);margin:20px auto 40px;padding:18px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:20px}
+.planner h2{margin:0 0 4px;font-size:1.25rem}.planner h3{margin:18px 0 6px;font-size:1rem}
+.planner label{display:block;margin:10px 0;font-size:.875rem}
+.planner :is(input,select){box-sizing:border-box;display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.planner button{width:100%;margin-top:8px}
+.planner :is(ul,ol){margin:0;padding-inline-start:20px;line-height:1.9}

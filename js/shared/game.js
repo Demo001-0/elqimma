@@ -8,6 +8,8 @@
   const levels = [[0, t('السفح', 'Foothill')], [300, t('المخيم الأول', 'First camp')], [1000, t('المنحدر', 'The slope')],
     [2500, t('المخيم العالي', 'High camp')], [5000, t('قرب القمّة', 'Near the summit')], [10000, t('القمّة', 'The summit')]];
 
+  let ready;   // الكتاب اتفتح
+
   // القارئ: الصفحة بتتحسب لو فضلت مفتوحة قدامك 30 ثانية
   if (document.body.classList.contains('reading')) {
     let timer, n = 0;
@@ -26,6 +28,7 @@
     };
     addEventListener('reader:page', e => { n = e.detail; wait(); });
     document.addEventListener('visibilitychange', wait);
+    ready = new Promise(done => addEventListener('reader:ready', done, { once: true }));
     addEventListener('DOMContentLoaded', readerGame);
     return;
   }
@@ -42,6 +45,7 @@
       return s.d === d ? s : { d, pages: [], target: s.target || 10, done: false };
     };
 
+    intro(menu, ready);
     const rank = el('div', 'rm-rank'), text = el('span'), bar = el('progress');
     const step = (label, by) => {
       const b = el('button', '', label);
@@ -97,6 +101,45 @@
     new MutationObserver(() => { if (menu.open) { paint(load()); ranking(); } }).observe(menu, { attributeFilter: ['open'] });
     paint(load());
     ranking();
+  }
+
+  // شرح اللعبة: بيظهر أول مرة الطالب يفتح كتاب، ويتفتح تاني من قائمة القارئ
+  async function intro(menu, ready) {
+    const seen = `gm-intro-${(await db.auth.getSession()).data.session.user.id}`;
+    function open() {
+      if (document.querySelector('.gm-intro')) return;
+      const pop = el('dialog', 'gm-intro');
+      const hero = Object.assign(el('img'), { src: 'assets/game/climber.webp', alt: '' });
+      const point = (title, body) => el('li', '', el('b', '', title), el('span', '', body));
+      const list = el('ul', '',
+        point(t('اطلع الجبل', 'Climb the mountain'), t(`كل نقطة بتقربك من القمّة: ${levels.map(l => l[1]).join('، ')}.`, `Every point takes you higher: ${levels.map(l => l[1]).join(', ')}.`)),
+        point(t('حقق هدف النهارده', 'Hit today’s goal'), t('10 صفحات، وتقدر تغيّره من القائمة. خلّصه يتفتحلك صندوق المكافأة.', '10 pages, adjustable from the menu. Finish it to open the reward chest.')),
+        point(t('اكسب الشارات', 'Win badges'), t('أول 100 صفحة، أسبوع متواصل، أول كتاب، وصاحب ملاحظات. وكمان تحدي 50 صفحة كل أسبوع.', 'First 100 pages, 7-day streak, first book and note taker, plus a weekly 50-page challenge.')));
+      const ok = el('button', 'gold', t('يلا نبدأ', 'Let’s start'));
+      ok.type = 'button'; ok.onclick = () => pop.close();
+      pop.append(hero, el('h2', '', t('مذاكرتك بقت لعبة', 'Your studying is now a game')), list,
+        el('small', '', t('تقدر ترجع للشرح ده في أي وقت من القائمة.', 'You can reopen this any time from the menu.')), ok);
+      pop.onclose = () => { try { localStorage.setItem(seen, '1'); } catch {} pop.remove(); };
+      document.body.append(pop);
+      pop.showModal();
+      pop.scrollTop = 0;
+    }
+
+    // زرار في قائمة القارئ
+    const label = t('إزاي اللعبة شغالة؟', 'How the game works');
+    const item = el('button', 'rm-item');
+    item.type = 'button';
+    item.dataset.label = label;
+    item.setAttribute('aria-label', label);
+    item.innerHTML = '<svg class="rm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3m-5 4v4m-4 2h8"/></svg>';
+    item.onclick = open;
+    menu.querySelectorAll('.rm-list')[1].prepend(item);
+
+    await ready;
+    try { if (localStorage.getItem(seen)) return; } catch {}
+    // لو فيه نافذة تانية مفتوحة (زي الدعاء) نستنى لما تتقفل
+    const wait = () => document.querySelector('dialog[open]') ? setTimeout(wait, 500) : open();
+    setTimeout(wait, 600);
   }
 
   const show = async () => {

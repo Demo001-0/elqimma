@@ -46,3 +46,15 @@ dialog.gm-chest::backdrop{background:#000b}
 @keyframes gm-glow{from{scale:.5;opacity:0}}
 .gm-castle{width:150px;margin-inline:auto;display:block;animation:gm-float 3s ease-in-out infinite}
 @keyframes gm-float{50%{translate:0 -10px}}
+
+/* شرح اللعبة أول مرة */
+.gm-intro{box-sizing:border-box;width:min(92vw,420px);max-height:90dvh;overflow-y:auto;padding:18px;text-align:center;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:20px}
+.gm-intro::backdrop{background:rgb(10 16 28 / .65)}
+.gm-intro>img{height:64px}
+.gm-intro h2{margin:4px 0 10px;font-size:1.25rem}
+.gm-intro ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;text-align:start}
+.gm-intro li{padding:6px 10px;border:1px solid var(--line);border-radius:12px}
+.gm-intro li b{display:block;font-size:.9rem}
+.gm-intro li span{display:block;font-size:.8rem;line-height:1.6}
+.gm-intro small{display:block;margin-bottom:8px;font-size:.75rem;color:var(--muted)}
+.gm-intro button{position:sticky;bottom:0;width:100%}
