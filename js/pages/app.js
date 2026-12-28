@@ -63,7 +63,9 @@ async function authPage() {
   $('form').onsubmit = async e => {
     e.preventDefault();
     if (!db) return location.assign('library.html');
-    const { name, email, password } = Object.fromEntries(new FormData(e.target));
+    const { name, email, password, pin } = Object.fromEntries(new FormData(e.target));
+    const digits = signup ? pin.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)) : '';
+    if (signup && /^(\d)\1{5}$|^123456$|^654321$/.test(digits)) return $('msg').textContent = 'الرقم السري سهل جدًا. اختر رقمًا غيره.';
     $('submit').disabled = true;
     const captcha_id = signup ? await guard.solve() : undefined;
     if (signup && !captcha_id) {
@@ -80,7 +82,10 @@ async function authPage() {
     // إيميل مسجّل من قبل: Supabase بيرجّع خطأ، أو (لو تأكيد البريد مفعّل) مستخدم من غير identities
     if (signup && (/already registered/i.test(error?.message) || data?.user?.identities?.length === 0)) return offerReset(email);
     if (error) $('msg').textContent = arabic(error.message);
-    else if (data.session) goHome();
+    else if (data.session) {
+      if (signup) await db.rpc('set_recovery_pin', { p_pin: digits });
+      goHome();
+    }
     else $('msg').textContent = 'أرسلنا رسالة إلى بريدك، أكّد الحساب ثم سجّل الدخول.';
     $('msg').scrollIntoView({ block: 'nearest' });
   };
@@ -235,22 +240,15 @@ async function libraryPage() {
 
 function paint(color) { document.documentElement.style.setProperty('--c', color); }
 document.querySelectorAll('.fan img').forEach(img => img.onpointerenter = img.onclick = () => paint(img.dataset.c));
-// إعادة تعيين كلمة المرور: رابط على البريد، من غير رقم التأكيد
-async function sendReset(email) {
-  if (!email) return $('msg').textContent = 'اكتب بريدك أولًا.';
-  if (!db) return $('msg').textContent = 'اربط Supabase أولًا.';
-  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL('reset.html', location.href).href });
-  $('msg').textContent = error ? arabic(error.message) : 'إذا كان البريد مسجّلًا، فستصلك رسالة تحتوي على رابط.';
-  $('msg').scrollIntoView({ block: 'nearest' });
-}
+// نسيت كلمة المرور: بتتغير من الموقع نفسه بالرقم السري (reset.html)
 function offerReset(email) {
   const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'reset-link', textContent: 'إعادة تعيين كلمة المرور' });
-  btn.onclick = () => { btn.disabled = true; sendReset(email); };
+  btn.onclick = () => location.assign('reset.html');
   $('msg').textContent = 'هذا البريد مسجّل من قبل. إذا نسيت كلمة المرور فأعد تعيينها.';
   $('msg').append(btn);
   $('msg').scrollIntoView({ block: 'nearest' });
 }
-if ($('forgot')) $('forgot').onclick = () => sendReset($('form').elements.email.value.trim());
+if ($('forgot')) $('forgot').onclick = () => location.assign('reset.html');
 $('form') ? authPage() : libraryPage();
 
 // بعد الدخول: الأستاذ للوحة التحكم، والطالب لمكتبته

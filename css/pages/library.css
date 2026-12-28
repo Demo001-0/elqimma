@@ -43,3 +43,6 @@ body.lib-v2 :is(#cards,#shelf){display:none!important}
 .findbar input{padding:12px 20px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;box-shadow:0 14px 30px var(--shadow)}
 @media(max-width:1050px){.find{width:34px;height:34px}}
 
+
+.lb-head{grid-column:1/-1;margin:10px 0 0;font-size:1.125rem;color:var(--gold);text-align:start}
+.lb-grid.grouped .lb-meta small:first-child{display:none}

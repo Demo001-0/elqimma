@@ -89,7 +89,20 @@ addEventListener('library:ready', async ({ detail: books }) => {
     // البحث يتجاهل الهمزات والتشكيل والتاء المربوطة: «احياء» تلاقي «الأحياء»
     const plain = s => s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
     const list = cards.filter((_, i) => plain(books[i].title).includes(plain(q)));
-    grid.replaceChildren(...(list.length ? list : [empty]));
+    // طالب الأزهر: كل مجموعة مواد تحت عنوانها
+    const groups = admin ? [] : window.track?.groups() || [];
+    let items = list;
+    if (groups.length) {
+      const left = new Set(list);
+      const section = (name, found) => found.length ? [el('h2', 'lb-head', name), ...found] : [];
+      items = groups.flatMap(([name, titles]) => section(name, titles.flatMap(t => {
+        const c = cards[books.findIndex(b => b.title === t)];
+        return left.delete(c) ? [c] : [];
+      })));
+      items.push(...section('مواد أخرى', [...left]));
+    }
+    grid.classList.toggle('grouped', groups.length > 0);
+    grid.replaceChildren(...(items.length ? items : [empty]));
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) list.forEach((c, i) => c.animate(
       [{ opacity: 0, translate: '0 30px', scale: .9 }, { opacity: 1, translate: '0 0', scale: 1 }],
       { duration: 500, delay: Math.min(i, 10) * 70, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'backwards' }));

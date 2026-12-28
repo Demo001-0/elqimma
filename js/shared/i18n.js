@@ -300,6 +300,16 @@
 الصف الثالث الثانوي|Third secondary
 علمي وأدبي|Science and Arts
 ثانوي أزهري|Al-Azhar Secondary
+الرقم السري (6 أرقام)|PIN (6 digits)
+رقم سري من 6 أرقام|6-digit PIN
+رقم سري من 6 أرقام (لو نسيت كلمة المرور)|6-digit PIN (if you forget your password)
+الرقم السري سهل جدًا. اختر رقمًا غيره.|That PIN is too easy. Choose another.
+البريد أو الرقم السري غير صحيح. بعد 5 محاولات يُقفل لمدة يوم.|Wrong email or PIN. After 5 tries it locks for a day.
+تعذّر تغيير كلمة المرور. تواصل مع إدارة المنصة.|Could not change the password. Contact the platform admin.
+المواد العلمية|Science subjects
+المواد الأدبية|Arts subjects
+المواد الشرعية|Religious subjects
+المواد العربية|Arabic subjects
 الثانوي الأزهري|Al-Azhar Secondary
 اللغة العربية|Arabic
 التفسير|Tafsir

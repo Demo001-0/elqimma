@@ -4,9 +4,18 @@
   const subjects = {
     sci: ['الأحياء', 'الفيزياء', 'الكيمياء', ...langs],
     art: ['التاريخ', 'الجغرافيا', ...langs],
-    azh: ['التفسير', 'التوحيد', 'الحديث', 'الفقه الشافعي', 'الميراث', 'النحو', 'الصرف', 'البلاغة', 'الأدب والنصوص']
   };
-  const known = Object.values(subjects).flat();
+  // الأزهري: مواد الشعبة، وبعدها الشرعية والعربية (مشتركة بين علمي وأدبي)
+  const azhShared = [
+    ['المواد الشرعية', ['الحديث', 'التوحيد', 'التفسير', 'الفقه الشافعي', 'الميراث']],
+    ['المواد العربية', ['الأدب والنصوص', 'البلاغة', 'الصرف', 'النحو']]
+  ];
+  const azhar = {
+    sci: [['المواد العلمية', ['الفيزياء', 'الكيمياء', 'الأحياء', 'اللغة الإنجليزية']], ...azhShared],
+    art: [['المواد الأدبية', ['التاريخ', 'الجغرافيا', 'اللغة الإنجليزية']], ...azhShared]
+  };
+  const titles = groups => groups.flatMap(g => g[1]);
+  const known = [...Object.values(subjects).flat(), ...titles(azhShared)];
   const names = { gen: 'ثانوي عام', azh: 'ثانوي أزهري', sci: 'علمي', art: 'أدبي' };
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
   // الزائر (مش عامل دخول) بيشوف كل المواد ومابيتسألش عن شعبته
@@ -25,11 +34,13 @@
   try { local = JSON.parse(localStorage.getItem('track')); } catch {}
   let pick = null;
   if (me) pick = [me.user_metadata?.track, local?.uid === me.id && local].find(valid) || null;
-  const mine = pick && subjects[pick.type === 'azh' ? 'azh' : pick.branch];
+  const groups = pick?.type === 'azh' ? azhar[pick.branch] : [];
+  const mine = pick && (pick.type === 'azh' ? titles(groups) : subjects[pick.branch]);
   // المكتبة بتسأل هنا. أي مادة جديدة مش في القوايم بتظهر للكل
   window.track = {
     label: () => pick ? `${names[pick.type]}، ${names[pick.branch]}` : '',
     change: () => open(true),
+    groups: () => groups,
     has: title => !mine || !known.includes(title) || mine.includes(title),
     ask: () => { if (!pick && member()) open(false); }   // بتفتح النافذة لو لسه ما اختارش
   };
@@ -77,8 +88,12 @@
 
   // الصفحة الرئيسية: نشيل اللي مش بتاعه (قبل ما السلايدر يتبني)
   if (pick && $('.track')) {
-    const group = pick.type === 'azh' ? 'din' : pick.branch;
-    all('.track .card').forEach(c => { if (!c.dataset.g.split(' ').includes(group)) c.remove(); });
+    all('.track .card').forEach(c => {
+      const g = c.dataset.g.split(' ');
+      const keep = pick.type !== 'azh' ? g.includes(pick.branch)
+        : g.includes('din') || (g.includes(pick.branch) && !c.querySelector('img[src*="arabic.webp"]'));
+      if (!keep) c.remove();
+    });
     all('#sections, .filters, .numbers').forEach(e => e.remove());
     const covers = all('.track .card img:not(.blur)');
     all('.orbit img').forEach((img, i) => img.src = covers[i].getAttribute('src'));

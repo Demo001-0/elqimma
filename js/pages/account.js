@@ -159,6 +159,13 @@
     if (!error) pass.value = '';
   };
 
+  const pin = el('input', { type: 'password', inputMode: 'numeric', maxLength: 6, autocomplete: 'off', ariaLabel: t('الرقم السري', 'Recovery PIN'), placeholder: t('6 أرقام', '6 digits') });
+  const savePin = async () => {
+    const { error } = await db.rpc('set_recovery_pin', { p_pin: pin.value });
+    status.textContent = error ? t('لم يُحفظ. اكتب 6 أرقام غير سهلة.', 'Not saved. Use 6 digits that are hard to guess.') : t('تم حفظ الرقم السري.', 'PIN saved.');
+    if (!error) pin.value = '';
+  };
+
   const out = btn('link ac-out', t('تسجيل الخروج', 'Log out'), () => document.getElementById('logout').click());
   out.prepend(icon('out'));
   // زراير المظهر واللغة بتضغط على نفس زراير الهيدر
@@ -181,6 +188,7 @@
       ...(admin || !window.track ? [] : [block(t('شعبتي', 'My track'), h('p', '', window.track.label() || t('لم تختر بعد', 'Not chosen yet')),
         btn('link', t('غيّر الشعبة', 'Change track'), () => window.track.change()))]),
       ...(user.email ? [block(t('تغيير كلمة المرور', 'Change password'), pass, btn('link', t('حفظ', 'Save'), changePass))] : []),
+      ...(admin || !user.email ? [] : [block(t('الرقم السري لو نسيت كلمة المرور', 'PIN for a forgotten password'), pin, btn('link', t('حفظ', 'Save'), savePin))]),
       block(t('المظهر واللغة', 'Appearance and language'), btn('link', t('الوضع الفاتح / الداكن', 'Light / dark mode'), press('theme')),
         btn('link', t('English', 'العربية'), press('lang'))),
       block(t('الخروج من الحساب', 'Sign out'), out)]

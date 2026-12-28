@@ -128,8 +128,17 @@ function showStudents() {
     const mine = opens.filter(o => o.user_id === s.id);
     const btn = el('button', s.active ? 'مفعّل، إيقاف' : 'موقوف، تفعيل');
     btn.onclick = () => run(async () => ok(await db.from('students').update({ active: !s.active }).eq('id', s.id)), 'تم تغيير حالة الطالب.');
+    const pass = el('button', 'باسورد جديد');
+    pass.onclick = () => {
+      const p = prompt(`كلمة مرور جديدة لـ ${s.full_name || s.email} (8 حروف على الأقل)`);
+      if (p === null) return;
+      if (p.length < 8) return alert('كلمة المرور لازم تكون 8 حروف على الأقل.');
+      run(async () => ok(await db.rpc('admin_set_password', { p_user: s.id, p_password: p })), 'تم تغيير كلمة المرور. ابعتها للطالب.');
+    };
+    const actions = el('span');
+    actions.append(btn, ' ', pass);
     return row([s.full_name, s.email, day(s.created_at), mine.length,
-      books.find(b => b.id === mine[0]?.book_id)?.title || '—', day(mine[0]?.created_at), btn]);
+      books.find(b => b.id === mine[0]?.book_id)?.title || '—', day(mine[0]?.created_at), actions]);
   }));
   label('rows');
 }
