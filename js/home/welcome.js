@@ -24,8 +24,8 @@
     db.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) return;
       if (session.user.is_anonymous) return db.auth.signOut({ scope: 'local' });
-      // index.html#reviews: الطالب جاي من «حسابي» يكتب رأيه، فيفضل هنا
-      if (location.hash !== '#reviews') return location.replace((await db.rpc('is_admin')).data === true ? 'iluv1.html' : 'account.html');
+      // #reviews (كتابة رأي) و#top (الضغط على اللوجو): يفضل في الرئيسية
+      if (!['#reviews', '#top'].includes(location.hash)) return location.replace((await db.rpc('is_admin')).data === true ? 'iluv1.html' : 'account.html');
       all('#guest').forEach(b => b.remove());   // صاحب الحساب مش محتاج دخول الزائر
       all('.card, .avatar').forEach(a => a.href = 'library.html');
       all('.join, header .link').forEach(a => { a.href = 'account.html'; a.textContent = 'ادخل إلى لوحتك'; });

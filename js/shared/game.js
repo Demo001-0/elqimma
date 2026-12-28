@@ -165,7 +165,7 @@
 
   // صفحة «حسابي»: رصيد الكوينز فوق بيانات الحساب
   async function wallet(me) {
-    if (!await student()) return;
+    if (!await student() || (await db.rpc('is_admin')).data === true) return;
     const { data: g, error } = await db.rpc('my_game');
     if (error || !g) return;
     const at = levels.filter(l => g.points >= l[0]).length - 1;

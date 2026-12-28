@@ -4,7 +4,7 @@
   const t = (ar, e) => en ? e : ar;
   const h = (tag, cls, ...kids) => { const el = document.createElement(tag); el.className = cls; el.append(...kids); return el; };
   const date = d => new Date(d).toLocaleDateString(en ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
-  const db = SUPABASE_URL.startsWith('http') ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  const db = window.db = SUPABASE_URL.startsWith('http') ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
   document.getElementById('logout').onclick = async () => { await db?.auth.signOut(); location.replace('index.html'); };
   const fail = () => main.replaceChildren(h('p', '', t('تعذّر تحميل حسابك. تأكد من اتصالك بالإنترنت وحدّث الصفحة.', 'Could not load your account. Check your connection and refresh.')));
   if (!db) return fail();
@@ -151,6 +151,10 @@
     if (!error) pass.value = '';
   };
 
+  const out = btn('link ac-out', t('تسجيل الخروج', 'Log out'), () => document.getElementById('logout').click());
+  out.prepend(icon('out'));
+  // زراير المظهر واللغة بتضغط على نفس زراير الهيدر
+  const press = id => () => document.getElementById(id)?.click();
   const panels = {
     home: [block(t('ملخصك', 'Your summary'), h('div', 'ac-tiles',
         tile('book', rows.filter(r => r.s).length, t('مادة بدأتها', 'subjects started')),
@@ -166,7 +170,12 @@
     settings: [block(t('بيانات الحساب', 'Account details'), h('p', '', name), h('p', '', user.email || ''),
         h('p', '', t('معنا منذ ', 'Member since ') + date(user.created_at)),
         h('p', '', admin ? t('حساب الأستاذ', 'Teacher account') : info.active === false ? t('الحساب موقوف، تواصل مع الإدارة.', 'Account paused. Contact the administration.') : t('الحساب مفعّل', 'Account active'))),
-      ...(user.email ? [block(t('تغيير كلمة المرور', 'Change password'), pass, btn('link', t('حفظ', 'Save'), changePass))] : [])]
+      ...(admin || !window.track ? [] : [block(t('شعبتي', 'My track'), h('p', '', window.track.label() || t('لم تختر بعد', 'Not chosen yet')),
+        btn('link', t('غيّر الشعبة', 'Change track'), () => window.track.change()))]),
+      ...(user.email ? [block(t('تغيير كلمة المرور', 'Change password'), pass, btn('link', t('حفظ', 'Save'), changePass))] : []),
+      block(t('المظهر واللغة', 'Appearance and language'), btn('link', t('الوضع الفاتح / الداكن', 'Light / dark mode'), press('theme')),
+        btn('link', t('English', 'العربية'), press('lang'))),
+      block(t('الخروج من الحساب', 'Sign out'), out)]
   };
   const content = h('div', 'ac-main');
   const nav = {};
@@ -177,11 +186,9 @@
   [['home', 'grid', t('لوحتي', 'Dashboard')], ['subjects', 'stack', t('موادي', 'My subjects')], ['notes', 'mark', t('دفتر ملاحظاتي', 'Notebook')],
     ['plan', 'plan', t('خطة المذاكرة', 'Study plan')], ['adhkar', 'adhkar', t('الأذكار', 'Adhkar')], ['settings', 'gear', t('الإعدادات', 'Settings')]]
     .forEach(([key, pic, text]) => { nav[key] = btn('', text, () => show(key)); nav[key].prepend(icon(pic)); });
-  const out = btn('out', t('تسجيل الخروج', 'Log out'), () => document.getElementById('logout').click());
-  out.prepend(icon('out'));
   const library = el('a', { href: 'library.html' }, icon('book'), t('المكتبة', 'Library'));
   const side = h('nav', admin ? 'ac-side admin' : 'ac-side', h('small', '', t(`أهلًا، ${name.split(' ')[0]}`, `Hi, ${name.split(' ')[0]}`)), ...(admin ? [el('a', { href: 'iluv1.html' }, icon('cap'), t('لوحة الأستاذ', 'Teacher panel')), nav.settings, nav.adhkar] : Object.values(nav)),
-    library, out);
+    library);
 
   const banner = h('div', 'ac-banner', h('div', 'face', name[0]),
     h('div', 'ac-name', h('h1', '', name), h('p', '', user.email || '')),

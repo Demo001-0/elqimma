@@ -15,6 +15,8 @@
   const mine = pick && subjects[pick.type === 'azh' ? 'azh' : pick.branch];
   // المكتبة بتسأل هنا. أي مادة جديدة مش في القوايم بتظهر للكل
   window.track = {
+    label: () => pick ? `${names[pick.type]}، ${names[pick.branch]}` : '',
+    change: () => open(true),
     has: title => !mine || !known.includes(title) || mine.includes(title),
     ask: () => { if (!pick) open(false); }   // بتفتح النافذة لو لسه ما اختارش
   };
