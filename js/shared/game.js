@@ -20,9 +20,11 @@
   };
   const medals = [
     ['', t('أول 100 صفحة', 'First 100 pages'), g => g.pages >= 100],
-    ['M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 2 0-3 0-5 1-7z', t('أسبوع متواصل', '7-day streak'), g => g.best >= 7],
+    ['M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 2 0-3 0-5 1-7z', t('Streak 7 أيام', '7-day streak'), g => g.best >= 7],
     ['M5 21V4h13l-3 4 3 4H5', t('أول كتاب', 'First book'), g => g.finished >= 1],
     ['M4 20h4L19 9l-4-4L4 16zM13 7l4 4', t('صاحب ملاحظات', 'Note taker'), g => g.notes]];
+
+  const rankName = i => `Level ${i + 1} · ${levels[i][1]}`;
 
   let ready;   // الكتاب اتفتح
 
@@ -66,7 +68,7 @@
     const step = (label, by) => {
       const b = el('button', '', label);
       b.type = 'button';
-      b.setAttribute('aria-label', by > 0 ? t('زوّد الهدف', 'Raise the goal') : t('قلّل الهدف', 'Lower the goal'));
+      b.setAttribute('aria-label', by > 0 ? t('كبّر المهمة', 'Make the quest bigger') : t('صغّر المهمة', 'Make the quest smaller'));
       b.onclick = () => { const s = load(); s.target = Math.min(50, Math.max(5, s.target + by)); save(s); };
       return b;
     };
@@ -78,7 +80,7 @@
 
     function paint(s) {
       const n = s.pages.length;
-      text.textContent = t(`هدف النهارده: ${n} من ${s.target} صفحات`, `Today’s goal: ${n} of ${s.target} pages`);
+      text.textContent = t(`مهمة اليوم: ${n} من ${s.target} صفحات`, `Daily quest: ${n} of ${s.target} pages`);
       bar.max = s.target; bar.value = Math.min(n, s.target);
       chip.textContent = `${n}/${s.target}`;
       chip.classList.toggle('done', n >= s.target);
@@ -91,7 +93,7 @@
         pop.innerHTML = '<div class="shine"></div><div class="box"><img class="open" src="assets/game/chest-open.webp" alt=""><img class="closed" src="assets/game/chest.webp" alt=""></div>';
         const ok = el('button', 'gold', t('كمّل', 'Keep going'));
         ok.type = 'button'; ok.onclick = () => pop.close();
-        pop.append(el('b', '', t('خلّصت هدف النهارده، عاش!', 'Daily goal reached, well done!')), ok);
+        pop.append(el('b', '', t('المهمة خلصت، عاش!', 'Quest complete, well done!')), ok);
         pop.onclose = () => pop.remove();
         menu.close();
         document.body.append(pop);
@@ -106,8 +108,8 @@
       const at = levels.filter(l => g.points >= l[0]).length - 1, next = levels[at + 1];
       const line = el('progress');
       line.max = 1; line.value = next ? (g.points - levels[at][0]) / (next[0] - levels[at][0]) : 1;
-      rank.replaceChildren(el('div', 'gm-top', el('b', '', levels[at][1]), coins(g.points)), line,
-        el('small', '', next ? t(`فاضلك ${next[0] - g.points} كوين وتوصل «${next[1]}»`, `${next[0] - g.points} coins to “${next[1]}”`) : t('وصلت للقمّة', 'You reached the summit')));
+      rank.replaceChildren(el('div', 'gm-top', el('b', '', rankName(at)), coins(g.points)), line,
+        el('small', '', next ? t(`فاضلك ${next[0] - g.points} كوين وتطلع Level ${at + 2}`, `${next[0] - g.points} coins to Level ${at + 2}`) : t('Max Level! وصلت للقمّة', 'Max level! You reached the summit')));
     }
 
     addEventListener('game:read', ({ detail: n }) => {
@@ -128,15 +130,15 @@
       const hero = Object.assign(el('img'), { src: 'assets/game/climber.webp', alt: '' });
       const point = (title, body) => el('li', '', el('b', '', title), el('span', '', body));
       const list = el('ul', '',
-        point(t('اطلع الجبل', 'Climb the mountain'), t(`كل كوين بيقربك من القمّة: ${levels.map(l => l[1]).join('، ')}.`, `Every coin takes you higher: ${levels.map(l => l[1]).join(', ')}.`)),
-        point(t('حقق هدف النهارده', 'Hit today’s goal'), t('10 صفحات، وتقدر تغيّره من القائمة. خلّصه يتفتحلك صندوق المكافأة.', '10 pages, adjustable from the menu. Finish it to open the reward chest.')),
-        point(t('اكسب الشارات', 'Win badges'), t('كل إنجاز ليه ميدالية، وكمان تحدي 50 صفحة كل أسبوع.', 'Each achievement has its own medal, plus a weekly 50-page challenge.')));
+        point(t('اطلع الجبل', 'Climb the mountain'), t(`كل كوين بيقربك من Level جديد، من «${levels[0][1]}» لحد «${levels.at(-1)[1]}».`, `Every coin takes you to the next level, from “${levels[0][1]}” to “${levels.at(-1)[1]}”.`)),
+        point(t('خلّص مهمة اليوم', 'Finish the daily quest'), t('10 صفحات، وتقدر تغيّرها من القائمة. خلّصها وافتح صندوق الجوائز.', '10 pages, adjustable from the menu. Finish it to open the loot chest.')),
+        point(t('افتح الإنجازات', 'Unlock achievements'), t('كل Achievement ليه ميدالية، وكمان تشالنج 50 صفحة كل أسبوع.', 'Each achievement has its own medal, plus a weekly 50-page challenge.')));
       // صور الإنجازات زي ما هتظهر للطالب لما يحققها
       const [climb, goal, win] = list.children;
       climb.prepend(Object.assign(coin(), { className: 'gm-prize', alt: '' }));
       goal.prepend(Object.assign(el('img', 'gm-prize'), { src: 'assets/game/chest-open.webp', alt: '' }));
       win.append(el('div', 'gm-badges', ...medals.map(([path, name]) => badge(path, name, true))));
-      const ok = el('button', 'gold', t('يلا نبدأ', 'Let’s start'));
+      const ok = el('button', 'gold', t('يلا نلعب', 'Let’s play'));
       ok.type = 'button'; ok.onclick = () => pop.close();
       pop.append(hero, el('h2', '', t('مذاكرتك بقت لعبة', 'Your studying is now a game')), list,
         el('small', '', t('تقدر ترجع للشرح ده في أي وقت من القائمة.', 'You can reopen this any time from the menu.')), ok);
@@ -171,7 +173,7 @@
     const { data: g, error } = await db.rpc('my_game');
     if (error || !g) return;
     const at = levels.filter(l => g.points >= l[0]).length - 1;
-    me.before(el('div', 'gm gm-wallet', el('small', '', t('رصيدك', 'Your balance')), coins(g.points), el('b', '', levels[at][1])));
+    me.before(el('div', 'gm gm-wallet', el('small', '', t('رصيدك', 'Your balance')), coins(g.points), el('b', '', rankName(at))));
   }
 
   const show = async () => {
@@ -196,15 +198,15 @@
       <g class="me"><g class="bob">${img('climber', -70, -168, 140, 180)}</g></g>${img('cloud', 850, 190, 170, 105, 'cloud two')}</svg>`;
     const bar = el('progress'); bar.max = 1; bar.value = share;
     place(el('div', 'gm',
-      el('div', 'gm-top', el('b', '', levels[at][1]), coins(g.points)),
+      el('div', 'gm-top', el('b', '', rankName(at)), coins(g.points)),
       hill, bar,
-      el('small', '', next ? t(`فاضلك ${next[0] - g.points} كوين وتوصل «${next[1]}»`, `${next[0] - g.points} coins to “${next[1]}”`) : t('وصلت للقمّة', 'You reached the summit')),
-      el('small', '', t(`تحدي الأسبوع: ${Math.min(g.week, 50)} من 50 صفحة`, `Weekly challenge: ${Math.min(g.week, 50)} of 50 pages`)),
+      el('small', '', next ? t(`فاضلك ${next[0] - g.points} كوين وتطلع Level ${at + 2}`, `${next[0] - g.points} coins to Level ${at + 2}`) : t('Max Level! وصلت للقمّة', 'Max level! You reached the summit')),
+      el('small', '', t(`تشالنج الأسبوع: ${Math.min(g.week, 50)} من 50 صفحة`, `Weekly challenge: ${Math.min(g.week, 50)} of 50 pages`)),
       Object.assign(el('progress'), { max: 50, value: g.week }),
       el('div', 'gm-badges', ...medals.map(([path, name, got]) => badge(path, name, got(g))))));
 
     const line = document.querySelector('.smart-streak');
-    if (line && g.streak) line.textContent = t(`أيام المذاكرة المتتالية: ${g.streak}`, `Study streak: ${g.streak} days`);
+    if (line && g.streak) line.textContent = t(`Streak: ${g.streak} يوم`, `Study streak: ${g.streak} days`);
 
     // العلم بيطلع الجبل
     const path = hill.querySelector('.climbed'), me = hill.querySelector('.me'), length = path.getTotalLength();
