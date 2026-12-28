@@ -28,6 +28,8 @@
     db.from('opens').select('book_id,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(1000)
   ]);
   if (books.error || study.error) return fail();
+  const own = admin ? { data: [] } : await db.from('student_notes').select('book_id,page,body').eq('user_id', uid).order('created_at', { ascending: false });
+  const written = own.data || [];
   const info = me.data || {}, meta = user.user_metadata;
   const name = info.full_name || meta.full_name || user.email || t('زائر', 'Guest');
   const rows = books.data.map(b => {
@@ -62,11 +64,17 @@
     btn.onclick = () => pick(r, btn);
     covers.append(btn);
   });
-  const notes = rows.flatMap(r => r.notes.map(([page, text]) => {
+  const noteCard = (r, page, text) => {
     const a = h('a', 'note', h('small', '', `${r.b.title}، ${t('صفحة', 'page')} ${page}`), h('p', '', text || t('علامة بلا ملاحظة', 'Bookmark without a note')));
     a.href = link(r.b, page); a.style.setProperty('--k', r.b.color);
     return a;
-  }));
+  };
+  // كل ملاحظة كارت لوحدها، وبعدها العلامات اللي صفحتها مفيهاش ملاحظات
+  const notes = rows.flatMap(r => {
+    const mine = written.filter(n => n.book_id === r.b.id);
+    return [...mine.map(n => noteCard(r, n.page, n.body)),
+      ...r.notes.filter(([p]) => !mine.some(n => String(n.page) === p)).map(([p, text]) => noteCard(r, p, own.error ? text : ''))];
+  });
   // ===== لوحة الطالب =====
   let streak = 0;
   const cursor = new Date();
@@ -164,7 +172,7 @@
       block(t('دفتر ملاحظاتي', 'My notebook'), h('p', 'dz-big', String(notes.length)), btn('link', t('افتح الدفتر', 'Open notebook'), () => show('notes'))),
       block(t('أيام نشاطك في آخر 28 يوم', 'Active days, last 28'), h('div', 'days', ...last28.map(d => el('i', { className: days.has(d.toDateString()) ? 'on' : '', title: date(d) }))))],
     subjects: [block(t('تقدّمك في كل مادة', 'Your progress'), covers, panel)],
-    notes: [block(t('دفتر ملاحظاتي', 'My notebook'), ...(notes.length ? notes : [h('p', '', t('ضع علامة على أي صفحة أثناء المذاكرة، وستجدها هنا.', 'Bookmark any page while studying and it will show up here.'))]))],
+    notes: [block(t('دفتر ملاحظاتي', 'My notebook'), ...(notes.length ? notes : [h('p', '', t('اكتب ملاحظة أو ضع علامة أثناء المذاكرة، وستجدها هنا.', 'Write a note or bookmark a page while studying and it will show up here.'))]))],
     plan: [h('div', 'dz', card(t('خطة مذاكرتي', 'My study plan'), list, input, btn('link', t('أضف', 'Add'), add)), card(t('مؤقّت التركيز', 'Focus timer'), clock, start25))],
     adhkar: [block(t('أذكار الصباح والمساء', 'Morning and evening adhkar'), ...window.adhkar(t))],
     settings: [block(t('بيانات الحساب', 'Account details'), h('p', '', name), h('p', '', user.email || ''),

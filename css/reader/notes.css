@@ -1,0 +1,10 @@
+#study #note{display:none!important}
+#mynotes textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#8886);background:var(--surface,transparent);color:var(--text,inherit);resize:vertical}
+#mynotes .mn-row{display:flex;gap:8px;margin-top:8px}
+#mynotes button{font:inherit;font-size:.875rem;min-height:36px;padding:4px 14px;border-radius:9px;border:1px solid var(--line,#8886);background:transparent;color:inherit;cursor:pointer}
+#mynotes button:disabled{opacity:.5}
+#mynotes .mn-save{font-weight:700}
+#mynotes ul{list-style:none;margin:12px 0;padding:0;max-height:40vh;overflow:auto}
+#mynotes li{margin-bottom:10px;padding:10px 12px;border:1px solid var(--line,#8886);border-inline-start:4px solid #c9a24b;border-radius:10px;background:var(--surface,transparent);color:var(--text,inherit)}
+#mynotes li p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#mynotes .mn-empty{border-style:dashed;font-size:.875rem}

@@ -5,8 +5,7 @@
   const el = (tag, cls = '', ...kids) => { const n = document.createElement(tag); n.className = cls; n.append(...kids); return n; };
   const student = async () => { const u = (await db.auth.getSession()).data.session?.user; return u && !u.is_anonymous; };
 
-  const levels = [[0, t('السفح', 'Foothill')], [300, t('المخيم الأول', 'First camp')], [1000, t('المنحدر', 'The slope')],
-    [2500, t('المخيم العالي', 'High camp')], [5000, t('قرب القمّة', 'Near the summit')], [10000, t('القمّة', 'The summit')]];
+  const levels = [0, 300, 1000, 2500, 5000, 10000];   // الكوينز المطلوبة لكل Level
 
   const coin = () => Object.assign(el('img', 'gm-coin'), { src: 'assets/game/coin.webp', alt: t('كوين', 'coins') });
   const coins = n => el('span', 'gm-coins', String(n), coin());
@@ -24,7 +23,7 @@
     ['M5 21V4h13l-3 4 3 4H5', t('أول كتاب', 'First book'), g => g.finished >= 1],
     ['M4 20h4L19 9l-4-4L4 16zM13 7l4 4', t('صاحب ملاحظات', 'Note taker'), g => g.notes]];
 
-  const rankName = i => `Level ${i + 1} · ${levels[i][1]}`;
+  const rankName = i => `Level ${i + 1}`;
 
   let ready;   // الكتاب اتفتح
 
@@ -105,11 +104,11 @@
     async function ranking() {
       const { data: g, error } = await db.rpc('my_game');
       if (error || !g) return;
-      const at = levels.filter(l => g.points >= l[0]).length - 1, next = levels[at + 1];
+      const at = levels.filter(l => g.points >= l).length - 1, next = levels[at + 1];
       const line = el('progress');
-      line.max = 1; line.value = next ? (g.points - levels[at][0]) / (next[0] - levels[at][0]) : 1;
+      line.max = 1; line.value = next ? (g.points - levels[at]) / (next - levels[at]) : 1;
       rank.replaceChildren(el('div', 'gm-top', el('b', '', rankName(at)), coins(g.points)), line,
-        el('small', '', next ? t(`فاضلك ${next[0] - g.points} كوين وتطلع Level ${at + 2}`, `${next[0] - g.points} coins to Level ${at + 2}`) : t('Max Level! وصلت للقمّة', 'Max level! You reached the summit')));
+        el('small', '', next ? t(`فاضلك ${next - g.points} كوين وتطلع Level ${at + 2}`, `${next - g.points} coins to Level ${at + 2}`) : t('Max Level!', 'Max level!')));
     }
 
     addEventListener('game:read', ({ detail: n }) => {
@@ -130,7 +129,7 @@
       const hero = Object.assign(el('img'), { src: 'assets/game/climber.webp', alt: '' });
       const point = (title, body) => el('li', '', el('b', '', title), el('span', '', body));
       const list = el('ul', '',
-        point(t('اطلع الجبل', 'Climb the mountain'), t(`كل كوين بيقربك من Level جديد، من «${levels[0][1]}» لحد «${levels.at(-1)[1]}».`, `Every coin takes you to the next level, from “${levels[0][1]}” to “${levels.at(-1)[1]}”.`)),
+        point(t('اطلع الجبل', 'Climb the mountain'), t(`كل كوين بيقربك من Level جديد، من Level 1 لحد Level ${levels.length}.`, `Every coin takes you to the next level, from Level 1 to Level ${levels.length}.`)),
         point(t('خلّص مهمة اليوم', 'Finish the daily quest'), t('10 صفحات، وتقدر تغيّرها من القائمة. خلّصها وافتح صندوق الجوائز.', '10 pages, adjustable from the menu. Finish it to open the loot chest.')),
         point(t('افتح الإنجازات', 'Unlock achievements'), t('كل Achievement ليه ميدالية، وكمان تشالنج 50 صفحة كل أسبوع.', 'Each achievement has its own medal, plus a weekly 50-page challenge.')));
       // صور الإنجازات زي ما هتظهر للطالب لما يحققها
@@ -172,7 +171,7 @@
     if (!await student() || (await db.rpc('is_admin')).data === true) return;
     const { data: g, error } = await db.rpc('my_game');
     if (error || !g) return;
-    const at = levels.filter(l => g.points >= l[0]).length - 1;
+    const at = levels.filter(l => g.points >= l).length - 1;
     const chip = el('p', 'gm-wallet', coins(g.points), el('span', '', rankName(at)));
     // account.js ممكن يكون لسه بيرسم اللوحة
     const put = () => { const name = me.querySelector('.ac-name'); name?.append(chip); return !!name; };
@@ -190,8 +189,8 @@
     }
     const { data: g, error } = await db.rpc('my_game');
     if (error || !g) return;
-    const at = levels.filter(l => g.points >= l[0]).length - 1, next = levels[at + 1];
-    const share = next ? (g.points - levels[at][0]) / (next[0] - levels[at][0]) : 1;
+    const at = levels.filter(l => g.points >= l).length - 1, next = levels[at + 1];
+    const share = next ? (g.points - levels[at]) / (next - levels[at]) : 1;
     const progress = Math.min(1, (at + share) / (levels.length - 1));
 
     const hill = el('div', 'gm-hill');
@@ -203,7 +202,7 @@
     place(el('div', 'gm',
       el('div', 'gm-top', el('b', '', rankName(at)), coins(g.points)),
       hill, bar,
-      el('small', '', next ? t(`فاضلك ${next[0] - g.points} كوين وتطلع Level ${at + 2}`, `${next[0] - g.points} coins to Level ${at + 2}`) : t('Max Level! وصلت للقمّة', 'Max level! You reached the summit')),
+      el('small', '', next ? t(`فاضلك ${next - g.points} كوين وتطلع Level ${at + 2}`, `${next - g.points} coins to Level ${at + 2}`) : t('Max Level!', 'Max level!')),
       el('small', '', t(`تشالنج الأسبوع: ${Math.min(g.week, 50)} من 50 صفحة`, `Weekly challenge: ${Math.min(g.week, 50)} of 50 pages`)),
       Object.assign(el('progress'), { max: 50, value: g.week }),
       el('div', 'gm-badges', ...medals.map(([path, name, got]) => badge(path, name, got(g))))));
