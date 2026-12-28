@@ -8,10 +8,9 @@ body.lib-v2 :is(#cards,#shelf){display:none!important}
 .lb-ring{display:grid;place-items:center;width:110px;aspect-ratio:1;border-radius:50%;font-size:1.4rem;font-weight:800;background:radial-gradient(closest-side,#1b1d45 76%,transparent 78%),conic-gradient(var(--k) calc(var(--v)*1%),#ffffff26 0)}
 .lb-nums{display:flex;gap:12px}.lb-nums span{display:grid;justify-items:center;min-width:90px;padding:14px;border-radius:16px;background:#ffffff17}.lb-nums b{font-size:1.8rem}
 .lb-tools{display:flex;flex-wrap:wrap;gap:10px}
-.lb-tools :is(input,select),.lb-chip{padding:11px 16px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:14px}
-.lb-tools input{flex:1;min-width:180px}
-.lb-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.lb-chip{flex:none;cursor:pointer}
-.lb-chip[aria-pressed=true]{background:#554fe0;border-color:#554fe0;color:#fff}
+.lb-chip{padding:11px 16px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.lb-chip{flex:none;cursor:pointer}
+.lb-chip svg,.lb-tools[hidden]{display:none}
 .lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,44%),1fr));gap:16px}
 .lb-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;transition:.25s}
 .lb-card:hover,.lb-card:focus-within{transform:translateY(-6px);border-color:var(--k);box-shadow:0 18px 36px color-mix(in srgb,var(--k) 35%,transparent)}
@@ -20,30 +19,27 @@ body.lib-v2 :is(#cards,#shelf){display:none!important}
 .lb-cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.lb-card:hover img{transform:scale(1.07)}
 .lb-meta{display:grid;gap:4px}.lb-meta small{color:var(--muted)}.lb-meta b{font-size:1.05rem}
 .lb-bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lb-bar i{display:block;height:100%;background:var(--k)}
-.lb-fav{position:absolute;top:20px;inset-inline-end:20px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#000a;color:#fff;cursor:pointer}
-.lb-fav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.lb-fav[aria-pressed=true] svg{fill:#ffd166;stroke:#ffd166}
 .lb-grid.list{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
-.list .lb-open{grid-template-columns:80px 1fr;align-items:center}.list .lb-fav{top:12px;inset-inline-end:12px}
+.list .lb-open{grid-template-columns:80px 1fr;align-items:center}
 .lb-empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 
 
-/* الهاتف: كتاب واحد في الصف، الغلاف مالي الكارت والاسم تحته في النص */
+/* الهاتف: كتابين في الصف، الغلاف جوه إطار رفيع والاسم تحته في النص */
 @media(max-width:600px){
-  .lb-grid:not(.list){grid-template-columns:minmax(0,1fr);gap:20px;width:100%;max-width:420px;margin-inline:auto}
-  .lb-grid:not(.list) .lb-card{overflow:hidden;border-radius:24px;box-shadow:0 10px 26px var(--shadow)}
-  .lb-grid:not(.list) .lb-open{gap:0;padding:0}
-  .lb-grid:not(.list) .lb-cover{aspect-ratio:600/848;border-radius:0}
-  .lb-grid:not(.list) .lb-meta{justify-items:center;gap:2px;padding:14px 12px 16px;text-align:center}
+  .lb-grid:not(.list){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:420px;margin-inline:auto}
+  .lb-grid:not(.list) .lb-card{border-radius:18px;box-shadow:0 8px 20px color-mix(in srgb,var(--k) 22%,transparent)}
+  .lb-grid:not(.list) .lb-open{gap:0;padding:6px}
+  .lb-grid:not(.list) .lb-cover{aspect-ratio:600/848;border-radius:13px}
+  .lb-grid:not(.list) .lb-meta{justify-items:center;align-content:start;gap:3px;padding:9px 4px 5px;text-align:center}
   .lb-grid:not(.list) .lb-meta small:first-child,.lb-grid:not(.list) .lb-bar{display:none}
-  .lb-grid:not(.list) .lb-meta b{font-size:1.05rem;font-weight:500}
-  .lb-grid:not(.list) .lb-meta small{color:var(--text);font-size:1.05rem;font-weight:800}
+  .lb-grid:not(.list) .lb-meta b{font-size:.9rem;font-weight:700;line-height:1.5}
+  .lb-grid:not(.list) .lb-meta small{font-size:.75rem;color:var(--muted)}
 }
 
-/* الهاتف: أدوات المكتبة في شبكة مترتبة بنفس الارتفاع */
-@media(max-width:600px){
-  .lb-tools,.lb-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .lb-tools input{grid-column:1/-1;min-width:0}
-  .lb-tools :is(input,select,.lb-chip),.lb-chips .lb-chip{box-sizing:border-box;width:100%;min-width:0;height:46px;min-height:0;margin:0;padding-block:0;font-size:.875rem;text-align:center}
-  .lb-chips{overflow:visible}
-  .lb-chips .lb-chip:last-child:nth-child(odd){grid-column:1/-1}
-}
+/* البحث في الهيدر */
+.find{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;color:var(--gold);order:0}
+.find svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.findbar{position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;width:min(calc(100vw - 32px),420px)}
+.findbar input{padding:12px 20px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;box-shadow:0 14px 30px var(--shadow)}
+@media(max-width:1050px){.find{width:34px;height:34px}}
+

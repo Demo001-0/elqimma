@@ -66,13 +66,22 @@
     all('.orbit img').forEach((img, i) => img.src = covers[i].getAttribute('src'));
     $('.shead p').textContent = 'هذه هي موادك.';
   }
-  const spot = $('.shead') || $('#msg.track-here');
+  const menu = $('body.acc header .menu');   // المكتبة و«حسابي»: الزرار جوه القايمة
+  const spot = menu || $('.shead');
   if (pick && spot) {
     const chip = document.createElement('button');
     chip.type = 'button'; chip.className = 'track-chip';
-    chip.innerHTML = `<span>${names[pick.type]}</span> · <span>${names[pick.branch]}</span> <b>تغيير</b>`;
-    chip.onclick = () => open(true);
-    spot.id === 'msg' ? spot.after(chip) : spot.append(chip);
+    chip.innerHTML = `<span>${names[pick.branch]}</span>`;
+    chip.onclick = () => {
+      menu?.classList.remove('open');
+      $('.burger')?.setAttribute('aria-expanded', false);
+      open(true);
+    };
+    if (!menu) spot.append(chip);
+    else {
+      chip.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></svg><span>${chip.innerHTML}</span>`;
+      menu.querySelector('#logout').before(chip);
+    }
   }
   // النافذة ما بتظهرش غير بعد الدخول: المكتبة و«حسابي» بينادوا track.ask() بعد ما يتأكدوا إن الحساب مش أستاذ
 })();

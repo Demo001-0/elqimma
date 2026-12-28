@@ -17,3 +17,5 @@
 .track-chip{display:block;width:max-content;margin:10px auto;padding:8px 18px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;font-size:.85rem;cursor:pointer}
 .track-chip b{color:var(--gold);margin-inline-start:10px}
 @keyframes track-in{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.menu .track-chip{display:flex;align-items:center;gap:8px;width:auto;margin:0;padding:6px 12px;background:none;border:0;font-size:.875rem;white-space:nowrap}
+.menu .track-chip b{margin-inline-start:6px}

@@ -30,36 +30,54 @@ addEventListener('library:ready', async ({ detail: books }) => {
   // الواجهة الرئيسية: الكتاب الكبير اللي app.js بيشغّله
   const hero = document.getElementById('stage');
 
-  // البحث والفلترة والترتيب
-  let filter = '', favs;
-  try { favs = new Set(JSON.parse(read('favs')) || []); } catch { favs = new Set(); }
-  const search = Object.assign(el('input'), { type: 'search', placeholder: matchMedia('(pointer:fine)').matches ? 'ابحث عن مادة (اضغط /)' : 'ابحث عن مادة', ariaLabel: 'ابحث عن مادة' });
-  const sort = el('select');
-  sort.ariaLabel = 'الترتيب';
-  [['', 'الترتيب الأصلي'], ...(admin ? [] : [['most', 'الأكثر إنجازًا'], ['least', 'الأقل إنجازًا']]), ['name', 'الاسم']].forEach(([v, t]) => sort.append(new Option(t, v)));
+  // البحث: أيقونة في الهيدر جنب الحساب، بتفتح خانة تحت الهيدر
+  const header = document.querySelector('body > header'), menu = header.querySelector('.menu');
+  const search = Object.assign(el('input'), { type: 'search', placeholder: 'ابحث عن مادة', ariaLabel: 'ابحث عن مادة' });
+  const bar = el('div', 'findbar', search);
+  bar.hidden = true;
+  bar.dir = document.documentElement.dir;
+  const find = btn('find', '', () => toggle(bar.hidden));
+  find.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4 4"/></svg>';
+  find.ariaLabel = 'ابحث عن مادة';
+  find.setAttribute('aria-expanded', false);
+  header.append(bar);
+  const toggle = open => {
+    bar.hidden = !open;
+    find.setAttribute('aria-expanded', open);
+    if (open) search.focus();
+    else if (search.value) { search.value = ''; paint(); }
+  };
+  // على الهاتف جنب أيقونة الحساب، وعلى الديسكتوب جنب «حسابي»
+  const phone = matchMedia('(max-width:1050px)');
+  const place = () => (phone.matches ? header.querySelector('.hbtn') : menu.querySelector('a[href^="account.html"]') || menu.lastElementChild).after(find);
+  phone.addEventListener('change', place);
+  place();
+
   const grid = el('div', `lb-grid${read('libview') === 'list' ? ' list' : ''}`);
-  const view = btn('lb-chip', 'تغيير العرض', () => keep('libview', grid.classList.toggle('list') ? 'list' : 'grid'));
-  const chips = el('div', 'lb-chips');
-  [['', 'الكل'], ...[...new Set(group)].map(g => [g, g]), ['fav', 'المفضلة'], ...(admin ? [] : [['now', 'قيد القراءة']])].forEach(([key, text]) => {
-    const c = btn('lb-chip', text, () => { filter = key; paint(); });
-    c.dataset.key = key;
-    chips.append(c);
+  const view = btn('', '', () => {
+    keep('libview', grid.classList.toggle('list') ? 'list' : 'grid');
+    menu.classList.remove('open');
+    header.querySelector('.burger').setAttribute('aria-expanded', false);
   });
+  view.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>تغيير العرض</span>';
+  // على الهاتف جوه قايمة البرجر، وعلى الديسكتوب فوق الكتب
+  const tools = el('div', 'lb-tools');
+  const placeView = () => {
+    view.className = phone.matches ? 'lb-view' : 'lb-chip';
+    if (phone.matches) menu.querySelector('#logout').before(view);
+    else tools.append(view);
+    tools.hidden = phone.matches;
+  };
+  phone.addEventListener('change', placeView);
+  placeView();
 
   const cards = books.map((bk, i) => {
-    const bar = el('i');
-    bar.style.width = `${done(i)}%`;
-    const fav = btn('lb-fav', '', () => {
-      favs.has(bk.title) ? favs.delete(bk.title) : favs.add(bk.title);
-      keep('favs', JSON.stringify([...favs]));
-      paint();
-    });
-    fav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
-    fav.ariaLabel = `المفضلة: ${bk.title}`;
+    const line = el('i');
+    line.style.width = `${done(i)}%`;
     const main = btn('lb-open', '', () => open(i));
     main.append(el('span', 'lb-cover', img(bk.cover)), el('span', 'lb-meta', el('small', '', group[i] || ''), el('b', '', bk.title),
-      el('small', '', !bk.pages ? 'لم يُرفع بعد' : page[i] ? `${done(i)}% · صفحة ${page[i]}` : `${bk.pages} صفحة`), ...(admin ? [] : [el('span', 'lb-bar', bar)])));
-    const card = el('article', 'lb-card', main, fav);
+      el('small', '', !bk.pages ? 'لم يُرفع بعد' : page[i] ? `${done(i)}% · صفحة ${page[i]}` : `${bk.pages} صفحة`), ...(admin ? [] : [el('span', 'lb-bar', line)])));
+    const card = el('article', 'lb-card', main);
     card.style.setProperty('--k', bk.color || '#554fe0');
     return card;
   });
@@ -67,17 +85,18 @@ addEventListener('library:ready', async ({ detail: books }) => {
   const empty = el('p', 'lb-empty', 'لا توجد نتائج.');
   function paint() {
     const q = search.value.trim();
-    let list = books.map((_, i) => i).filter(i => books[i].title.includes(q) &&
-      (!filter || (filter === 'fav' ? favs.has(books[i].title) : filter === 'now' ? page[i] > 0 : group[i] === filter)));
-    if (sort.value) list.sort((a, z) => sort.value === 'name' ? books[a].title.localeCompare(books[z].title, 'ar') : (done(z) - done(a)) * (sort.value === 'most' ? 1 : -1));
-    cards.forEach((c, i) => c.lastChild.setAttribute('aria-pressed', favs.has(books[i].title)));
-    [...chips.children].forEach(c => c.setAttribute('aria-pressed', c.dataset.key === filter));
-    grid.replaceChildren(...(list.length ? list.map(i => cards[i]) : [empty]));
+    const list = cards.filter((_, i) => books[i].title.includes(q));
+    grid.replaceChildren(...(list.length ? list : [empty]));
   }
-  search.oninput = sort.onchange = paint;
-  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); } });
+  search.oninput = paint;
+  addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); toggle(true); }
+    if (e.key === 'Escape' && !bar.hidden) toggle(false);
+  });
+  // لمسة بره الخانة وهي فاضية تقفلها
+  addEventListener('click', e => { if (!bar.hidden && !search.value && !bar.contains(e.target) && !find.contains(e.target)) toggle(false); });
   paint();
   document.body.classList.add('lib-v2');
   document.getElementById('msg').textContent = '';
-  document.getElementById('cards').before(el('div', 'lb', hero, el('div', 'lb-tools', search, sort, view), chips, grid));
+  document.getElementById('cards').before(el('div', 'lb', hero, tools, grid));
 });

@@ -211,6 +211,9 @@
 آداب|Arts
 رجوع|Back
 تغيير|Change
+ابحث عن مادة|Search for a subject
+تغيير العرض|Change view
+لا توجد نتائج.|No results.
 هذه هي موادك.|These are your subjects.
 4 كتب|4 books
 5 كتب|5 books
