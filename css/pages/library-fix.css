@@ -1,0 +1,11 @@
+/* المكتبة على الشاشات العريضة: عمود في النص بدل ما كل حاجة تفرد بعرض الشاشة */
+@media (min-width:900px){
+  body.acc > section{max-width:1140px;margin-inline:auto!important}
+  /* زرار «محتاجة اهتمام» على قد الكلام */
+  body.acc .smart :is(a,button){width:fit-content!important;justify-self:start;align-self:flex-start;padding-inline:24px}
+  /* كارت الزائر: الكلام والزرار في سطر واحد */
+  body.acc .gm:has(> a.gold){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  body.acc .gm:has(> a.gold) > *{margin:0}
+  /* أغلفة الكتب في النص */
+  body.acc #shelf{justify-content:safe center!important;margin-inline:auto}
+}
