@@ -77,15 +77,15 @@
       previous = n;
     });
 
-    if (page > 1) toast(`أعدناك إلى صفحة ${page}.`);
+    if (page > 1 && !guest) toast(`أعدناك إلى صفحة ${page}.`);
     else if (once('reader-tip')) toast('لمسة لإخفاء الأدوات، ولمستان للتكبير.');
   });
 
-  addEventListener('study:minute', ({ detail: m }) => { if (m % 25 === 0) toast('أنت تذاكر منذ 25 دقيقة. خذ استراحة 5 دقائق.'); });
+  addEventListener('study:minute', ({ detail: m }) => { if (!guest && m % 25 === 0) toast('أنت تذاكر منذ 25 دقيقة. خذ استراحة 5 دقائق.'); });
 
   // ----- وصلت للقمّة -----
   function finish() {
-    if (!once(`done-${id}`)) return;
+    if (guest || !once(`done-${id}`)) return;
     const pop = make('dialog', { className: 'summit-pop' });
     pop.innerHTML = '<svg viewBox="0 0 150 100" aria-hidden="true"><path style="fill:var(--kd6b27e);fill-opacity:.2" d="M0 100L52 38l20 20 22-28 56 70z"/><path fill="none" style="stroke:var(--kd6b27e)" stroke-width="3" d="M94 30V4"/><path style="fill:var(--kd6b27e)" d="M95 4l26 8-26 9z"/></svg>';
     const review = make('button', { type: 'button', className: 'gold', textContent: 'راجع علاماتك' });

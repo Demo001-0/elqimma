@@ -47,7 +47,7 @@
 يتذكّر القارئ آخر صفحة وصلت إليها على جهازك.|The reader remembers your last page on this device.
 كيف تبدأ؟|How to start
 خطة كاملة من أول دخول حتى ليلة الامتحان.|A full plan, from your first visit to the night before the exam.
-أنشئ حسابًا باسمك وبريدك. للتجربة يمكنك الدخول كزائر، لكن تقدّم الزائر يبقى على جهازه فقط.|Create an account with your name and email. You can try as a guest, but guest progress stays on that device only.
+أنشئ حسابًا باسمك وبريدك. الدخول كزائر للقراءة فقط، أما أدوات المذاكرة وحفظ مكانك فتحتاج حسابًا.|Create an account with your name and email. Guests can only read; study tools and saving your place need an account.
 اختر نوع دراستك وشعبتك، لتظهر لك موادك فقط.|Pick your school type and branch so you only see your subjects.
 أضف المنصة إلى الشاشة الرئيسية لتفتحها كأي تطبيق.|Add the platform to your home screen and open it like any app.
 مرة واحدة|Once

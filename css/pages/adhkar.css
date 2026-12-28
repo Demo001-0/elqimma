@@ -1,0 +1,16 @@
+/* أذكار الصباح والمساء: نفس خط دعاء المذاكرة */
+.dh-tabs{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.dh-tabs button{flex:1;max-width:220px}
+.dh-tabs [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.dh-count{text-align:center;color:var(--muted);font-size:.875rem}
+.dh-list{display:grid;gap:12px;list-style:none;padding:0;margin:12px 0}
+.dh-list li{padding:18px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);transition:opacity .3s}
+.dh-list li.done{opacity:.55}
+.dh-list .dh-text{color:var(--text);margin:0;font-family:'Amiri','Alexandria',serif;font-size:1.35rem;line-height:2.1;text-align:center}
+.dh-list .dh-basmala{color:var(--gold)}
+.dh-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dh-foot small{color:var(--muted);font-size:.75rem}
+.dh-tap{min-width:120px;min-height:44px;margin-inline-start:auto}
+.done .dh-tap{border-color:var(--gold);color:var(--gold)}
+/* الموبايل: 6 تبويبات في صفين */
+@media(max-width:800px){#me .ac-side>button:not(.out){flex-basis:calc((100% - 8px)/3)}}

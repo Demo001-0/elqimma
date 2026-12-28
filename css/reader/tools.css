@@ -7,3 +7,5 @@ body.pen .ink{pointer-events:auto;touch-action:none;cursor:crosshair}
 .fabs #focus.on{font-size:.75rem;font-weight:800;border-color:var(--gold);color:var(--gold)}
 body:not(.pen) .fabs :is(#undo,#ink-color){display:none}
 body.immersive .fabs{translate:-80px 0}
+/* الزائر: قراءة فقط */
+body.guest :is(#stop,#notes,#paperbtn,#study,.fabs){display:none!important}

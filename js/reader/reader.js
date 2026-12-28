@@ -4,6 +4,7 @@ const say = text => $('msg').textContent = text;
 const id = Number(new URLSearchParams(location.search).get('book'));
 const key = `page-${id}`;
 let total = 0, page = 1, zoom = 1, turn = 0, ver = 0;
+let guest = false;   // الزائر بيقرا بس: من غير أدوات ولا حفظ لمكانه
 
 const sheets = [], files = new Map();
 let ratio = 600 / 848, measured = false;
@@ -99,7 +100,7 @@ function setPage(n) {
   page = n;
   if (document.activeElement !== $('num')) $('num').value = n;
   $('done').value = n;
-  try { localStorage.setItem(key, n); } catch {}
+  if (!guest) try { localStorage.setItem(key, n); } catch {}
   studyPage();
   dispatchEvent(new CustomEvent('reader:page', { detail: n }));
 }
@@ -152,6 +153,11 @@ addEventListener('resize', () => {
 (async () => {
   if (!db) return say('وضع المعاينة: يحتاج القارئ إلى Supabase وملف PDF.');
   const { data: { session } } = await db.auth.getSession();
+  guest = !session || !!session.user.is_anonymous;
+  if (guest) {
+    document.body.classList.add('guest');
+    $('view').style.setProperty('--paper', 'none');
+  }
   const { data: book } = await db.from('books').select('*').eq('id', id).maybeSingle();
   if (!book) return location.replace('library.html');
   document.documentElement.style.setProperty('--c', book.color);
@@ -164,13 +170,13 @@ addEventListener('resize', () => {
   $('done').max = $('num').max = total;
   $('total').textContent = `من ${total}`;
   let saved = 1;
-  try { saved = +localStorage.getItem(key) || 1; } catch {}
-  const resume = await studyLoad(session?.user.id || '', saved);
+  if (!guest) try { saved = +localStorage.getItem(key) || 1; } catch {}
+  const resume = guest ? 1 : await studyLoad(session.user.id, saved);
   const start = Number(new URLSearchParams(location.search).get('page')) || resume;
   page = Math.min(Math.max(1, start), total);
   build();
   go(page);
-  studyShow();
+  if (!guest) studyShow();
   dispatchEvent(new Event('reader:ready'));
 })();
 

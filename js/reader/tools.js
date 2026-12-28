@@ -1,5 +1,6 @@
 // أدوات المذاكرة الإضافية في القارئ: قلم تظليل، مؤقّت تركيز، والصفحات المتبقية
 addEventListener('reader:ready', () => {
+  if (guest) return;
   const view = document.getElementById('view'), NS = 'http://www.w3.org/2000/svg';
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
   const toast = text => window.qimma?.toast(text);

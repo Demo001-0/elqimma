@@ -28,3 +28,18 @@
   .plan>li{padding:18px 16px}
   .plan-session{grid-template-columns:minmax(0,1fr)}
 }
+/* الديسك توب: القسم بعرض الشاشة كله، و4 و5 و6 جنب بعض */
+@media(min-width:1051px){
+  #start{width:100%;max-width:none;padding:48px 24px}
+  #start h2{font-size:2.25rem;margin-bottom:28px}
+  .plan-lead{font-size:1.125rem}
+  .plan{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+  .plan>li{grid-column:span 2;padding:28px}
+  .plan>li:nth-child(-n+2){grid-column:span 3}
+  .plan>li.wide:nth-child(3){grid-column:1/-1}
+  .plan>li.wide:nth-child(6){grid-column:span 2}
+  .plan h3{font-size:1.375rem}
+  .plan ul{font-size:1.0625rem}
+  .plan-session b{font-size:1.125rem}
+  .plan-session p,.plan-review dd{font-size:1rem}
+}

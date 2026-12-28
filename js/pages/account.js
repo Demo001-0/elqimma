@@ -133,6 +133,7 @@
     streak: 'M4 17l6-6 4 4 6-8m-5 0h5v5', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     stack: 'M5 4h4v16H5zM10 4h4v16h-4zM16 5l3-1 3 15-3 1z', mark: 'M6 3h12v18l-6-4-6 4z',
     plan: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4', gear: 'M4 7h10m4 0h2M4 17h2m4 0h10M16 5v4M8 15v4',
+    adhkar: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
     out: 'M14 4h5v16h-5M4 12h11m-4-4 4 4-4 4', cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5'
   };
   const icon = key => {
@@ -161,6 +162,7 @@
     subjects: [block(t('تقدّمك في كل مادة', 'Your progress'), covers, panel)],
     notes: [block(t('دفتر ملاحظاتي', 'My notebook'), ...(notes.length ? notes : [h('p', '', t('ضع علامة على أي صفحة أثناء المذاكرة، وستجدها هنا.', 'Bookmark any page while studying and it will show up here.'))]))],
     plan: [h('div', 'dz', card(t('خطة مذاكرتي', 'My study plan'), list, input, btn('link', t('أضف', 'Add'), add)), card(t('مؤقّت التركيز', 'Focus timer'), clock, start25))],
+    adhkar: [block(t('أذكار الصباح والمساء', 'Morning and evening adhkar'), ...window.adhkar(t))],
     settings: [block(t('بيانات الحساب', 'Account details'), h('p', '', name), h('p', '', user.email || ''),
         h('p', '', t('معنا منذ ', 'Member since ') + date(user.created_at)),
         h('p', '', admin ? t('حساب الأستاذ', 'Teacher account') : info.active === false ? t('الحساب موقوف، تواصل مع الإدارة.', 'Account paused. Contact the administration.') : t('الحساب مفعّل', 'Account active'))),
@@ -173,12 +175,12 @@
     Object.entries(nav).forEach(([k, b]) => b.setAttribute('aria-pressed', k === key));
   }
   [['home', 'grid', t('لوحتي', 'Dashboard')], ['subjects', 'stack', t('موادي', 'My subjects')], ['notes', 'mark', t('دفتر ملاحظاتي', 'Notebook')],
-    ['plan', 'plan', t('خطة المذاكرة', 'Study plan')], ['settings', 'gear', t('الإعدادات', 'Settings')]]
+    ['plan', 'plan', t('خطة المذاكرة', 'Study plan')], ['adhkar', 'adhkar', t('الأذكار', 'Adhkar')], ['settings', 'gear', t('الإعدادات', 'Settings')]]
     .forEach(([key, pic, text]) => { nav[key] = btn('', text, () => show(key)); nav[key].prepend(icon(pic)); });
   const out = btn('out', t('تسجيل الخروج', 'Log out'), () => document.getElementById('logout').click());
   out.prepend(icon('out'));
   const library = el('a', { href: 'library.html' }, icon('book'), t('المكتبة', 'Library'));
-  const side = h('nav', admin ? 'ac-side admin' : 'ac-side', h('small', '', t(`أهلًا، ${name.split(' ')[0]}`, `Hi, ${name.split(' ')[0]}`)), ...(admin ? [el('a', { href: 'iluv1.html' }, icon('cap'), t('لوحة الأستاذ', 'Teacher panel'))] : Object.values(nav)),
+  const side = h('nav', admin ? 'ac-side admin' : 'ac-side', h('small', '', t(`أهلًا، ${name.split(' ')[0]}`, `Hi, ${name.split(' ')[0]}`)), ...(admin ? [el('a', { href: 'iluv1.html' }, icon('cap'), t('لوحة الأستاذ', 'Teacher panel')), nav.settings, nav.adhkar] : Object.values(nav)),
     library, out);
 
   const banner = h('div', 'ac-banner', h('div', 'face', name[0]),
