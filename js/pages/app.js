@@ -10,6 +10,7 @@ const arabic = m => /saving new user/i.test(m) ? 'تعذّر إنشاء الحس
   : /Invalid login/i.test(m) ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'
   : /already registered/i.test(m) ? 'هذا البريد مسجّل من قبل، سجّل الدخول.'
   : /not confirmed/i.test(m) ? 'أكّد بريدك أولًا من الرسالة التي وصلتك.'
+  : /not authorized|sending .*email/i.test(m) ? 'تعذّر إرسال الرسالة. تواصل مع إدارة المنصة.'
   : /rate limit/i.test(m) ? 'محاولات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.'
   : 'حدثت مشكلة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.';
 
@@ -68,7 +69,8 @@ async function authPage() {
     if (signup && !captcha_id) {
       guard.load();
       $('submit').disabled = false;
-      return $('msg').textContent = 'الرقم غير صحيح. اكتب الرقم الجديد.';
+      $('msg').textContent = 'الرقم غير صحيح. اكتب الرقم الجديد.';
+      return $('msg').scrollIntoView({ block: 'center' });
     }
     const { data, error } = signup
       ? await db.auth.signUp({ email, password, options: { data: { full_name: name, captcha_id } } })

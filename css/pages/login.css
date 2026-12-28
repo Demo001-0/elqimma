@@ -121,3 +121,6 @@ body.login:not(.signing) .switch [data-mode=login],body.login.signing .switch [d
 
 /* زرار إعادة التعيين تحت رسالة «البريد مسجّل» */
 .login #msg .reset-link{display:block;width:100%;min-height:48px;margin-top:10px;background:none;border:2px solid var(--gold);color:var(--gold);font-weight:700;cursor:pointer}
+
+/* الرسالة لازم تبان: إطار حوالين أي خطأ أو تنبيه */
+.login #msg:not(:empty){display:block;border:2px solid var(--gold);border-radius:12px;padding:10px 12px;text-align:center;font-weight:700}

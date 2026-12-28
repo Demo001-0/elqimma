@@ -232,6 +232,7 @@
 رقم جديد|New number
 اكتب الرقم الظاهر أعلاه|Type the number above
 الرقم غير صحيح. اكتب الرقم الجديد.|Wrong number. Type the new one.
+تعذّر إرسال الرسالة. تواصل مع إدارة المنصة.|Could not send the email. Contact the platform admin.
 تعذّر تحميل رمز التحقق. اضغط على زر التحديث.|The captcha didn’t load. Press the refresh button.
 تعذّر إنشاء الحساب. حاول مرة أخرى بالرقم الجديد.|Couldn’t create the account. Try again with the new number.
 لم يُرفع الكتاب بعد.|This book hasn’t been uploaded yet.
