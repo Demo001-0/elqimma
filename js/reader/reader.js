@@ -169,10 +169,6 @@ addEventListener('resize', () => {
   ver = book.ver || 0;
   if (!total) return say('لم يُرفع الكتاب بعد.');
   if (!window.crypto?.subtle) return say('افتح الموقع عبر https ليفتح الكتاب.');
-  if (guest) {
-    say('القراءة للطلاب المسجّلين. ');
-    return $('msg').append(Object.assign(document.createElement('a'), { href: 'login.html?signup', textContent: 'أنشئ حسابًا أو سجّل الدخول' }));
-  }
   if (!await loadKey()) return say('الكتاب غير متاح لحسابك. لو الحساب متوقف تواصل مع الأستاذ.');
   $('done').max = $('num').max = total;
   $('total').textContent = `من ${total}`;
