@@ -167,13 +167,16 @@
     setTimeout(wait, 600);
   }
 
-  // صفحة «حسابي»: رصيد الكوينز فوق بيانات الحساب
+  // صفحة «حسابي»: رصيد الكوينز صغير جوه اللوحة الزرقا
   async function wallet(me) {
     if (!await student() || (await db.rpc('is_admin')).data === true) return;
     const { data: g, error } = await db.rpc('my_game');
     if (error || !g) return;
     const at = levels.filter(l => g.points >= l[0]).length - 1;
-    me.before(el('div', 'gm gm-wallet', el('small', '', t('رصيدك', 'Your balance')), coins(g.points), el('b', '', rankName(at))));
+    const chip = el('p', 'gm-wallet', coins(g.points), el('span', '', rankName(at)));
+    // account.js ممكن يكون لسه بيرسم اللوحة
+    const put = () => { const name = me.querySelector('.ac-name'); name?.append(chip); return !!name; };
+    if (!put()) new MutationObserver((_, seen) => put() && seen.disconnect()).observe(me, { childList: true });
   }
 
   const show = async () => {
