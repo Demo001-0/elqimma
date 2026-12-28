@@ -59,3 +59,6 @@ dialog.toc .toc-row{display:flex;justify-content:space-between;align-items:cente
 .reading .rm-game progress::-webkit-progress-bar{background:var(--line)}
 .reading .rm-game progress::-webkit-progress-value{background:var(--gold)}
 .reading .rm-game progress::-moz-progress-bar{background:var(--gold)}
+/* نفس وزن وحجم باقي القوائم */
+.rmenu .rm-item::after,.rm-zoom span{font-size:1rem;font-weight:500}
+.rmenu #focus.on::after{color:var(--text)}

@@ -597,3 +597,11 @@ option{color:var(--text);background:var(--surface)}
 
 /* نصوص مكتوبة في CSS: نسختها الإنجليزي */
 :root[lang=en] .pg.stopped::after{content:"Stopped here"}
+
+/* قائمة البرجر: نفس الحجم والوزن والمسافات لكل العناصر */
+@media(max-width:1050px){
+  :root body:is(.landing,.acc)>header .menu.open>:is(a,button,#_):not(#lang){gap:14px;padding-inline:14px;padding-block:12px;font-size:1rem;font-weight:500;line-height:1.6}
+  :root body:is(.landing,.acc)>header .menu.open>:is(#theme,#_){padding-top:20px}
+  :root body:is(.landing,.acc)>header .menu.open>:is(#lang,#_){gap:7px;padding:12px 14px;font-weight:500;line-height:1.6}
+  :root body:is(.landing,.acc)>header .menu.open>:is(#lang,#_)::after{font-size:1rem;font-weight:500}
+}
