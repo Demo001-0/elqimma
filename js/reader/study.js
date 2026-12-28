@@ -82,6 +82,6 @@ setInterval(() => {
   if (document.hidden || !(study || guest)) return;   // تذكير الصلاة على النبي شغال للزائر كمان
   minutes++;
   dispatchEvent(new CustomEvent('study:minute', { detail: minutes }));
-  el$('time').textContent = `أنت تذاكر منذ ${minutes} دقيقة.${minutes % 25 ? '' : ' خذ استراحة 5 دقائق.'}`;
+  el$('time').textContent = `أنت تذاكر منذ ${minutes} دقيقة.${minutes % 30 ? '' : ' خذ استراحة 5 دقائق.'}`;
 }, 60000);
 addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) studyPush(); });

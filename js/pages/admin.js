@@ -68,7 +68,22 @@ function bookRow(b) {
   const mine = opens.filter(o => o.book_id === b.id);   // الأحدث الأول
   const name = el('div', '', { className: 'bname' });
   name.append(el('img', '', { src: b.cover, alt: '' }), el('b', b.title));
-  return row([name, b.pages || 'لم يُرفع بعد', mine.length, new Set(mine.map(o => o.user_id)).size, day(mine[0]?.created_at), `بأداة التشفير، رقم ${b.id}`]);
+  return row([name, b.pages || 'لم يُرفع بعد', mine.length, new Set(mine.map(o => o.user_id)).size, day(mine[0]?.created_at), `بأداة التشفير، رقم ${b.id}`,
+    el('button', b.toc ? 'تعديل الفهرس' : 'إضافة فهرس', { type: 'button', onclick: () => editToc(b) })]);
+}
+
+// فهرس الكتاب: سطر لكل درس، رقم الصفحة وبعده العنوان
+function editToc(b) {
+  const pop = el('dialog', '', { className: 'toc-edit' });
+  const text = el('textarea', '', { rows: 12, value: b.toc || '', placeholder: '5 الوحدة الأولى' });
+  const save = el('button', 'حفظ الفهرس', { type: 'button', className: 'gold', onclick: () => { pop.close(); run(async () => ok(await db.from('books').update({ toc: text.value.trim() }).eq('id', b.id)), 'تم حفظ الفهرس.'); } });
+  pop.style.cssText = 'width:min(92vw,480px);padding:16px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px';
+  text.style.cssText = 'width:100%;box-sizing:border-box;margin:10px 0;font:inherit;color:var(--text);background:var(--bg)';
+  pop.append(el('b', b.title), el('p', 'اكتب كل درس في سطر: رقم الصفحة في القارئ ثم العنوان.'), text, save,
+    el('button', 'إلغاء', { type: 'button', onclick: () => pop.close() }));
+  pop.onclose = () => pop.remove();
+  document.body.append(pop);
+  pop.showModal();
 }
 
 function showReviews() {
@@ -86,6 +101,11 @@ function showReviews() {
   $('rvList').replaceChildren(...(items.length ? items : [el('p', noReviews ? 'شغّل ملف supabase/10-reviews.sql أولًا.' : 'لا توجد آراء هنا.')]));
 }
 
+// اسم يوم قصير عشان السبع أعمدة يدخلوا في شاشة الموبايل
+const dayName = d => document.documentElement.lang === 'en'
+  ? d.toLocaleDateString('en-US', { weekday: 'short' })
+  : d.toLocaleDateString('ar-EG', { weekday: 'long' }).replace(/^ال/, '');
+
 function showWeek() {
   const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
   const counts = days.map(d => opens.filter(o => new Date(o.created_at).toDateString() === d.toDateString()).length);
@@ -93,7 +113,7 @@ function showWeek() {
   $('week').replaceChildren(...days.map((d, i) => {
     const col = el('div'), bar = el('i');
     bar.style.height = `${counts[i] / max * 110}px`;
-    col.append(el('b', counts[i]), bar, el('span', d.toLocaleDateString('ar-EG', { weekday: 'short' })));
+    col.append(el('b', counts[i]), bar, el('span', dayName(d)));
     return col;
   }));
 }

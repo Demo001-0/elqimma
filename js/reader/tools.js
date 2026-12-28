@@ -72,7 +72,7 @@ addEventListener('reader:ready', () => {
     if (svg) draw(svg);
   };
 
-  // مؤقّت التركيز: 25 دقيقة مذاكرة وبعدها 5 استراحة
+  // مؤقّت التركيز: 30 دقيقة مذاكرة وبعدها 5 استراحة
   let end = 0, resting = false, tick;
   const stop = () => { clearInterval(tick); end = 0; resting = false; timer.innerHTML = clockIcon; timer.classList.remove('on'); };
   const start = minutes => { end = Date.now() + minutes * 60000; clearInterval(tick); tick = setInterval(paint, 1000); timer.classList.add('on'); paint(); };
@@ -83,7 +83,7 @@ addEventListener('reader:ready', () => {
     if (resting) { stop(); return toast('انتهت الاستراحة، هيا نتابع.'); }
     resting = true; toast('أحسنت! خذ استراحة 5 دقائق.'); start(5);
   }
-  timer.onclick = () => end ? stop() : start(25);
+  timer.onclick = () => end ? stop() : start(30);
   document.body.append(box);
 
   const info = make('p', {});

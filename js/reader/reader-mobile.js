@@ -81,7 +81,7 @@
     else if (once('reader-tip')) toast('لمسة لإخفاء الأدوات، ولمستان للتكبير.');
   });
 
-  addEventListener('study:minute', ({ detail: m }) => { if (!guest && m % 25 === 0) toast('أنت تذاكر منذ 25 دقيقة. خذ استراحة 5 دقائق.'); });
+  addEventListener('study:minute', ({ detail: m }) => { if (!guest && m % 30 === 0) toast('أنت تذاكر منذ 30 دقيقة. خذ استراحة 5 دقائق.'); });
 
   // ----- وصلت للقمّة -----
   function finish() {

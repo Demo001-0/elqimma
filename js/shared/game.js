@@ -5,6 +5,9 @@
   const el = (tag, cls = '', ...kids) => { const n = document.createElement(tag); n.className = cls; n.append(...kids); return n; };
   const student = async () => { const u = (await db.auth.getSession()).data.session?.user; return u && !u.is_anonymous; };
 
+  const levels = [[0, t('السفح', 'Foothill')], [300, t('المخيم الأول', 'First camp')], [1000, t('المنحدر', 'The slope')],
+    [2500, t('المخيم العالي', 'High camp')], [5000, t('قرب القمّة', 'Near the summit')], [10000, t('القمّة', 'The summit')]];
+
   // القارئ: الصفحة بتتحسب لو فضلت مفتوحة قدامك 30 ثانية
   if (document.body.classList.contains('reading')) {
     let timer, n = 0;
@@ -13,6 +16,7 @@
       if (document.hidden || !n) return;
       timer = setTimeout(async () => {
         if (!await student()) return;
+        dispatchEvent(new CustomEvent('game:read', { detail: n }));
         const { data } = await db.rpc('read_page', { p_book: id, p_page: n });
         if (data !== true) return;
         const pop = el('div', 'gm-pop', t('+10 نقاط', '+10 points'));
@@ -22,7 +26,69 @@
     };
     addEventListener('reader:page', e => { n = e.detail; wait(); });
     document.addEventListener('visibilitychange', wait);
+    addEventListener('DOMContentLoaded', readerGame);
     return;
+  }
+
+  // الهدف اليومي (على الجهاز ده) + المستوى والنقاط في قائمة القارئ
+  async function readerGame() {
+    const menu = document.querySelector('.rmenu'), burger = document.querySelector('.rm-burger');
+    if (!menu || !await student()) return;
+    const key = `goal-${(await db.auth.getSession()).data.session.user.id}`;
+    const load = () => {
+      let s = {};
+      try { s = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+      const d = new Date().toLocaleDateString('en-CA');
+      return s.d === d ? s : { d, pages: [], target: s.target || 10, done: false };
+    };
+
+    const rank = el('div', 'rm-rank'), text = el('span'), bar = el('progress');
+    const step = (label, by) => {
+      const b = el('button', '', label);
+      b.type = 'button';
+      b.setAttribute('aria-label', by > 0 ? t('زوّد الهدف', 'Raise the goal') : t('قلّل الهدف', 'Lower the goal'));
+      b.onclick = () => { const s = load(); s.target = Math.min(50, Math.max(5, s.target + by)); save(s); };
+      return b;
+    };
+    menu.querySelector('.rm-top').after(el('div', 'gm rm-game', rank, el('div', 'rm-goal', text, step('−', -5), step('+', 5)), bar));
+    const chip = el('button', 'rm-goalchip');
+    chip.type = 'button';
+    chip.onclick = () => burger.click();
+    burger.before(chip);
+
+    function paint(s) {
+      const n = s.pages.length;
+      text.textContent = t(`هدف النهارده: ${n} من ${s.target} صفحات`, `Today’s goal: ${n} of ${s.target} pages`);
+      bar.max = s.target; bar.value = Math.min(n, s.target);
+      chip.textContent = `${n}/${s.target}`;
+      chip.classList.toggle('done', n >= s.target);
+      chip.setAttribute('aria-label', text.textContent);
+    }
+    function save(s) {
+      if (!s.done && s.pages.length >= s.target) {
+        s.done = true;
+        window.qimma?.toast(t('خلّصت هدف النهارده، عاش!', 'Daily goal reached, well done!'));
+      }
+      try { localStorage.setItem(key, JSON.stringify(s)); } catch {}
+      paint(s);
+    }
+    async function ranking() {
+      const { data: g, error } = await db.rpc('my_game');
+      if (error || !g) return;
+      const at = levels.filter(l => g.points >= l[0]).length - 1, next = levels[at + 1];
+      const line = el('progress');
+      line.max = 1; line.value = next ? (g.points - levels[at][0]) / (next[0] - levels[at][0]) : 1;
+      rank.replaceChildren(el('div', 'gm-top', el('b', '', levels[at][1]), el('span', '', t(`${g.points} نقطة`, `${g.points} points`))), line,
+        el('small', '', next ? t(`فاضلك ${next[0] - g.points} نقطة وتوصل «${next[1]}»`, `${next[0] - g.points} points to “${next[1]}”`) : t('وصلت للقمّة', 'You reached the summit')));
+    }
+
+    addEventListener('game:read', ({ detail: n }) => {
+      const s = load(), mark = `${id}:${n}`;
+      if (!s.pages.includes(mark)) { s.pages.push(mark); save(s); }
+    });
+    new MutationObserver(() => { if (menu.open) { paint(load()); ranking(); } }).observe(menu, { attributeFilter: ['open'] });
+    paint(load());
+    ranking();
   }
 
   const show = async () => {
@@ -36,8 +102,6 @@
     }
     const { data: g, error } = await db.rpc('my_game');
     if (error || !g) return;
-    const levels = [[0, t('السفح', 'Foothill')], [300, t('المخيم الأول', 'First camp')], [1000, t('المنحدر', 'The slope')],
-      [2500, t('المخيم العالي', 'High camp')], [5000, t('قرب القمّة', 'Near the summit')], [10000, t('القمّة', 'The summit')]];
     const at = levels.filter(l => g.points >= l[0]).length - 1, next = levels[at + 1];
     const share = next ? (g.points - levels[at][0]) / (next[0] - levels[at][0]) : 1;
     const progress = Math.min(1, (at + share) / (levels.length - 1));

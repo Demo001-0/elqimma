@@ -1,0 +1,61 @@
+/* هيدر القارئ: كبسولة عايمة زي هيدر الموبايل */
+:root body.reading>header{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:4;direction:ltr;justify-content:space-between;gap:10px;width:calc(100% - 16px);max-width:560px;min-height:0;margin:8px auto 0;padding:6px 8px;border:1px solid var(--line);border-radius:var(--btn-lg);background:color-mix(in srgb,var(--surface) 88%,#0000);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px var(--shadow)}
+:root body.reading>header .link{display:grid;place-items:center;flex:none;width:38px;height:38px;margin:0;padding:0;border:0;font-size:0;color:var(--gold);text-decoration:none}
+:root body.reading>header .link::before{content:"←";font-size:1.35rem;line-height:1}
+:root body.reading>header h1{flex:1;min-width:0;margin:0;text-align:center;unicode-bidi:plaintext}
+:root body.reading.immersive>header{translate:0 calc(-100% - 24px - env(safe-area-inset-top))}
+:root body.reading .pg{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
+.rm-burger,.rm-clock{display:grid;place-items:center;flex:none;height:38px;padding:0;border:0;background:none;color:var(--gold)}
+.rm-burger{width:38px}
+.rm-clock{padding:0 6px;font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.rm-clock[hidden]{display:none}
+
+/* القائمة الجانبية */
+dialog.rmenu{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);max-width:none;height:100%;max-height:100dvh;margin:0 0 0 auto;padding:0;border:0;background:var(--surface);color:var(--text)}
+dialog.rmenu::backdrop{background:#000a}
+dialog.rmenu[open]{animation:rm-in .25s ease-out}
+@keyframes rm-in{from{translate:100% 0}}
+.rm-box{min-height:100%;padding:calc(16px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));outline:0}
+.rm-top{display:flex;justify-content:space-between;align-items:center;padding:0 10px 12px}
+.rm-top b{font-size:1.5rem;color:var(--gold)}
+.rm-close{width:36px;height:36px;padding:0;border:0;background:none}
+.rm-list{display:grid;gap:2px}
+.rm-list+.rm-list{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.rmenu .rm-item:is(button,a,#_){display:flex;justify-content:flex-start;align-items:center;gap:14px;width:100%;height:auto;min-height:48px;margin:0;padding:10px 14px;border:0;background:none;color:var(--text);font-size:0;font-weight:500;text-align:start;text-decoration:none}
+.rmenu .rm-item::after{content:attr(data-label);font-size:.95rem}
+.rmenu .rm-item svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rmenu #theme svg:is(.sun,.moon){stroke:var(--gold)}
+:root[data-theme=dark] .rmenu #theme .moon,:root[data-theme=light] .rmenu #theme .sun{display:none}
+.rmenu .rm-item[hidden]{display:none!important}
+.rmenu .rm-item[aria-pressed=true]:is(button,#_){background:color-mix(in srgb,var(--gold) 18%,#0000)}
+.rmenu #focus.on{font-size:.8rem;font-weight:800;color:var(--gold)}
+.rm-zoom{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px}
+.rm-zoom span{flex:1;font-size:.95rem;font-weight:500}
+.rm-zoom button{width:44px;height:40px;padding:0;font-size:1.2rem}
+
+/* شريط القلم */
+body:not(.pen) .fabs{display:none}
+.rm-burger svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.rmenu #stop path{stroke:var(--gold)}
+.rmenu #stop[aria-pressed=true] path{fill:var(--gold)}
+
+/* الفهرس */
+dialog.toc{width:min(100%,520px);max-width:100%;max-height:80dvh;margin:auto auto 0;padding:16px 12px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:24px 24px 0 0;background:var(--surface);color:var(--text)}
+dialog.toc::backdrop{background:#000a}
+dialog.toc .toc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start}
+.toc-row small{color:var(--muted)}
+
+/* المستوى والهدف اليومي */
+.rmenu .rm-game{margin:0 4px 10px;padding:14px;background:color-mix(in srgb,var(--gold) 8%,#0000)}
+.rm-rank{display:grid;gap:8px}
+.rm-rank:not(:empty){padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rm-goal{display:flex;align-items:center;gap:6px}
+.rm-goal span{flex:1;font-size:.85rem}
+.rm-goal button{width:32px;height:32px;padding:0}
+.rm-goalchip{flex:none;height:30px;padding:0 10px;border:1px solid var(--gold);border-radius:99px;background:none;color:var(--gold);font-size:.75rem;font-weight:800;direction:ltr}
+.rm-goalchip.done{background:var(--gold);color:var(--on-gold)}
+/* شريط تقدم الكتاب ثابت فوق، فنرجّع أشرطة الكارت لمكانها */
+.reading .rm-game progress{position:static;width:100%;height:8px;border-radius:9px;background:var(--line)}
+.reading .rm-game progress::-webkit-progress-bar{background:var(--line)}
+.reading .rm-game progress::-webkit-progress-value{background:var(--gold)}
+.reading .rm-game progress::-moz-progress-bar{background:var(--gold)}

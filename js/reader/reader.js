@@ -165,6 +165,7 @@ addEventListener('resize', () => {
   if (!book) return location.replace('library.html');
   document.documentElement.style.setProperty('--c', book.color);
   $('title').textContent = book.title;
+  window.bookToc = book.toc || '';
   total = book.pages;
   ver = book.ver || 0;
   if (!total) return say('لم يُرفع الكتاب بعد.');

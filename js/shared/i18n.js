@@ -27,6 +27,14 @@
 نوع الدخول|Log-in type
 نظرة عامة|Overview
 فتح الكتب في آخر 7 أيام|Book opens in the last 7 days
+الفهرس|Contents
+تعديل الفهرس|Edit contents
+إضافة فهرس|Add contents
+حفظ الفهرس|Save contents
+إلغاء|Cancel
+اكتب كل درس في سطر: رقم الصفحة في القارئ ثم العنوان.|One lesson per line: the reader page number, then the title.
+5 الوحدة الأولى|5 Unit one
+تم حفظ الفهرس.|Contents saved.
 السبت|Saturday
 الأحد|Sunday
 الاثنين|Monday
@@ -401,7 +409,7 @@
 حدّدنا أنك توقفت هنا.|Marked where you stopped.
 أزلنا علامة «توقفت هنا».|Removed the “stopped here” mark.
 لمسة لإخفاء الأدوات، ولمستان للتكبير.|Tap to hide the tools, double-tap to zoom.
-أنت تذاكر منذ 25 دقيقة. خذ استراحة 5 دقائق.|25 minutes in. Take a 5-minute break.
+أنت تذاكر منذ 30 دقيقة. خذ استراحة 5 دقائق.|30 minutes in. Take a 5-minute break.
 راجع علاماتك|Review your bookmarks
 تابع هنا|Stay here
 وصلت للقمّة!|You reached the summit!
