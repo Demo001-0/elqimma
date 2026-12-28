@@ -605,3 +605,10 @@ option{color:var(--text);background:var(--surface)}
   :root body:is(.landing,.acc)>header .menu.open>:is(#lang,#_){gap:7px;padding:12px 14px;font-weight:500;line-height:1.6}
   :root body:is(.landing,.acc)>header .menu.open>:is(#lang,#_)::after{font-size:1rem;font-weight:500}
 }
+
+/* عناوين الصفحة الرئيسية أصغر على الهاتف (important علشان تغلب ملفات CSS اللي بتتحمّل بعد الملف ده) */
+@media (max-width:600px){
+  body.landing .hero h1{font-size:1.75rem!important}
+  body.landing section h2{font-size:1.2rem!important}
+  body.landing section h3{font-size:1rem!important}
+}
