@@ -71,7 +71,7 @@
   if (pick && spot) {
     const chip = document.createElement('button');
     chip.type = 'button'; chip.className = 'track-chip';
-    chip.innerHTML = `<span>${names[pick.branch]}</span>`;
+    chip.innerHTML = `<span>شعبتي</span> <span class="track-val">${names[pick.branch]}</span>`;
     chip.onclick = () => {
       menu?.classList.remove('open');
       $('.burger')?.setAttribute('aria-expanded', false);

@@ -1,11 +1,11 @@
 /* صفحة الدخول: دايماً داكنة علشان الصورة */
-body.login{--bg:#080c11;--surface:#0d141b;--line:#1b3047;--text:#dbe7f4;--muted:#96abc3;--gold:#7ea7d6;--on-gold:#0a1119;--logo-a:#c5dbf2;--logo-b:#2c5b90;color-scheme:dark;min-height:100dvh}
+body.login{--bg:#152131;--surface:#0d141b;--line:#1b3047;--text:#dbe7f4;--muted:#96abc3;--gold:#7ea7d6;--on-gold:#0a1119;--logo-a:#c5dbf2;--logo-b:#2c5b90;color-scheme:dark;min-height:100dvh}
 body.login>#theme{display:none}
-.login-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#080c11}
+.login-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#152131}
 .login-bg .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% 0;top:73px;height:calc(100% - 73px)}
-.login-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#080c11f2 4%,#080c11b0 30%,#0000 52%),linear-gradient(#080c11a0,#0000 22%)}
+.login-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#152131f2 4%,#152131b0 30%,#0000 52%),linear-gradient(#152131a0,#0000 22%)}
 [dir=ltr] .login-bg{scale:-1 1}
-.login .top-bar{position:static;background:#080c11a6;border-color:#7ea7d626;padding-inline:5vw;padding-inline-end:calc(5vw + 60px)}
+.login .top-bar{position:static;background:#152131a6;border-color:#7ea7d626;padding-inline:5vw;padding-inline-end:calc(5vw + 60px)}
 .login .top-bar p{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.9375rem}
 .login .top-bar .gold{padding:8px 22px;font-size:.9375rem}
 .login>#lang{position:fixed;top:15px;left:5vw;right:auto}
@@ -20,11 +20,11 @@ body.login>#theme{display:none}
 .pitch li b{display:block}.pitch li span{color:var(--muted);font-size:.875rem}
 .login .pitch .motto{margin:28px 0 0;font-family:'Aref Ruqaa',serif;font-size:2rem;color:var(--gold);width:max-content;border-bottom:2px solid #7ea7d666}
 .login svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.login-card{display:grid;gap:8px;padding:32px 34px;text-align:center;background:#091017db;backdrop-filter:blur(14px);border:1px solid #7ea7d63d;border-radius:28px;box-shadow:0 30px 70px #000a}
+.login-card{display:grid;gap:8px;padding:32px 34px;text-align:center;background:#1e2d40db;backdrop-filter:blur(14px);border:1px solid #7ea7d63d;border-radius:28px;box-shadow:0 30px 70px #000a}
 .login-card>.logo{width:150px}
 .login-card>p{color:var(--muted);font-size:.9375rem}
 .login-card form{margin-top:12px;gap:14px}
-.field{display:flex;align-items:center;gap:12px;padding-inline:16px;min-height:58px;background:#080c11b3;border:1px solid var(--line);border-radius:14px}
+.field{display:flex;align-items:center;gap:12px;padding-inline:16px;min-height:58px;background:#152131b3;border:1px solid var(--line);border-radius:14px}
 .field:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #7ea7d633}
 .field svg{flex:none}
 .field input{flex:1;min-width:0;background:none;border:0;padding:14px 0;font-size:1rem;color:var(--text)}
@@ -39,8 +39,8 @@ body.login>#theme{display:none}
 .login-card #submit::after{content:" ←"}[dir=ltr] .login-card #submit::after{content:" →"}
 .captcha{display:grid;gap:14px}
 .cap-row{display:flex;gap:10px}
-.login .cap-img{flex:1;min-width:0;width:auto;height:66px;stroke-width:2.1;border:1px solid var(--line);border-radius:14px;background:radial-gradient(#7ea7d626 1px,#0000 1.6px) 0 0/11px 11px,#080c11b3}
-.cap-row button{flex:none;display:grid;place-items:center;width:58px;padding:0;background:#080c11b3;border:1px solid var(--line);border-radius:14px}
+.login .cap-img{flex:1;min-width:0;width:auto;height:66px;stroke-width:2.1;border:1px solid var(--line);border-radius:14px;background:radial-gradient(#7ea7d626 1px,#0000 1.6px) 0 0/11px 11px,#152131b3}
+.cap-row button{flex:none;display:grid;place-items:center;width:58px;padding:0;background:#152131b3;border:1px solid var(--line);border-radius:14px}
 .cap-row button:hover,.cap-row button:focus-visible{border-color:var(--gold)}
 #msg:empty{display:none}
 .login-card .foot{margin-top:12px}.foot button{border:0;background:none;padding:0;color:var(--gold);text-decoration:underline;text-underline-offset:5px}
@@ -50,7 +50,7 @@ body:not(.signing) .when-signup,body.signing .when-login{display:none!important}
   .login .top-bar p span{display:none}.login .top-bar .gold{padding:6px 14px}
   .pitch{text-align:center}.pitch h1 em{display:inline}.pitch h1{font-size:2rem}.pitch ul,.pitch>p,.pitch .motto{display:none}
   .login-card{margin-top:17vh;padding:24px 18px}.login-card>.logo{display:none}
-  .login-bg::after{background:linear-gradient(#080c1199,#0000 20%,#080c11cc 75%)}
+  .login-bg::after{background:linear-gradient(#15213199,#0000 20%,#152131cc 75%)}
   .login-bg .full{inset:110px 0 auto;height:48%;object-position:46% 0;-webkit-mask:linear-gradient(#0000,#000 18%,#000 75%,#0000);mask:linear-gradient(#0000,#000 18%,#000 75%,#0000)}
 }
 
@@ -68,7 +68,7 @@ body:not(.signing) .when-signup,body.signing .when-login{display:none!important}
 }
 
 /* زرارين الدخول / الحساب الجديد */
-.switch{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;padding:5px;background:#080c11;border:1px solid #7ea7d666;border-radius:16px}
+.switch{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;padding:5px;background:#152131;border:1px solid #7ea7d666;border-radius:16px}
 .switch::before{content:"";position:absolute;z-index:-1;inset-block:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:12px;background:var(--gold);transition:translate .3s cubic-bezier(.6,0,.2,1)}
 body.signing .switch::before{translate:-100% 0}
 [dir=ltr] body.signing .switch::before,html[dir=ltr] .signing .switch::before{translate:100% 0}

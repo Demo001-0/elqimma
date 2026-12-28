@@ -19,3 +19,5 @@
 @keyframes track-in{from{opacity:0;transform:translateY(30px) scale(.94)}}
 .menu .track-chip{display:flex;align-items:center;gap:8px;width:auto;margin:0;padding:6px 12px;background:none;border:0;font-size:.875rem;white-space:nowrap}
 .menu .track-chip b{margin-inline-start:6px}
+
+.track-chip .track-val{margin-inline-start:6px;font-weight:300;opacity:.75}

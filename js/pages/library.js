@@ -123,9 +123,10 @@ addEventListener('library:ready', async ({ detail: books }) => {
     if (weak !== undefined) acts.append(btn('', t(`محتاجة اهتمام: ${books[weak].title}`, `Needs attention: ${books[weak].title}`), () => open(weak)));
     smart = el('div', 'smart', ring, el('div', '',
       el('h2', '', hour < 12 ? t('صباح الخير، يلا نبدأ', 'Good morning') : t('مساء الخير، جاهز للمذاكرة؟', 'Good evening')),
-      el('p', '', days ? t(`أيام المذاكرة المتتالية: ${days} 🔥`, `Study streak: ${days} days 🔥`) : t('افتح كتاب النهارده وابدأ سلسلة أيامك.', 'Open a book today to start a streak.'))), acts);
+      el('p', 'smart-streak', days ? t(`أيام المذاكرة المتتالية: ${days}`, `Study streak: ${days} days`) : t('افتح كتاب النهارده وابدأ سلسلة أيامك.', 'Open a book today to start a streak.'))), acts);
     requestAnimationFrame(() => requestAnimationFrame(() => ring.style.setProperty('--v', total)));
   }
   document.getElementById('msg').textContent = '';
   document.getElementById('cards').before(el('div', 'lb', smart, hero, tools, grid));
+  dispatchEvent(new Event('library:painted'));
 });

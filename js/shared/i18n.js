@@ -15,7 +15,8 @@
   if (lang !== 'en') return;
   root.lang = 'en'; root.dir = 'ltr';
 
-  const dict = Object.fromEntries(`منصة القمّة|Al-Qimma Platform
+  const dict = Object.fromEntries(`شعبتي|My branch
+منصة القمّة|Al-Qimma Platform
 آراء الطلاب|Student reviews
 تقييمك|Your rating
 رأيك|Your review
