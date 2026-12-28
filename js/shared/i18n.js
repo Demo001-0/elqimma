@@ -16,6 +16,71 @@
   root.lang = 'en'; root.dir = 'ltr';
 
   const dict = Object.fromEntries(`منصة القمّة|Al-Qimma Platform
+آراء الطلاب|Student reviews
+تقييمك|Your rating
+رأيك|Your review
+أرسل رأيك|Send review
+وصلت إلى صفحة 42|You’re on page 42
+لم يُرفع بعد|Not uploaded yet
+تعرّف علينا|About us
+نوع الدخول|Log-in type
+نظرة عامة|Overview
+فتح الكتب في آخر 7 أيام|Book opens in the last 7 days
+السبت|Saturday
+الأحد|Sunday
+الاثنين|Monday
+الثلاثاء|Tuesday
+الأربعاء|Wednesday
+الخميس|Thursday
+الجمعة|Friday
+قيد المراجعة|Pending
+المنشورة|Published
+المرفوضة|Rejected
+لا توجد آراء هنا.|No reviews here.
+الكتاب|Book
+الصفحات|Pages
+مرات الفتح|Opens
+طلاب فتحوه|Students who opened it
+آخر فتح|Last opened
+كل الطلاب|All students
+المفعّلون|Active
+الموقوفون|Suspended
+تنزيل القائمة PDF|Download list as PDF
+آخر كتاب|Last book
+آخر دخول لكتاب|Last book opened on
+أقسام اللوحة|Dashboard sections
+حالة الرأي|Review status
+حالة الحساب|Account status
+كن أول من يشارك رأيه.|Be the first to share a review.
+رأيك قيد المراجعة.|Your review is pending.
+رأيك منشور. أي تعديل سيعود للمراجعة.|Your review is published. Edits go back to review.
+لم يُنشر رأيك. يمكنك تعديله وإرساله من جديد.|Your review wasn’t published. You can edit and resend it.
+اكتب 10 حروف على الأقل.|Write at least 10 characters.
+زائر|Guest
+تعذّر الإرسال، حاول مرة أخرى.|Couldn’t send. Try again.
+وصلنا رأيك، وسيظهر بعد المراجعة.|Got your review. It will appear after approval.
+ادخل إلى لوحتك|Open your dashboard
+نشر|Publish
+تم نشر الرأي.|Review published.
+إخفاء|Hide
+رفض|Reject
+تم رفض الرأي.|Review rejected.
+تم حذف الرأي.|Review deleted.
+حذف هذا الرأي نهائيًا؟|Delete this review permanently?
+شغّل ملف supabase/10-reviews.sql أولًا.|Run supabase/10-reviews.sql first.
+مفعّل|Active
+موقوف|Suspended
+منصة القمّة: قائمة الطلاب|Al-Qimma: student list
+آخر كتاب فتحته.|Last opened.
+الصفحة مخفية. اضغط هنا للعودة.|Page hidden. Tap to return.
+تعذّر الاتصال. تأكد من الإنترنت ثم حدّث الصفحة.|Connection failed. Check your internet and refresh.
+القراءة للطلاب المسجّلين.|Reading is for registered students.
+أنشئ حسابًا أو سجّل الدخول|Create an account or log in
+الكتاب غير متاح لحسابك. لو الحساب متوقف تواصل مع الأستاذ.|This book isn’t available to your account. If it’s suspended, contact your teacher.
+صلِّ على النبي ﷺ|Send blessings upon the Prophet ﷺ
+الحفظ على هذا الجهاز فقط.|Saved on this device only.
+خذ استراحة 5 دقائق.|Take a 5-minute break.
+منصة القمّة|Al-Qimma Platform
 القمّة|Al-Qimma
 المكتبة|Library
 حسابي|My account
@@ -47,7 +112,7 @@
 يتذكّر القارئ آخر صفحة وصلت إليها على جهازك.|The reader remembers your last page on this device.
 كيف تبدأ؟|How to start
 خطة كاملة من أول دخول حتى ليلة الامتحان.|A full plan, from your first visit to the night before the exam.
-أنشئ حسابًا باسمك وبريدك. الدخول كزائر للقراءة فقط، أما أدوات المذاكرة وحفظ مكانك فتحتاج حسابًا.|Create an account with your name and email. Guests can only read; study tools and saving your place need an account.
+أنشئ حسابًا باسمك وبريدك. الدخول كزائر للتصفح فقط، أما قراءة الكتب وأدوات المذاكرة فتحتاج حسابًا.|Create an account with your name and email. Guests can only browse; reading books and study tools need an account.
 اختر نوع دراستك وشعبتك، لتظهر لك موادك فقط.|Pick your school type and branch so you only see your subjects.
 أضف المنصة إلى الشاشة الرئيسية لتفتحها كأي تطبيق.|Add the platform to your home screen and open it like any app.
 مرة واحدة|Once
@@ -353,6 +418,16 @@
 
   const word = s => dict[s] || s;
   const rules = [
+    [/^حسابي \| القمّة$/, () => 'My account | Al-Qimma'],
+    [/^(\d+) صفحة$/, (_, n) => `${n} pages`],
+    [/^(\d+)% · صفحة (\d+)$/, (_, d, n) => `${d}% · page ${n}`],
+    [/^(\d+) (?:كتاب|كتب)$/, (_, n) => `${n} books`],
+    [/^(\d) من 5$/, (_, n) => `${n} out of 5`],
+    [/^صفحة (\d+) لم تُفتح\./, (_, n) => `Page ${n} didn’t open. Scroll down and back up to reload.`],
+    [/^وصلت إلى صفحة (\d+)\.$/, (_, n) => `You’re on page ${n}.`],
+    [/^لم تتم العملية: (.*)$/, (_, m) => `Action failed: ${m}`],
+    [/^تعذّر تحميل البيانات: (.*)$/, (_, m) => `Couldn’t load data: ${m}`],
+    [/^العدد: (\d+) · التاريخ: (.+)$/, (_, n, d) => `Count: ${n} · Date: ${d}`],
     [/^صفحة (\d+)(: [\s\S]*)?$/, (_, n, note) => `Page ${n}${note || ''}`],
     [/^ملاحظتك على صفحة (\d+)$/, (_, n) => `Your note on page ${n}`],
     [/^أعدناك إلى صفحة (\d+)\.$/, (_, n) => `Back to page ${n}.`],
@@ -392,6 +467,7 @@
   };
   new MutationObserver(list => list.forEach(m => m.type === 'childList' ? m.addedNodes.forEach(fix) : fix(m.target)))
     .observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attrs });
+  addEventListener('DOMContentLoaded', () => { document.title = tr(document.title); });   // عنوان التبويب
   const ask = window.confirm.bind(window);
   window.confirm = message => ask(tr(message));
 })();

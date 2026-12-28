@@ -591,3 +591,9 @@ option{color:var(--text);background:var(--surface)}
 /* زرار «ادخل كزائر» في الهيرو */
 .hero #guest{background:none;font:inherit;font-weight:700;cursor:pointer;margin-inline-end:16px}
 @media(max-width:600px){.hero #guest{margin:0 0 16px;min-height:50px}}
+
+/* الوضع الداكن أفتح شوية: غيّر الدرجات دي لو عايز أفتح أو أغمق */
+:root:not([data-theme=light]){--k0b0906:#111b29;--k100d09:#152131;--k100d09b3:#152131b3;--k14100a:#172537;--k19150f:#1e2d40;--k1d1306:#152131;--k2a2114:#263950;--k342c1f:#324861;--kb7a98f:#a9bacd}
+
+/* نصوص مكتوبة في CSS: نسختها الإنجليزي */
+:root[lang=en] .pg.stopped::after{content:"Stopped here"}

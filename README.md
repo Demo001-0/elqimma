@@ -33,6 +33,7 @@
 
 
 ## دخول الزائر
-الزائر بيتصفح ويقرا من غير ما يتعمل له حساب، ومن غير أدوات المذاكرة.
+القراءة للحسابات المفعّلة بس (`supabase/16-lock-keys.sql`).
+الزائر بيتصفح من غير ما يتعمل له حساب، ومن غير أدوات المذاكرة.
 1. في Supabase: Authentication ← Sign In / Providers ← اقفل Allow anonymous sign-ins.
 2. شغّل `supabase/14-no-guest-accounts.sql` في SQL Editor.

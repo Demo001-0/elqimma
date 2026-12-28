@@ -116,3 +116,5 @@ body.login:not(.signing) .switch [data-mode=login],body.login.signing .switch [d
   [data-theme=light] .login-bg::after{background:linear-gradient(#f3f7fc99,#f3f7fc00 20%,#f3f7fce0 75%)}
 }
 
+
+:root:not([data-theme=light]) body.login{--bg:#152131;--surface:#1e2d40;--line:#324861;--muted:#a9bacd}

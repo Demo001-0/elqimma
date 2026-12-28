@@ -55,7 +55,8 @@ addEventListener('library:ready', async ({ detail: books }) => {
 
   const grid = el('div', `lb-grid${read('libview') === 'list' ? ' list' : ''}`);
   const view = btn('', '', () => {
-    keep('libview', grid.classList.toggle('list') ? 'list' : 'grid');
+    const flip = () => keep('libview', grid.classList.toggle('list') ? 'list' : 'grid');
+    document.startViewTransition ? document.startViewTransition(flip) : flip();
     menu.classList.remove('open');
     header.querySelector('.burger').setAttribute('aria-expanded', false);
   });
@@ -85,8 +86,13 @@ addEventListener('library:ready', async ({ detail: books }) => {
   const empty = el('p', 'lb-empty', 'لا توجد نتائج.');
   function paint() {
     const q = search.value.trim();
-    const list = cards.filter((_, i) => books[i].title.includes(q));
+    // البحث يتجاهل الهمزات والتشكيل والتاء المربوطة: «احياء» تلاقي «الأحياء»
+    const plain = s => s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+    const list = cards.filter((_, i) => plain(books[i].title).includes(plain(q)));
     grid.replaceChildren(...(list.length ? list : [empty]));
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) list.forEach((c, i) => c.animate(
+      [{ opacity: 0, translate: '0 30px', scale: .9 }, { opacity: 1, translate: '0 0', scale: 1 }],
+      { duration: 500, delay: Math.min(i, 10) * 70, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'backwards' }));
   }
   search.oninput = paint;
   addEventListener('keydown', e => {
@@ -97,6 +103,29 @@ addEventListener('library:ready', async ({ detail: books }) => {
   addEventListener('click', e => { if (!bar.hidden && !search.value && !bar.contains(e.target) && !find.contains(e.target)) toggle(false); });
   paint();
   document.body.classList.add('lib-v2');
+
+  // اللوحة الذكية: تقدّمك، أيام المذاكرة، وإيه اللي تذاكره دلوقتي
+  let smart = '';
+  const ready = books.map((b, i) => i).filter(i => books[i].pages);
+  if (!admin && ready.length) {
+    const en = document.documentElement.lang === 'en', t = (a, e) => en ? e : a;
+    const total = Math.round(ready.reduce((s, i) => s + done(i), 0) / ready.length);
+    let streak = {};
+    try { streak = JSON.parse(read('streak')) || {}; } catch {}
+    const recent = [0, 1].map(n => new Date(Date.now() - n * 864e5).toLocaleDateString('en-CA'));
+    const days = recent.includes(streak.d) ? streak.n : 0;
+    const last = ready.find(i => books[i].id === lastId);
+    const weak = ready.filter(i => i !== last && done(i) < 100).sort((a, b) => done(a) - done(b))[0];
+    const hour = new Date().getHours();
+    const ring = el('div', 'smart-ring', `${total}%`);
+    const acts = el('div', 'smart-acts');
+    if (last !== undefined) acts.append(btn('', t(`كمّل ${books[last].title}`, `Continue ${books[last].title}`), () => open(last)));
+    if (weak !== undefined) acts.append(btn('', t(`محتاجة اهتمام: ${books[weak].title}`, `Needs attention: ${books[weak].title}`), () => open(weak)));
+    smart = el('div', 'smart', ring, el('div', '',
+      el('h2', '', hour < 12 ? t('صباح الخير، يلا نبدأ', 'Good morning') : t('مساء الخير، جاهز للمذاكرة؟', 'Good evening')),
+      el('p', '', days ? t(`أيام المذاكرة المتتالية: ${days} 🔥`, `Study streak: ${days} days 🔥`) : t('افتح كتاب النهارده وابدأ سلسلة أيامك.', 'Open a book today to start a streak.'))), acts);
+    requestAnimationFrame(() => requestAnimationFrame(() => ring.style.setProperty('--v', total)));
+  }
   document.getElementById('msg').textContent = '';
-  document.getElementById('cards').before(el('div', 'lb', hero, tools, grid));
+  document.getElementById('cards').before(el('div', 'lb', smart, hero, tools, grid));
 });

@@ -61,14 +61,16 @@ async function load(s) {
     let data = files.get(n);
     if (!data) {
       files.set(n, data = await fetchPage(n));
+      if (files.size > 12) files.delete(files.keys().next().value);   // ما نملاش ذاكرة الهاتف
     }
     const img = await createImageBitmap(data);
     const canvas = document.createElement('canvas');
     canvas.width = img.width; canvas.height = img.height;
     canvas.getContext('2d').drawImage(img, 0, 0);
+    img.close();
     if (s.near) s.append(canvas);
     if (!measured) {
-      measured = true; ratio = img.width / img.height;
+      measured = true; ratio = canvas.width / canvas.height;
       layout(); go(page);
     }
     say('');
@@ -158,7 +160,8 @@ addEventListener('resize', () => {
     document.body.classList.add('guest');
     $('view').style.setProperty('--paper', 'none');
   }
-  const { data: book } = await db.from('books').select('*').eq('id', id).maybeSingle();
+  const { data: book, error } = await db.from('books').select('*').eq('id', id).maybeSingle();
+  if (error) return say('تعذّر الاتصال. تأكد من الإنترنت ثم حدّث الصفحة.');
   if (!book) return location.replace('library.html');
   document.documentElement.style.setProperty('--c', book.color);
   $('title').textContent = book.title;
@@ -166,7 +169,11 @@ addEventListener('resize', () => {
   ver = book.ver || 0;
   if (!total) return say('لم يُرفع الكتاب بعد.');
   if (!window.crypto?.subtle) return say('افتح الموقع عبر https ليفتح الكتاب.');
-  if (!await loadKey()) return say('لم يُرفع الكتاب بعد.');
+  if (guest) {
+    say('القراءة للطلاب المسجّلين. ');
+    return $('msg').append(Object.assign(document.createElement('a'), { href: 'login.html?signup', textContent: 'أنشئ حسابًا أو سجّل الدخول' }));
+  }
+  if (!await loadKey()) return say('الكتاب غير متاح لحسابك. لو الحساب متوقف تواصل مع الأستاذ.');
   $('done').max = $('num').max = total;
   $('total').textContent = `من ${total}`;
   let saved = 1;

@@ -10,9 +10,7 @@ end $$;
 drop trigger if exists block_anonymous on auth.users;
 create trigger block_anonymous before insert on auth.users for each row execute function public.block_anonymous();
 
--- 2) الزائر من غير حساب يشوف الكتب ويقراها
-grant select on public.books, public.book_keys to anon;
+-- 2) الزائر من غير حساب يشوف الكتب من غير ما يقراها
+grant select on public.books to anon;
 drop policy if exists "guests read books" on public.books;
 create policy "guests read books" on public.books for select to anon using (true);
-drop policy if exists "guests read keys" on public.book_keys;
-create policy "guests read keys" on public.book_keys for select to anon using (true);
