@@ -93,7 +93,7 @@ addEventListener('DOMContentLoaded', () => {
     (el('tocbtn') ? el('tocbtn').after.bind(el('tocbtn')) : tools.prepend.bind(tools))(item(pen, t('قلم التظليل', 'Highlighter')), item(timer, ''));
 
     pen.after(
-      item(el('ink-clear'), t('مسح تظليل الصفحة', 'Erase this page’s highlights'), 'M8 20h12M4 15l9-10 7 6-8 9H8zM9 10l7 6'),
+      item(el('ink-clear'), t('مسح آخر تظليل', 'Remove last highlight'), 'M8 20h12M4 15l9-10 7 6-8 9H8zM9 10l7 6'),
       item(el('ink-clear-all'), t('مسح تظليل الكتاب كله', 'Erase all highlights in the book'), 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'));
 
     // وإنت بتظلّل: التراجع واللون وزرار إنهاء بيفضلوا جنب الصفحة

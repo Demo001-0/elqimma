@@ -3,7 +3,7 @@
 body.pen .ink{pointer-events:auto;touch-action:none;cursor:crosshair}
 .fabs{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:5;display:grid;gap:8px;transition:translate .3s}
 .fabs button{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.15rem;box-shadow:0 8px 20px var(--shadow);cursor:pointer}
-.fabs #pen[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.fabs :is(#pen,#eraser)[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
 .fabs #focus.on{font-size:.75rem;font-weight:800;border-color:var(--gold);color:var(--gold)}
 body:not(.pen) .fabs :is(#undo,#ink-color){display:none}
 body.immersive .fabs{translate:-80px 0}

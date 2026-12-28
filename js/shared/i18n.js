@@ -300,6 +300,9 @@
 الصف الثالث الثانوي|Third secondary
 علمي وأدبي|Science and Arts
 ثانوي أزهري|Al-Azhar Secondary
+مرّر على التظليل اللي عايز تمسحه.|Swipe over the highlight you want to erase.
+ممحاة|Eraser
+تراجع عن آخر خطوة|Undo
 الرقم السري (6 أرقام)|PIN (6 digits)
 رقم سري من 6 أرقام|6-digit PIN
 رقم سري من 6 أرقام (لو نسيت كلمة المرور)|6-digit PIN (if you forget your password)
