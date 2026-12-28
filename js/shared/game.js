@@ -117,7 +117,7 @@
     const hill = el('div', 'gm-hill');
     const img = (name, x, y, w, h, cls = '') => `<image class="${cls}" href="assets/game/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
     hill.innerHTML = `<svg viewBox="300 -70 750 760" aria-hidden="true">${img('cloud', 310, 90, 210, 130, 'cloud')}${img('mountain', 0, 0, 1344, 756)}
-      ${img('flag', 660, -48, 130, 170, 'flag')}<path class="climbed" pathLength="1" d="M450 648L520 603L600 574L690 548L760 515L785 488L755 455L690 430L610 414L575 392L595 366L660 344L740 325L800 295L808 262L770 215L715 165L680 108"/>
+      ${img('flag-pole', 640, -15, 130, 115, 'flag')}<path class="climbed" pathLength="1" d="M450 648L520 603L600 574L690 548L760 515L785 488L755 455L690 430L610 414L575 392L595 366L660 344L740 325L800 295L808 262L770 215L715 165L670 132L622 136"/>
       <g class="me"><g class="bob">${img('climber', -70, -168, 140, 180)}</g></g>${img('cloud', 850, 190, 170, 105, 'cloud two')}</svg>`;
     const bar = el('progress'); bar.max = 1; bar.value = share;
     const badge = (path, name, got) => {

@@ -17,7 +17,7 @@
 .gm-hill .climbed{stroke:#f2c14e;stroke-width:9;stroke-linecap:round}
 .gm-hill .bob{animation:gm-breathe 2.4s ease-in-out infinite}
 .gm-hill.walking .bob{animation:gm-step .4s ease-in-out infinite}
-.gm-hill .flag{transform-box:fill-box;transform-origin:35% 95%;animation:gm-wave 1.8s ease-in-out infinite}
+.gm-hill .flag{transform-box:fill-box;transform-origin:27% 100%;animation:gm-wave 1.8s ease-in-out infinite}
 .gm-hill .cloud{animation:gm-drift 7s ease-in-out infinite alternate}
 .gm-hill .cloud.two{animation-duration:9s;animation-direction:alternate-reverse}
 @keyframes gm-breathe{50%{translate:0 -6px}}

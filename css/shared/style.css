@@ -612,3 +612,7 @@ option{color:var(--text);background:var(--surface)}
   body.landing section h2{font-size:1.2rem!important}
   body.landing section h3{font-size:1rem!important}
 }
+
+/* كلمة «القمّة» في هيدر صفحات الحساب بتفتح الصفحة الرئيسية */
+.acc header > .brand{display:flex;flex:none}
+@media (max-width:1050px){.acc header > .brand{order:1}}
