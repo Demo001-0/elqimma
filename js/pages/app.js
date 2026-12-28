@@ -75,9 +75,12 @@ async function authPage() {
       : await db.auth.signInWithPassword({ email, password });
     $('submit').disabled = false;
     if (error && signup) guard.load();
+    // إيميل مسجّل من قبل: Supabase بيرجّع خطأ، أو (لو تأكيد البريد مفعّل) مستخدم من غير identities
+    if (signup && (/already registered/i.test(error?.message) || data?.user?.identities?.length === 0)) return offerReset(email);
     if (error) $('msg').textContent = arabic(error.message);
     else if (data.session) goHome();
     else $('msg').textContent = 'أرسلنا رسالة إلى بريدك، أكّد الحساب ثم سجّل الدخول.';
+    $('msg').scrollIntoView({ block: 'nearest' });
   };
 }
 
@@ -116,14 +119,9 @@ async function libraryPage() {
   }
   if (!admin) books = books.filter(b => window.track?.has(b.title) ?? true);
   if (!books.length) return $('msg').textContent = 'لا توجد كتب بعد، ستُضاف قريبًا.';
-  // جاي من ضغطة على كتاب في الصفحة الرئيسية: نفتحه على طول
+  // جاي من ضغطة على كتاب في الصفحة الرئيسية
   const want = new URLSearchParams(location.search).get('open');
   const wanted = books.find(b => b.title === want);
-  if (wanted && db && wanted.pages) {
-    record(wanted);
-    history.replaceState(null, '', 'library.html');   // الرجوع من الكتاب ما يفتحهوش تاني
-    return location.assign(`reader.html?book=${wanted.id}`);
-  }
   const phone = matchMedia('(max-width:600px)').matches;
   $('msg').textContent = phone ? 'اختر الكتاب الذي تريد مذاكرته.' : 'اختر المادة من الرف، أو اسحب الكتاب.';
   $('stage').hidden = false;
@@ -222,18 +220,35 @@ async function libraryPage() {
     });
   });
   dispatchEvent(new CustomEvent('library:ready', { detail: books }));
+  // المكتبة بتترسم كلها الأول، وبعدين نفتح الكتاب المطلوب. فلو رجعت أو النقلة متمتش تلاقي كتبك قدامك
+  if (wanted) {
+    history.replaceState(null, '', 'library.html');   // الرجوع من الكتاب ما يفتحهوش تاني
+    if (db && wanted.pages) {
+      record(wanted);
+      location.assign(`reader.html?book=${wanted.id}`);
+    } else if (db) $('msg').textContent = 'لم يُرفع الكتاب بعد.';
+  }
   addEventListener('pageshow', e => { if (e.persisted) show(current); book.classList.remove('opening'); $('open').disabled = false; });
 }
 
 function paint(color) { document.documentElement.style.setProperty('--c', color); }
 document.querySelectorAll('.fan img').forEach(img => img.onpointerenter = img.onclick = () => paint(img.dataset.c));
-if ($('forgot')) $('forgot').onclick = async () => {
-  const email = $('form').elements.email.value.trim();
+// إعادة تعيين كلمة المرور: رابط على البريد، من غير رقم التأكيد
+async function sendReset(email) {
   if (!email) return $('msg').textContent = 'اكتب بريدك أولًا.';
   if (!db) return $('msg').textContent = 'اربط Supabase أولًا.';
   const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL('reset.html', location.href).href });
   $('msg').textContent = error ? arabic(error.message) : 'إذا كان البريد مسجّلًا، فستصلك رسالة تحتوي على رابط.';
-};
+  $('msg').scrollIntoView({ block: 'nearest' });
+}
+function offerReset(email) {
+  const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'reset-link', textContent: 'إعادة تعيين كلمة المرور' });
+  btn.onclick = () => { btn.disabled = true; sendReset(email); };
+  $('msg').textContent = 'هذا البريد مسجّل من قبل. إذا نسيت كلمة المرور فأعد تعيينها.';
+  $('msg').append(btn);
+  $('msg').scrollIntoView({ block: 'nearest' });
+}
+if ($('forgot')) $('forgot').onclick = () => sendReset($('form').elements.email.value.trim());
 $('form') ? authPage() : libraryPage();
 
 // بعد الدخول: الأستاذ للوحة التحكم، والطالب لمكتبته

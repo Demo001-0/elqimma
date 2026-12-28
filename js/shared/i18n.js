@@ -329,6 +329,8 @@
 ▶ شرح المنصة|▶ How it works
 ادخل كزائر|Continue as guest
 الصفحة الرئيسية|Home page
+هذا البريد مسجّل من قبل. إذا نسيت كلمة المرور فأعد تعيينها.|This email already has an account. If you forgot the password, reset it.
+إعادة تعيين كلمة المرور|Reset password
 لا يوجد تظليل في هذه الصفحة.|No highlights on this page.
 تم مسح تظليل الصفحة.|Page highlights erased.
 لا يوجد تظليل في هذا الكتاب.|No highlights in this book.

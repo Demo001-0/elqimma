@@ -118,3 +118,6 @@ body.login:not(.signing) .switch [data-mode=login],body.login.signing .switch [d
 
 
 :root:not([data-theme=light]) body.login{--bg:#152131;--surface:#1e2d40;--line:#324861;--muted:#a9bacd}
+
+/* زرار إعادة التعيين تحت رسالة «البريد مسجّل» */
+.login #msg .reset-link{display:block;width:100%;min-height:48px;margin-top:10px;background:none;border:2px solid var(--gold);color:var(--gold);font-weight:700;cursor:pointer}
