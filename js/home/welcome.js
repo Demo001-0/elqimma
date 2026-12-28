@@ -28,7 +28,7 @@
       if (!session) return;
       if (session.user.is_anonymous) return db.auth.signOut({ scope: 'local' });
       all('.signin').forEach(a => a.remove());   // مسجّل دخول بالفعل
-      all('.card, .avatar').forEach(a => a.href = 'library.html');
+      all('.avatar').forEach(a => a.href = 'library.html');
       all('.join, header .link').forEach(a => { a.href = 'account.html'; a.textContent = 'ادخل إلى لوحتك'; });
     });
   }

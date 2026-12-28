@@ -45,10 +45,6 @@ async function currentSession() {
   return null;
 }
 
-function visitingAsGuest() {
-  try { return !!sessionStorage.getItem('guest'); } catch { return true; }
-}
-
 async function authPage() {
   let signup = false;
   const guard = captcha();
@@ -90,9 +86,9 @@ async function libraryPage() {
   $('logout').onclick = async () => { if (db) await db.auth.signOut(); location.replace('index.html'); };
   if (db) {
     preview = !await currentSession();
-    // فتح المكتبة من برّه من غير حساب (ولا داس «ادخل كزائر» دلوقتي): يبدأ من الصفحة الرئيسية
-    if (preview && !visitingAsGuest()) return location.replace('index.html');
+    // أي حد مش مسجّل بيدخل كزائر على طول: يتصفح ويقرا
     if (preview) {
+      try { sessionStorage.setItem('guest', '1'); } catch {}
       $('logout').lastChild.textContent = 'تسجيل الدخول';
       $('logout').onclick = () => location.assign('login.html');
     }
@@ -120,6 +116,14 @@ async function libraryPage() {
   }
   if (!admin) books = books.filter(b => window.track?.has(b.title) ?? true);
   if (!books.length) return $('msg').textContent = 'لا توجد كتب بعد، ستُضاف قريبًا.';
+  // جاي من ضغطة على كتاب في الصفحة الرئيسية: نفتحه على طول
+  const want = new URLSearchParams(location.search).get('open');
+  const wanted = books.find(b => b.title === want);
+  if (wanted && db && wanted.pages) {
+    record(wanted);
+    history.replaceState(null, '', 'library.html');   // الرجوع من الكتاب ما يفتحهوش تاني
+    return location.assign(`reader.html?book=${wanted.id}`);
+  }
   const phone = matchMedia('(max-width:600px)').matches;
   $('msg').textContent = phone ? 'اختر الكتاب الذي تريد مذاكرته.' : 'اختر المادة من الرف، أو اسحب الكتاب.';
   $('stage').hidden = false;
@@ -148,7 +152,7 @@ async function libraryPage() {
     t.onclick = () => show(i);
     $('shelf').append(t);
   });
-  show(Math.max(0, books.findIndex(b => b.file_path && b.file_path === last)));
+  show(Math.max(0, books.findIndex(b => wanted ? b === wanted : b.file_path && b.file_path === last)));
 
   // ميلان الكتاب مع الماوس، والسحب على الهاتف
   const zone = $('zone');
@@ -232,7 +236,7 @@ if ($('forgot')) $('forgot').onclick = async () => {
 };
 $('form') ? authPage() : libraryPage();
 
-// بعد الدخول: الأستاذ للوحة التحكم، والطالب للوحته
+// بعد الدخول: الأستاذ للوحة التحكم، والطالب لمكتبته
 async function goHome() {
-  location.replace((await db.rpc('is_admin')).data ? 'iluv1.html' : 'account.html');
+  location.replace((await db.rpc('is_admin')).data ? 'iluv1.html' : 'library.html');
 }

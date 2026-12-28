@@ -10,11 +10,21 @@
   const names = { gen: 'ثانوي عام', azh: 'ثانوي أزهري', sci: 'علمي', art: 'أدبي' };
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
   // الزائر (مش عامل دخول) بيشوف كل المواد ومابيتسألش عن شعبته
-  const member = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token/.test(k)); } catch { return false; } };
-  let pick;
-  try { pick = JSON.parse(localStorage.getItem('track')); } catch {}
-  if (!['gen', 'azh'].includes(pick?.type) || !['sci', 'art'].includes(pick?.branch)) pick = null;
-  if (!member()) pick = null;
+  const user = () => {
+    try {
+      const key = Object.keys(localStorage).find(k => /^sb-.+-auth-token$/.test(k));
+      const u = key && JSON.parse(localStorage.getItem(key))?.user;
+      return u && !u.is_anonymous ? u : null;
+    } catch { return null; }
+  };
+  const me = user();
+  const member = () => !!me;
+  // الاختيار تبع الحساب مش الجهاز: كل حساب جديد بيتسأل، واللي اختار قبل كده يلاقي شعبته على أي جهاز
+  const valid = p => ['gen', 'azh'].includes(p?.type) && ['sci', 'art'].includes(p?.branch);
+  let local;
+  try { local = JSON.parse(localStorage.getItem('track')); } catch {}
+  let pick = null;
+  if (me) pick = [me.user_metadata?.track, local?.uid === me.id && local].find(valid) || null;
   const mine = pick && subjects[pick.type === 'azh' ? 'azh' : pick.branch];
   // المكتبة بتسأل هنا. أي مادة جديدة مش في القوايم بتظهر للكل
   window.track = {
@@ -48,8 +58,11 @@
         option('sci', names.sci, 'علوم ومعامل', 'M9 3h6M10 3v6l-5 10a1.5 1.5 0 0 0 1.4 2h11.2a1.5 1.5 0 0 0 1.4-2L14 9V3M7.5 15h9') +
         option('art', names.art, 'آداب', 'M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zm0 0v14'));
     };
-    const save = branch => {
-      try { localStorage.setItem('track', JSON.stringify({ type, branch })); } catch { return box.close(); }
+    const save = async branch => {
+      box.querySelectorAll('button').forEach(b => b.disabled = true);
+      try { localStorage.setItem('track', JSON.stringify({ type, branch, uid: me.id })); } catch { return box.close(); }
+      // نسخة على الحساب نفسه. لو النت قطع، نسخة الجهاز تكفي
+      try { await supabase.createClient(SUPABASE_URL, SUPABASE_KEY).auth.updateUser({ data: { track: { type, branch } } }); } catch {}
       location.reload();
     };
     let closable = canClose;

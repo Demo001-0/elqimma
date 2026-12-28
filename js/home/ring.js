@@ -10,14 +10,12 @@
   mount.innerHTML = `
     <div class="kr-card">
       <div class="kr-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="المواد">
-        <div class="kr-bgnum" aria-hidden="true"></div>
         <div class="kr-floor" aria-hidden="true"></div><div class="kr-floor f2" aria-hidden="true"></div>
         <div class="kr-tilt"><div class="kr-ring"></div></div>
         <div class="kr-nav"><button type="button" class="kr-arrow kr-prev" aria-label="السابق">${chev('M15 5l-7 7 7 7')}</button><button type="button" class="kr-arrow kr-next" aria-label="التالي">${chev('M9 5l7 7-7 7')}</button></div>
         <div class="kr-hint" aria-hidden="true"><i></i><span>اسحب للاستكشاف</span></div>
       </div>
       <div class="kr-panel">
-        <div class="kr-n"><b></b><span></span></div>
         <div class="kr-info"><span class="kr-chip"></span><h3></h3><small></small></div>
         <a class="kr-go" href="login.html?signup">افتح الكتاب</a>
       </div>
@@ -44,10 +42,6 @@
     if (i === shown) return;
     shown = i;
     const card = books[i % books.length], [group, pages] = card.querySelectorAll(':scope > span');
-    const num = String(i % books.length + 1).padStart(2, '0');
-    q('.kr-n b').textContent = num;
-    q('.kr-n span').textContent = `/ ${books.length}`;
-    q('.kr-bgnum').textContent = num;
     q('.kr-chip').textContent = group.textContent;
     q('.kr-info h3').textContent = card.querySelector('h3').textContent;
     q('.kr-info small').textContent = pages?.textContent || '';

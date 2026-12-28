@@ -21,7 +21,7 @@ addEventListener('DOMContentLoaded', () => {
   // اللينك النشط حسب مكانك في الصفحة
   const links = [...menu.querySelectorAll('a[href^="#"]')];
   const spy = () => {
-    const now = links.filter(a => document.querySelector(a.hash)?.getBoundingClientRect().top <= 160).pop() || links[0];
+    const now = (scrollY > 40 && links.filter(a => document.querySelector(a.hash)?.getBoundingClientRect().top <= 160).pop()) || links[0];
     links.forEach(a => a.setAttribute('aria-current', a === now));
   };
   addEventListener('scroll', spy, { passive: true });
