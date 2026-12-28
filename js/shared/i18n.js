@@ -329,6 +329,11 @@
 ▶ شرح المنصة|▶ How it works
 ادخل كزائر|Continue as guest
 الصفحة الرئيسية|Home page
+لا يوجد تظليل في هذه الصفحة.|No highlights on this page.
+تم مسح تظليل الصفحة.|Page highlights erased.
+لا يوجد تظليل في هذا الكتاب.|No highlights in this book.
+سيُمسح كل التظليل في هذا الكتاب. هل أنت متأكد؟|All highlights in this book will be erased. Are you sure?
+تم مسح كل التظليل.|All highlights erased.
 اقرأ الكتاب|Read the book
 اضبط الورقة|Set your paper
 علّم وراجع|Mark and revise

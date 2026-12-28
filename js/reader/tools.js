@@ -72,6 +72,20 @@ addEventListener('reader:ready', () => {
     if (svg) draw(svg);
   };
 
+  // مسح التظليل من القايمة: الصفحة الحالية بس، أو الكتاب كله (بعد تأكيد)
+  const redraw = () => view.querySelectorAll('.ink').forEach(draw);
+  button('ink-clear', '', 'مسح تظليل الصفحة').onclick = () => {
+    if (!study.marks.ink[page]?.length) return toast('لا يوجد تظليل في هذه الصفحة.');
+    delete study.marks.ink[page]; studyStore(); redraw();
+    toast('تم مسح تظليل الصفحة.');
+  };
+  button('ink-clear-all', '', 'مسح تظليل الكتاب كله').onclick = () => {
+    if (!Object.values(study.marks.ink).some(s => s.length)) return toast('لا يوجد تظليل في هذا الكتاب.');
+    if (!confirm('سيُمسح كل التظليل في هذا الكتاب. هل أنت متأكد؟')) return;
+    study.marks.ink = {}; studyStore(); redraw();
+    toast('تم مسح كل التظليل.');
+  };
+
   // مؤقّت التركيز: 30 دقيقة مذاكرة وبعدها 5 استراحة
   let end = 0, resting = false, tick;
   const stop = () => { clearInterval(tick); end = 0; resting = false; timer.innerHTML = clockIcon; timer.classList.remove('on'); };
