@@ -67,7 +67,15 @@
     function save(s) {
       if (!s.done && s.pages.length >= s.target) {
         s.done = true;
-        window.qimma?.toast(t('خلّصت هدف النهارده، عاش!', 'Daily goal reached, well done!'));
+        const pop = el('dialog', 'gm-chest');
+        pop.innerHTML = '<div class="shine"></div><div class="box"><img class="open" src="assets/game/chest-open.webp" alt=""><img class="closed" src="assets/game/chest.webp" alt=""></div>';
+        const ok = el('button', 'gold', t('كمّل', 'Keep going'));
+        ok.type = 'button'; ok.onclick = () => pop.close();
+        pop.append(el('b', '', t('خلّصت هدف النهارده، عاش!', 'Daily goal reached, well done!')), ok);
+        pop.onclose = () => pop.remove();
+        menu.close();
+        document.body.append(pop);
+        pop.showModal();
       }
       try { localStorage.setItem(key, JSON.stringify(s)); } catch {}
       paint(s);
@@ -107,11 +115,15 @@
     const progress = Math.min(1, (at + share) / (levels.length - 1));
 
     const hill = el('div', 'gm-hill');
-    hill.innerHTML = '<svg viewBox="0 0 300 110" aria-hidden="true"><path class="rock" d="M0 110L70 60l30 18 80-64 40 40 25-12 55 68z"/><path class="way" pathLength="1" d="M8 104L70 66l30 16 80-62"/><path class="climbed" pathLength="1" d="M8 104L70 66l30 16 80-62"/><g class="me"><circle r="7"/><path d="M0 -6V-24l14 5-14 5"/></g></svg>';
+    const img = (name, x, y, w, h, cls = '') => `<image class="${cls}" href="assets/game/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+    hill.innerHTML = `<svg viewBox="300 -70 750 760" aria-hidden="true">${img('cloud', 310, 90, 210, 130, 'cloud')}${img('mountain', 0, 0, 1344, 756)}
+      ${img('flag', 660, -48, 130, 170, 'flag')}<path class="climbed" pathLength="1" d="M450 648L520 603L600 574L690 548L760 515L785 488L755 455L690 430L610 414L575 392L595 366L660 344L740 325L800 295L808 262L770 215L715 165L680 108"/>
+      <g class="me"><g class="bob">${img('climber', -70, -168, 140, 180)}</g></g>${img('cloud', 850, 190, 170, 105, 'cloud two')}</svg>`;
     const bar = el('progress'); bar.max = 1; bar.value = share;
     const badge = (path, name, got) => {
       const i = el('i');
-      i.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+      i.innerHTML = path ? `<img src="assets/game/medal-blank.webp" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`
+        : '<img src="assets/game/medal.webp" alt="">';
       return el('span', got ? 'got' : '', i, name);
     };
     place(el('div', 'gm',
@@ -121,7 +133,7 @@
       el('small', '', t(`تحدي الأسبوع: ${Math.min(g.week, 50)} من 50 صفحة`, `Weekly challenge: ${Math.min(g.week, 50)} of 50 pages`)),
       Object.assign(el('progress'), { max: 50, value: g.week }),
       el('div', 'gm-badges',
-        badge('M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zm0 0v14', t('أول 100 صفحة', 'First 100 pages'), g.pages >= 100),
+        badge('', t('أول 100 صفحة', 'First 100 pages'), g.pages >= 100),
         badge('M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 2 0-3 0-5 1-7z', t('أسبوع متواصل', '7-day streak'), g.best >= 7),
         badge('M5 21V4h13l-3 4 3 4H5', t('أول كتاب', 'First book'), g.finished >= 1),
         badge('M4 20h4L19 9l-4-4L4 16zM13 7l4 4', t('صاحب ملاحظات', 'Note taker'), g.notes))));
@@ -135,9 +147,11 @@
     let start;
     const climb = now => {
       start ??= now;
-      const k = still ? 1 : Math.min(1, (now - start) / 1600), v = progress * (1 - (1 - k) ** 3);
+      const k = still ? 1 : Math.min(1, (now - start) / 3200), v = progress * (1 - (1 - k) ** 3);
       const p = path.getPointAtLength(v * length);
-      me.setAttribute('transform', `translate(${p.x} ${p.y})`);
+      const ahead = path.getPointAtLength(Math.min(length, v * length + 8));
+      me.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${k < 1 && ahead.x < p.x ? -1 : 1} 1)`);
+      hill.classList.toggle('walking', k < 1);
       path.style.strokeDasharray = `${v} 1`;
       if (k < 1) requestAnimationFrame(climb);
     };

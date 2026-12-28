@@ -12,3 +12,37 @@
 .gm-badges span.got{opacity:1;filter:none;border-color:var(--gold)}.gm-badges i{display:grid;justify-items:center}.gm-badges svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gm-pop{position:fixed;top:70px;left:50%;translate:-50% 0;z-index:60;padding:8px 18px;border-radius:99px;background:var(--gold);color:var(--on-gold,#0a1119);font-weight:700;animation:gm-pop 2.2s ease both;pointer-events:none}
 @keyframes gm-pop{0%{opacity:0;scale:.6}15%{opacity:1;scale:1.1}25%,80%{scale:1;opacity:1}100%{opacity:0;translate:-50% -20px}}
+
+/* صور رحلة القمّة وحركتها */
+.gm-hill .climbed{stroke:#f2c14e;stroke-width:9;stroke-linecap:round}
+.gm-hill .bob{animation:gm-breathe 2.4s ease-in-out infinite}
+.gm-hill.walking .bob{animation:gm-step .4s ease-in-out infinite}
+.gm-hill .flag{transform-box:fill-box;transform-origin:35% 95%;animation:gm-wave 1.8s ease-in-out infinite}
+.gm-hill .cloud{animation:gm-drift 7s ease-in-out infinite alternate}
+.gm-hill .cloud.two{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes gm-breathe{50%{translate:0 -6px}}
+@keyframes gm-step{50%{translate:0 -18px;rotate:4deg}}
+@keyframes gm-wave{0%,100%{rotate:-3deg;scale:1 1}50%{rotate:4deg;scale:.93 1}}
+@keyframes gm-drift{to{translate:60px 0}}
+.gm-badges i{position:relative;justify-self:center;width:52px}
+.gm-badges i img{width:100%}
+.gm-badges .gm-badges svg,.gm-badges i svg{position:absolute;left:50%;top:62%;translate:-50% -50%;width:24px;height:24px}
+.gm-badges span.got i{animation:gm-badge .7s cubic-bezier(.2,.9,.3,1.6) backwards}
+.gm-badges span:nth-child(2) i{animation-delay:.15s}.gm-badges span:nth-child(3) i{animation-delay:.3s}.gm-badges span:nth-child(4) i{animation-delay:.45s}
+@keyframes gm-badge{from{scale:0;rotate:-30deg}}
+dialog.gm-chest{margin:auto;width:min(86vw,320px);padding:20px;border:1px solid var(--line);border-radius:28px;background:var(--surface);color:var(--text);text-align:center;overflow:hidden}
+dialog.gm-chest[open]{display:grid;justify-items:center;gap:12px}
+dialog.gm-chest::backdrop{background:#000b}
+.gm-chest .box{position:relative;display:grid;width:200px}
+.gm-chest img{grid-area:1/1;width:100%}
+/* المقفول يتهز وبعدين المفتوح ينط مكانه. ولو الحركة متقفلة بيظهر المفتوح على طول */
+.gm-chest .closed{opacity:0;animation:gm-shake 1.4s ease both,gm-hide 1.4s step-end}
+.gm-chest .open{animation:gm-open .6s cubic-bezier(.2,.9,.3,1.5) 1.4s backwards}
+@keyframes gm-hide{0%{opacity:1}}
+@keyframes gm-open{from{opacity:0;scale:.85}}
+.gm-chest .shine{position:absolute;top:-20px;width:280px;height:280px;border-radius:50%;background:radial-gradient(#f2c14e66,#0000 65%);animation:gm-glow 1.6s ease-in-out 1.4s infinite alternate backwards}
+.gm-chest b,.gm-chest button{position:relative}
+@keyframes gm-shake{20%{rotate:-8deg}40%{rotate:8deg}60%{rotate:-5deg;scale:1.08}80%{rotate:3deg}}
+@keyframes gm-glow{from{scale:.5;opacity:0}}
+.gm-castle{width:150px;margin-inline:auto;display:block;animation:gm-float 3s ease-in-out infinite}
+@keyframes gm-float{50%{translate:0 -10px}}
