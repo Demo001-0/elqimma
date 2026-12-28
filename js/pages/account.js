@@ -100,7 +100,7 @@
   const hero = card(t('تابع من حيث توقفت', 'Pick up where you left off'),
     h('p', '', last ? t(`${last.b.title}، صفحة ${last.s.page} من ${last.b.pages}`, `${last.b.title}, page ${last.s.page} of ${last.b.pages}`) : t('اختر أول مادة وابدأ.', 'Choose your first subject.')),
     ...(last ? [el('progress', { max: 100, value: last.pct })] : []), go,
-    el('a', { className: 'link', href: 'index.html#reviews' }, t('شاركنا رأيك', 'Share your opinion')));
+    el('a', { className: 'link', href: 'home.html#reviews' }, t('شاركنا رأيك', 'Share your opinion')));
 
   let plan = Array.isArray(meta.plan) ? meta.plan : [];
   const list = el('ul', { className: 'dz-tasks' });

@@ -8,6 +8,8 @@
     scenes.forEach((s, n) => s.hidden = n !== i);
     tabs.forEach((t, n) => t.setAttribute('aria-pressed', n === i));
   };
+  // الرحلة موجودة في home.html بس
+  if (tour) {
   tabs.forEach((t, i) => t.onclick = () => { auto = false; clearInterval(timer); tour.classList.remove('auto'); show(i); });
   show(0);
   new IntersectionObserver(([e]) => {
@@ -17,16 +19,15 @@
     show(current);
     timer = setInterval(() => show((current + 1) % scenes.length), 5000);
   }, { threshold: .4 }).observe(tour);
+  }
 
-  // صاحب الحساب يدخل على حسابه على طول، والأدمن على لوحة التحكم. الجديد والزائر يشوفوا الصفحة الرئيسية
+  // الموقع بيفتح على الهيرو للكل، وصاحب الحساب زرار «أنشئ حسابًا» عنده بيبقى «ادخل إلى لوحتك»
   if (SUPABASE_URL.startsWith('http')) {
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     db.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) return;
       if (session.user.is_anonymous) return db.auth.signOut({ scope: 'local' });
-      // #reviews (كتابة رأي) و#top (الضغط على اللوجو): يفضل في الرئيسية
-      if (!['#reviews', '#top'].includes(location.hash)) return location.replace((await db.rpc('is_admin')).data === true ? 'iluv1.html' : 'account.html');
-      all('#guest').forEach(b => b.remove());   // صاحب الحساب مش محتاج دخول الزائر
+      all('.signin').forEach(a => a.remove());   // مسجّل دخول بالفعل
       all('.card, .avatar').forEach(a => a.href = 'library.html');
       all('.join, header .link').forEach(a => { a.href = 'account.html'; a.textContent = 'ادخل إلى لوحتك'; });
     });

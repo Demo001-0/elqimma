@@ -328,6 +328,7 @@
 هل تريد مشاهدة ميزة معينة؟|Looking for a specific feature?
 ▶ شرح المنصة|▶ How it works
 ادخل كزائر|Continue as guest
+الصفحة الرئيسية|Home page
 اقرأ الكتاب|Read the book
 اضبط الورقة|Set your paper
 علّم وراجع|Mark and revise
