@@ -1,10 +1,17 @@
 #study #note{display:none!important}
 #mynotes textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#8886);background:var(--surface,transparent);color:var(--text,inherit);resize:vertical}
 #mynotes .mn-row{display:flex;gap:8px;margin-top:8px}
-#mynotes button{font:inherit;font-size:.875rem;min-height:36px;padding:4px 14px;border-radius:9px;border:1px solid var(--line,#8886);background:transparent;color:inherit;cursor:pointer}
+#mynotes .mn-row>button{flex:1}
+#mynotes h2,#study>h2{margin:0 0 8px;font-size:1.05rem}
+#mynotes h3{margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line,#8886);font-size:1rem}
+#mynotes .mn-spot button{border-style:dashed}
+#mynotes [role=status]{margin:8px 0 0;font-size:.875rem}
+#mynotes [role=status]:empty{display:none}
+#mynotes button{font:inherit;font-size:.875rem;min-height:42px;padding:4px 14px;border-radius:9px;border:1px solid var(--line,#8886);background:transparent;color:inherit;cursor:pointer}
 #mynotes button:disabled{opacity:.5}
-#mynotes .mn-save{font-weight:700}
-#mynotes ul{list-style:none;margin:12px 0;padding:0;max-height:40vh;overflow:auto}
+#mynotes .mn-save{font-weight:700;background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+#mynotes [hidden]{display:none}
+#mynotes ul{list-style:none;margin:0;padding:0}
 #mynotes li{margin-bottom:10px;padding:10px 12px;border:1px solid var(--line,#8886);border-inline-start:4px solid #c9a24b;border-radius:10px;background:var(--surface,transparent);color:var(--text,inherit)}
 #mynotes li p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 #mynotes .mn-empty{border-style:dashed;font-size:.875rem}
@@ -15,3 +22,12 @@ body.pinning #view .pg{cursor:crosshair}
 .pin-pop::backdrop{background:#0009}
 .pin-pop textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 .pin-pop button{font:inherit;min-height:44px;margin:10px 0 0;margin-inline-end:8px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+/* ترتيب اللوحة */
+#study .tools{margin:0}
+#study .tools button{flex:1}
+#mynotes{padding:14px;border:1px solid var(--line);border-radius:14px}
+#study .stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 14px;border-radius:12px;background:var(--surface);color:var(--muted);font-size:.875rem}
+#study .stats p{margin:0}
+#study .stats b{color:var(--text)}
+#study>h2{margin:8px 0 0}
+#saved:empty{display:none}

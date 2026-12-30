@@ -408,6 +408,8 @@
 ورق دافئ|Warm paper
 وضع ليلي|Night mode
 الأسئلة الشائعة|Common questions
+واتساب|WhatsApp
+اتصال|Call
 هل أحتاج إلى تنزيل برنامج؟|Do I need to install anything?
 لا، تعمل المنصة من المتصفح. وإن شئت، أضفها إلى الشاشة الرئيسية لتفتح كأي تطبيق.|No, it runs in your browser. You can also add it to your home screen and open it like an app.
 لمن هذه الكتب؟|Who are the books for?

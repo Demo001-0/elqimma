@@ -28,8 +28,9 @@
     db.from('opens').select('book_id,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(1000)
   ]);
   if (books.error || study.error) return fail();
-  const own = admin ? { data: [] } : await db.from('student_notes').select('book_id,page,body').eq('user_id', uid).order('created_at', { ascending: false });
-  const written = own.data || [];
+  // الملاحظات محفوظة على الجهاز ده بس
+  let written = [];
+  try { written = admin ? [] : JSON.parse(localStorage.getItem(`notes-${uid}`)) || []; } catch {}
   const info = me.data || {}, meta = user.user_metadata;
   const name = info.full_name || meta.full_name || user.email || t('زائر', 'Guest');
   const rows = books.data.map(b => {
@@ -71,9 +72,9 @@
   };
   // كل ملاحظة كارت لوحدها، وبعدها العلامات اللي صفحتها مفيهاش ملاحظات
   const notes = rows.flatMap(r => {
-    const mine = written.filter(n => n.book_id === r.b.id);
-    return [...(r.s?.marks?.pins || []).map(n => noteCard(r, n.page, `★ ${n.body}`)), ...mine.map(n => noteCard(r, n.page, n.body)),
-      ...r.notes.filter(([p]) => !mine.some(n => String(n.page) === p)).map(([p, text]) => noteCard(r, p, own.error ? text : ''))];
+    const mine = written.filter(n => n.book_id === String(r.b.id));
+    return [...mine.map(n => noteCard(r, n.page, n.x != null ? `★ ${n.body}` : n.body)),
+      ...r.notes.filter(([p]) => !mine.some(n => String(n.page) === p)).map(([p, text]) => noteCard(r, p, ''))];
   });
   // ===== لوحة الطالب =====
   let streak = 0;

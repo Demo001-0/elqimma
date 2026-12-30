@@ -1,4 +1,4 @@
-// ملاحظات الطالب: كل ملاحظة صف لوحدها في جدول student_notes
+// ملاحظات الطالب بتتحفظ على الجهاز ده بس (localStorage)، ومش بتتبعت لأي سيرفر
 (async () => {
   const root = document.getElementById('mynotes'), panel = document.getElementById('study'), num = document.getElementById('num');
   const params = new URLSearchParams(location.search), book = params.get('book');
@@ -10,40 +10,46 @@
   if (!session) return root.append(el('p', {}, t('سجّل الدخول لتكتب ملاحظاتك.', 'Sign in to write notes.')));
 
   const current = () => Number(num.value) || Number(params.get('page')) || 1;
-  let notes = [], editing = null, draftPage = null, shown = null;
+  const key = `notes-${session.user.id}`;
+  // بنقرا من جديد قبل كل تعديل عشان تبويب تاني ما يتمسحش شغله
+  const read = () => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } };
+  const write = change => {
+    try { const all = change(read()); localStorage.setItem(key, JSON.stringify(all)); notes = all.filter(n => n.book_id === book); return true; }
+    catch { fail(); return false; }
+  };
+  const insert = note => write(all => [{ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, book_id: book, created_at: new Date().toISOString(), ...note }, ...all]);
+  const update = (id, body) => write(all => all.map(n => n.id === id ? { ...n, body } : n));
+  const remove = id => write(all => all.filter(n => n.id !== id));
+  let notes = read().filter(n => n.book_id === book), editing = null, draftPage = null, shown = null;
 
   const box = el('textarea', { rows: 3, maxLength: 1000, placeholder: t('ملاحظة جديدة', 'New note'), ariaLabel: t('ملاحظة جديدة', 'New note') });
   const add = el('button', { type: 'button', className: 'mn-save' });
   const cancel = el('button', { type: 'button', hidden: true }, t('إلغاء', 'Cancel'));
   const status = el('p', { role: 'status' });
   const list = el('ul', {});
-  root.append(box, el('div', { className: 'mn-row' }, add, cancel), status, list);
+  const heading = el('h3', {});
+  root.append(el('h2', {}, t('ملاحظة جديدة', 'New note')), box, el('div', { className: 'mn-row' }, add, cancel), status, heading, list);
 
   const reset = () => { editing = draftPage = null; box.value = ''; cancel.hidden = true; paint(); };
-  const fail = () => status.textContent = t('لم يتم الحفظ. تأكد من الإنترنت وحاول مرة أخرى.', 'Not saved. Check your connection and try again.');
+  const fail = () => status.textContent = t('لم يتم الحفظ. مساحة المتصفح ممتلئة أو التخزين مقفول.', 'Not saved. Browser storage is full or blocked.');
 
   function card(note) {
     const edit = el('button', { type: 'button' }, t('تعديل', 'Edit'));
     const del = el('button', { type: 'button' }, t('مسح', 'Delete'));
     edit.onclick = () => { editing = note; box.value = note.body; cancel.hidden = false; paint(); box.focus(); };
-    del.onclick = async () => {
+    del.onclick = () => {
       // ضغطة تانية للتأكيد
       if (!del.dataset.sure) {
         del.dataset.sure = 1; del.textContent = t('تأكيد المسح', 'Confirm delete');
         return setTimeout(() => { delete del.dataset.sure; del.textContent = t('مسح', 'Delete'); }, 3000);
       }
-      del.disabled = true;
-      const { error } = await api.from('student_notes').delete().eq('id', note.id);
-      if (error) { del.disabled = false; return fail(); }
-      notes = notes.filter(n => n !== note);
-      if (editing === note) reset(); else paint();
+      if (!remove(note.id)) return;
+      if (editing?.id === note.id) reset(); else paint();
     };
     return el('li', {}, el('p', { dir: 'auto' }, note.body), el('div', { className: 'mn-row' }, edit, del));
   }
 
-  // ملاحظة على مكان في الصفحة: بتتحفظ مع التظليل (study.marks) من غير جداول ولا أعمدة جديدة
-  const loaded = () => typeof study !== 'undefined' && !!study;
-  const pins = () => loaded() ? study.marks.pins || [] : [];
+  const pins = () => notes.filter(n => n.x != null);
   const view = document.getElementById('view');
   const stars = sheet => {
     sheet.querySelectorAll('.pin').forEach(p => p.remove());
@@ -62,20 +68,17 @@
     const del = el('button', { type: 'button', hidden: !note }, t('مسح', 'Delete'));
     const info = el('p', { role: 'status' });
     const box = el('dialog', { className: 'pin-pop' }, text, info, save, close, del);
-    const finish = () => { box.close(); paint(); };
+    const finish = ok => { if (!ok) return info.textContent = status.textContent; box.close(); paint(); };
     box.onkeydown = e => e.stopPropagation();
     box.onclose = () => box.remove();
     close.onclick = () => box.close();
-    const store = list => { study.marks.pins = list; studyStore(); finish(); };
     save.onclick = () => {
       const body = text.value.trim();
       if (!body) return text.focus();
-      if (!loaded()) return info.textContent = t('الكتاب لسه بيحمّل. حاول تاني.', 'The book is still loading. Try again.');
-      if (note) { note.body = body; store(pins()); }
-      else store([...pins(), { ...spot, body }]);
+      finish(note ? update(note.id, body) : insert({ ...spot, body }));
     };
     del.onclick = () => {
-      if (confirm(t('تمسح الملاحظة دي؟', 'Delete this note?'))) store(pins().filter(n => n !== note));
+      if (confirm(t('تمسح الملاحظة دي؟', 'Delete this note?'))) finish(remove(note.id));
     };
     document.body.append(box);
     box.showModal();
@@ -102,17 +105,18 @@
     .observe(view, { subtree: true, childList: true });
 
   const pinButton = el('button', { type: 'button', onclick: () => dispatchEvent(new Event('notes:pin')) }, t('★ ملاحظة على مكان في الصفحة', '★ Note on a spot'));
-  root.prepend(el('div', { className: 'mn-row' }, pinButton));
+  status.before(el('div', { className: 'mn-row mn-spot' }, pinButton));
 
   function paint() {
     allStars();
     shown = current();
     const page = editing?.page || draftPage || shown;
     add.textContent = editing ? t(`احفظ التعديل (صفحة ${page})`, `Save changes (page ${page})`) : t(`احفظ في صفحة ${page}`, `Save to page ${page}`);
-    const here = notes.filter(n => n.page === shown);
+    const here = notes.filter(n => n.page === shown && n.x == null);
     const starred = pins().filter(n => n.page === shown).map(n => el('li', {}, el('p', { dir: 'auto' }, `★ ${n.body}`),
       el('div', { className: 'mn-row' }, el('button', { type: 'button', onclick: () => popup(n) }, t('فتح', 'Open')))));
     const all = [...starred, ...here.map(card)];
+    heading.textContent = t(`ملاحظات صفحة ${shown}`, `Notes on page ${shown}`) + (all.length ? ` (${all.length})` : '');
     list.replaceChildren(...(all.length ? all : [el('li', { className: 'mn-empty' }, t('لا توجد ملاحظات في هذه الصفحة.', 'No notes on this page.'))]));
   }
 
@@ -120,26 +124,15 @@
   box.oninput = () => { if (!editing) { draftPage = box.value ? draftPage || current() : null; paint(); } };
   box.onkeydown = e => e.stopPropagation();
   cancel.onclick = reset;
-  add.onclick = async () => {
+  add.onclick = () => {
     const body = box.value.trim();
     if (!body) return box.focus();
-    add.disabled = true; status.textContent = '';
-    const table = api.from('student_notes');
-    const { data, error } = await (editing ? table.update({ body }).eq('id', editing.id)
-      : table.insert({ book_id: book, page: draftPage || current(), body })).select().single();
-    add.disabled = false;
-    if (error) return fail();
-    if (editing) editing.body = data.body; else notes.unshift(data);
-    reset();
+    status.textContent = '';
+    if (editing ? update(editing.id, body) : insert({ page: draftPage || current(), body })) reset();
   };
 
-  const { data, error } = await api.from('student_notes').select('*').eq('book_id', book).eq('user_id', session.user.id).order('created_at', { ascending: false });
-  if (error) status.textContent = t('تعذّر تحميل ملاحظاتك. حدّث الصفحة.', 'Could not load your notes. Refresh the page.');
-  notes = data || [];
   paint();
-  let ready = loaded();
   setInterval(() => {
-    if (panel.hidden || (current() === shown && ready === loaded())) return;
-    ready = loaded(); paint();
+    if (!panel.hidden && current() !== shown) paint();
   }, 400);
 })();
