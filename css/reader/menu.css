@@ -91,5 +91,6 @@ body.reading button.rm-burger.rm-burger{--ring:var(--gold);width:52px;height:52p
 body.immersive .rm-burger.timing{opacity:.85}
 body.reading button.rm-burger.rm-burger.rest{--ring:#3dff9a}
 /* نخفي شريط التمرير، والقائمة بتفضل تتسحب عادي */
-dialog.rmenu{scrollbar-width:none}
-dialog.rmenu::-webkit-scrollbar{display:none}
+dialog.rmenu,dialog.rmenu *{scrollbar-width:none!important}
+dialog.rmenu::-webkit-scrollbar,dialog.rmenu ::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+dialog.rmenu{overflow-x:hidden;overscroll-behavior:contain}
