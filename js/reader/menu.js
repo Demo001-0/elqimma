@@ -26,7 +26,14 @@ addEventListener('DOMContentLoaded', () => {
   menu.append(box);
   document.body.append(menu);
 
-  const open = () => { menu.showModal(); box.focus(); };
+  const open = () => {
+    menu.showModal();
+    // القائمة بتنبثق من مكان الكورة
+    const b = burger.getBoundingClientRect(), m = menu.getBoundingClientRect();
+    menu.style.setProperty('--bx', `${b.left + b.width / 2 - m.left}px`);
+    menu.style.setProperty('--by', `${b.top + b.height / 2 - m.top}px`);
+    box.focus();
+  };
   burger.onclick = clock.onclick = open;
   floating(burger);
   close.onclick = () => menu.close();
