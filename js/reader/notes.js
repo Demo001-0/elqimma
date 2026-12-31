@@ -96,7 +96,7 @@
       type: 'button', className: 'toc-row',
       onclick: () => { pop.close(); if (n.x != null) showPins(true); go(n.page); }
     }, el('span', { dir: 'auto' }, `${n.x != null ? '★ ' : ''}${n.body}`), el('small', {}, t(`صفحة ${n.page}`, `Page ${n.page}`))));
-    pop.append(head, ...(rows.length ? rows : [el('p', {}, t('لسه مفيش ملاحظات في الكتاب ده.', 'No notes in this book yet.'))]));
+    pop.append(head, ...(rows.length ? rows : [el('p', {}, t('لا يوجد ملحوظات', 'No notes in this book yet.'))]));
     pop.onclick = e => { if (e.target === pop) pop.close(); };
     pop.onkeydown = e => e.stopPropagation();
     pop.onclose = () => pop.remove();
