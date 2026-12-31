@@ -128,15 +128,13 @@ addEventListener('library:ready', async ({ detail: books }) => {
     const recent = [0, 1].map(n => new Date(Date.now() - n * 864e5).toLocaleDateString('en-CA'));
     const days = recent.includes(streak.d) ? streak.n : 0;
     const last = ready.find(i => books[i].id === lastId);
-    const weak = ready.filter(i => i !== last && done(i) < 100).sort((a, b) => done(a) - done(b))[0];
     const hour = new Date().getHours();
     const ring = el('div', 'smart-ring', `${total}%`);
     const acts = el('div', 'smart-acts');
     if (last !== undefined) acts.append(btn('', t(`كمّل ${books[last].title}`, `Continue ${books[last].title}`), () => open(last)));
-    if (weak !== undefined) acts.append(btn('', t(`محتاجة اهتمام: ${books[weak].title}`, `Needs attention: ${books[weak].title}`), () => open(weak)));
     smart = el('div', 'smart', ring, el('div', '',
       el('h2', '', hour < 12 ? t('صباح الخير، يلا نبدأ', 'Good morning') : t('مساء الخير، جاهز للمذاكرة؟', 'Good evening')),
-      el('p', 'smart-streak', days ? t(`أيام المذاكرة المتتالية: ${days}`, `Study streak: ${days} days`) : t('افتح كتاب النهارده وابدأ سلسلة أيامك.', 'Open a book today to start a streak.'))), acts);
+      el('p', 'smart-streak', days ? t(`أيام المذاكرة المتتالية: ${days}`, `Study streak: ${days} days`) : t('افتح كتاب النهارده وابدأ سلسلة أيامك.', 'Open a book today to start a streak.'))), ...(acts.childElementCount ? [acts] : []));
     requestAnimationFrame(() => requestAnimationFrame(() => ring.style.setProperty('--v', total)));
   }
   document.getElementById('msg').textContent = '';
