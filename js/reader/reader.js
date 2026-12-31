@@ -54,7 +54,7 @@ async function fetchPage(n) {
 
 // الصفحة بتتحمّل لما الطالب يقرب منها بس، علشان الباندويدث
 async function load(s) {
-  if (!s.near || s.firstChild || s.busy) return;
+  if (!s.near || s.querySelector('canvas') || s.busy) return;
   s.busy = true;
   const n = +s.dataset.n;
   try {

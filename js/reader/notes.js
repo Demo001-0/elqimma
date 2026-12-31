@@ -53,6 +53,7 @@
   const view = document.getElementById('view');
   const stars = sheet => {
     sheet.querySelectorAll('.pin').forEach(p => p.remove());
+    if (!sheet.querySelector('canvas')) return;   // النجمة بتترسم بعد ما الصفحة تتحمّل
     pins().filter(n => n.page === Number(sheet.dataset.n)).forEach(n => {
       const star = el('button', { type: 'button', className: 'pin', title: n.body, ariaLabel: t('ملاحظة', 'Note') }, '★');
       star.style.left = `${n.x / 10}%`; star.style.top = `${n.y / 10}%`;
