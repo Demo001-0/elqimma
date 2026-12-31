@@ -12,7 +12,8 @@ addEventListener('DOMContentLoaded', () => {
   const burger = make('button', { type: 'button', className: 'rm-burger', innerHTML: icon('M4 7h16M4 12h16M4 17h16') });
   burger.setAttribute('aria-label', t('القائمة', 'Menu'));
   const clock = make('button', { type: 'button', className: 'rm-clock', hidden: true });   // عدّاد المؤقّت وهو شغال
-  header.append(clock, burger);
+  header.append(clock);
+  document.body.append(burger);   // كورة عايمة برّه الهيدر
 
   const menu = make('dialog', { className: 'rmenu' });
   const box = make('div', { className: 'rm-box', tabIndex: -1 });
@@ -27,6 +28,7 @@ addEventListener('DOMContentLoaded', () => {
 
   const open = () => { menu.showModal(); box.focus(); };
   burger.onclick = clock.onclick = open;
+  floating(burger);
   close.onclick = () => menu.close();
   // لمسة برّه القائمة تقفلها، وأي أداة بتقفلها ماعدا التكبير والوضع علشان تشوف النتيجة وتكمّل
   menu.addEventListener('click', e => {
@@ -120,6 +122,52 @@ addEventListener('DOMContentLoaded', () => {
     paint();
   });
 });
+
+// كورة القائمة: بتتسحب بالماوس أو بالصباع، ومكانها بيتحفظ
+function floating(ball) {
+  const KEY = 'menu-ball', GAP = 8;
+  const clamp = (v, max) => Math.max(GAP, Math.min(max - GAP, v));
+  const maxX = () => document.documentElement.clientWidth - ball.offsetWidth;
+  const maxY = () => innerHeight - ball.offsetHeight;
+  // المكان نسبة من الشاشة (0 لـ 1)، علشان يفضل جوه لو المقاس اتغير
+  let pos = { x: 1, y: .65 }, start = null, moved = false;
+  try {
+    const p = JSON.parse(localStorage.getItem(KEY));
+    if (Number.isFinite(p?.x) && Number.isFinite(p?.y)) pos = p;
+  } catch {}
+  const place = (x, y) => { ball.style.left = `${clamp(x, maxX())}px`; ball.style.top = `${clamp(y, maxY())}px`; };
+  const restore = () => place(pos.x * maxX(), pos.y * maxY());
+
+  ball.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    start = { x: e.clientX, y: e.clientY, left: ball.offsetLeft, top: ball.offsetTop };
+    moved = false;
+    ball.setPointerCapture(e.pointerId);
+  });
+  ball.addEventListener('pointermove', e => {
+    if (!start) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!moved && Math.hypot(dx, dy) < 6) return;   // هزة صغيرة تتحسب ضغطة
+    moved = true;
+    ball.classList.add('dragging');
+    place(start.left + dx, start.top + dy);
+  });
+  const drop = () => {
+    if (!start) return;
+    start = null;
+    ball.classList.remove('dragging');
+    if (!moved) return;
+    pos = { x: ball.offsetLeft / maxX(), y: ball.offsetTop / maxY() };
+    try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch {}
+  };
+  ball.addEventListener('pointerup', drop);
+  ball.addEventListener('pointercancel', drop);
+  // بعد السحب ما تفتحش القائمة (الضغط بالكيبورد detail بتاعه صفر)
+  const open = ball.onclick;
+  ball.onclick = e => { if (!(moved && e.detail)) open(e); };
+  addEventListener('resize', restore);
+  restore();
+}
 
 // الشاشة ما تطفيش طول ما الكتاب مفتوح
 (() => {

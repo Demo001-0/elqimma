@@ -75,7 +75,7 @@
     const chip = el('button', 'rm-goalchip');
     chip.type = 'button';
     chip.onclick = () => burger.click();
-    burger.before(chip);
+    document.querySelector('body.reading > header').append(chip);
 
     function paint(s) {
       const n = s.pages.length;

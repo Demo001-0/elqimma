@@ -6,7 +6,9 @@
 :root body.reading.immersive>header{translate:0 calc(-100% - 24px - env(safe-area-inset-top))}
 :root body.reading .pg{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
 .rm-burger,.rm-clock{display:grid;place-items:center;flex:none;height:38px;padding:0;border:0;background:none;color:var(--gold)}
-.rm-burger{width:38px}
+.rm-burger{position:fixed;z-index:20;width:52px;height:52px;border-radius:50%!important;border:1px solid var(--gold);background:color-mix(in srgb,var(--surface) 88%,#0000);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px var(--shadow);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:scale .15s,opacity .3s}
+.rm-burger.dragging{cursor:grabbing;scale:1.12}
+body.immersive .rm-burger{opacity:.55}
 .rm-clock{padding:0 6px;font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums}
 .rm-clock[hidden]{display:none}
 
