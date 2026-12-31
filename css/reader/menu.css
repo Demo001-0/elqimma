@@ -15,12 +15,12 @@ body.immersive .rm-burger{opacity:.55}
 /* القائمة الجانبية */
 dialog.rmenu{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);max-width:none;height:100%;max-height:100dvh;margin:0 0 0 auto;padding:0;border:0;background:var(--surface);color:var(--text)}
 dialog.rmenu::backdrop{background:#000a}
-dialog.rmenu[open]{animation:rm-in .5s cubic-bezier(.3,.7,.2,1)}
+dialog.rmenu[open]{transform-origin:var(--bx) var(--by);animation:rm-in .45s cubic-bezier(.34,1.3,.64,1)}
 dialog.rmenu[open] :is(.rm-list>*,.rm-game){animation:rm-item .35s .12s ease-out backwards}
 dialog.rmenu[open] .rm-list>:nth-child(2){animation-delay:.16s}
 dialog.rmenu[open] .rm-list>:nth-child(3){animation-delay:.2s}
 dialog.rmenu[open] .rm-list>:nth-child(n+4){animation-delay:.24s}
-@keyframes rm-in{from{clip-path:circle(26px at var(--bx) var(--by))}to{clip-path:circle(200vmax at var(--bx) var(--by))}}
+@keyframes rm-in{from{scale:.05;opacity:0;border-radius:50%}60%{opacity:1}}
 @keyframes rm-item{from{opacity:0;translate:0 14px}}
 .rm-box{min-height:100%;padding:calc(16px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));outline:0}
 .rm-top{display:flex;justify-content:space-between;align-items:center;padding:0 10px 12px}
@@ -79,7 +79,7 @@ dialog.toc .toc-row{display:flex;justify-content:space-between;align-items:cente
   .rm-box{padding:16px 12px 20px}
 }
 /* دايرة القائمة: شكل بسيط. --ring لون حلقة المؤقّت */
-body.reading button.rm-burger.rm-burger{--ring:var(--gold);width:52px;height:52px;border-radius:50%!important;border:1px solid var(--line);background:var(--surface);color:var(--gold);box-shadow:0 6px 16px var(--shadow);animation:rm-pop .6s .3s cubic-bezier(.34,1.56,.64,1) backwards}
+body.reading button.rm-burger.rm-burger{--ring:var(--gold);width:52px;height:52px;border-radius:50%!important;border:1px solid color-mix(in srgb,var(--gold) 40%,#0000);background:color-mix(in srgb,var(--surface) 30%,#0000);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:var(--gold);box-shadow:none;animation:rm-pop .6s .3s cubic-bezier(.34,1.56,.64,1) backwards}
 @media(prefers-reduced-motion:reduce){body.reading button.rm-burger.rm-burger{animation:none}}
 /* مؤقّت التركيز جوه الدايرة: الوقت في النص وحواليه حلقة بتقل */
 .rm-burger.timing svg{display:none}
@@ -90,3 +90,6 @@ body.reading button.rm-burger.rm-burger{--ring:var(--gold);width:52px;height:52p
 @keyframes rm-blink{to{opacity:.3}}
 body.immersive .rm-burger.timing{opacity:.85}
 body.reading button.rm-burger.rm-burger.rest{--ring:#3dff9a}
+/* نخفي شريط التمرير، والقائمة بتفضل تتسحب عادي */
+dialog.rmenu{scrollbar-width:none}
+dialog.rmenu::-webkit-scrollbar{display:none}
