@@ -94,3 +94,10 @@ body.reading button.rm-burger.rm-burger.rest{--ring:#3dff9a}
 dialog.rmenu,dialog.rmenu *{scrollbar-width:none!important}
 dialog.rmenu::-webkit-scrollbar,dialog.rmenu ::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 dialog.rmenu{overflow-x:hidden;overscroll-behavior:contain}
+/* دايرة كاملة: ستايل الزراير العام فيه #id فلازم selector أقوى منه */
+body.reading button#menu-ball{border-radius:50%!important}
+/* وقت المؤقّت: خلفية غامقة علشان الرقم الأبيض يبان فوق الصفحات البيضا */
+body.reading button#menu-ball.timing{--ring:#6fb2ff;background:#0f1826e6;border-color:#ffffff33;box-shadow:0 4px 12px #0005}
+body.reading button#menu-ball.timing.rest{--ring:#3dff9a}
+#menu-ball.timing::before{background:conic-gradient(var(--ring) calc(var(--p,1)*1turn),#ffffff33 0)}
+#menu-ball.timing::after{color:#fff}

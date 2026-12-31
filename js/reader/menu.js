@@ -33,6 +33,7 @@ addEventListener('DOMContentLoaded', () => {
     box.focus();
   };
   burger.onclick = open;
+  burger.id = 'menu-ball';
   floating(burger);
   close.onclick = () => menu.close();
   // لمسة برّه القائمة تقفلها، وأي أداة بتقفلها ماعدا التكبير والوضع علشان تشوف النتيجة وتكمّل
@@ -50,6 +51,7 @@ addEventListener('DOMContentLoaded', () => {
 
   const stop = item(el('stop'), t('توقفت هنا', 'Stopped here'));
   const notes = item(el('notes'), t('الملاحظات والعلامات', 'Notes and bookmarks'), 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3');
+  notes.hidden = true;   // شيلناه من القائمة؛ لإرجاعه امسح السطر ده
   const full = item(el('full'), t('ملء الشاشة', 'Full screen'), 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
   document.addEventListener('fullscreenchange', () => {
     full.dataset.label = document.fullscreenElement ? t('الخروج من ملء الشاشة', 'Exit full screen') : t('ملء الشاشة', 'Full screen');
@@ -99,6 +101,15 @@ addEventListener('DOMContentLoaded', () => {
     const fabs = pen.parentNode;
     (el('tocbtn') ? el('tocbtn').after.bind(el('tocbtn')) : tools.prepend.bind(tools))(item(pen, t('قلم التظليل', 'Highlighter')), item(timer, ''));
 
+
+    const pin = make('button', { type: 'button' });
+    pin.onclick = () => dispatchEvent(new Event('notes:pin'));
+    el('notes').after(item(pin, t('ملاحظة على مكان', 'Note on a spot'), 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z'));
+
+    // قائمة كل الملاحظات (بتترسم في notes.js)
+    const all = make('button', { type: 'button' });
+    all.onclick = () => dispatchEvent(new Event('notes:list'));
+    pin.after(item(all, t('ملحوظاتي', 'My notes'), 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'));
 
     el('ink-clear').remove();
     pen.after(

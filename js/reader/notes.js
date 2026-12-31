@@ -87,6 +87,23 @@
     text.focus();
   }
 
+  // كل ملاحظات الكتاب مرتبة بالصفحة، والضغطة بتودّيك للصفحة
+  addEventListener('notes:list', () => {
+    const pop = el('dialog', { className: 'toc notes-list' });
+    const head = el('div', { className: 'rm-top' }, el('b', {}, t('ملحوظاتي', 'My notes')),
+      el('button', { type: 'button', className: 'rm-close', ariaLabel: t('إغلاق', 'Close'), onclick: () => pop.close() }, '✕'));
+    const rows = [...notes].sort((a, b) => a.page - b.page).map(n => el('button', {
+      type: 'button', className: 'toc-row',
+      onclick: () => { pop.close(); if (n.x != null) showPins(true); go(n.page); }
+    }, el('span', { dir: 'auto' }, `${n.x != null ? '★ ' : ''}${n.body}`), el('small', {}, t(`صفحة ${n.page}`, `Page ${n.page}`))));
+    pop.append(head, ...(rows.length ? rows : [el('p', {}, t('لسه مفيش ملاحظات في الكتاب ده.', 'No notes in this book yet.'))]));
+    pop.onclick = e => { if (e.target === pop) pop.close(); };
+    pop.onkeydown = e => e.stopPropagation();
+    pop.onclose = () => pop.remove();
+    document.body.append(pop);
+    pop.showModal();
+  });
+
   const pinning = on => document.body.classList.toggle('pinning', on);
   addEventListener('notes:pin', () => {
     if (document.body.classList.contains('pen')) document.getElementById('pen')?.click();

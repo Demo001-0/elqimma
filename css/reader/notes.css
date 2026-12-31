@@ -40,3 +40,7 @@ body.pinning #view .pg{cursor:crosshair}
 #study .stats b{color:var(--text)}
 #study>h2{margin:8px 0 0}
 #saved:empty{display:none}
+/* قائمة كل الملاحظات */
+.notes-list .toc-row span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:var(--text)}
+.notes-list .toc-row small{flex:none}
+.notes-list p{text-align:center;color:var(--muted)}
