@@ -78,18 +78,15 @@ dialog.toc .toc-row{display:flex;justify-content:space-between;align-items:cente
   dialog.rmenu{inset:0;width:calc(100% - 20px);height:calc(100% - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none;margin:auto;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 60px #000a}
   .rm-box{padding:16px 12px 20px}
 }
-/* شكل الكورة زي AssistiveTouch بتاع الأيفون، بنيون. غيّر --neon لو عايز لون تاني */
-.rm-burger{--neon:#22e5ff;width:58px;height:58px;border-radius:18px!important;border:2px solid var(--neon);background:#0b1220cc;box-shadow:0 0 6px var(--neon),0 0 18px var(--neon),0 0 34px color-mix(in srgb,var(--neon) 45%,#0000),inset 0 0 12px color-mix(in srgb,var(--neon) 55%,#0000);animation:rm-pop .6s .3s cubic-bezier(.34,1.56,.64,1) backwards,rm-neon 2.4s 1s ease-in-out infinite alternate}
-.rm-burger svg{display:none}
-.rm-burger::before,.rm-burger::after{content:"";grid-area:1/1;border-radius:50%;pointer-events:none}
-/* الحلقات اللي جوه */
-.rm-burger::before{width:38px;height:38px;background:radial-gradient(circle,#0000 56%,#ffffff33 58% 76%,#ffffff1a 78% 100%)}
-.rm-burger::after{width:22px;height:22px;background:#fff;box-shadow:0 0 8px #fff,0 0 14px var(--neon)}
-@keyframes rm-neon{to{box-shadow:0 0 10px var(--neon),0 0 28px var(--neon),0 0 52px color-mix(in srgb,var(--neon) 55%,#0000),inset 0 0 18px color-mix(in srgb,var(--neon) 70%,#0000)}}
-@media(prefers-reduced-motion:reduce){.rm-burger{animation:none}}
-/* مؤقّت التركيز جوه الدايرة وهو شغال */
-.rm-burger.timing::before{width:48px;height:48px;background:none;border:2px solid #ffffff33}
-.rm-burger.timing::after{content:attr(data-time);width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:#fff;font:800 .8rem/1 Alexandria,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;text-shadow:0 0 8px var(--neon)}
+/* دايرة القائمة: شكل بسيط. --ring لون حلقة المؤقّت */
+body.reading button.rm-burger.rm-burger{--ring:var(--gold);width:52px;height:52px;border-radius:50%!important;border:1px solid var(--line);background:var(--surface);color:var(--gold);box-shadow:0 6px 16px var(--shadow);animation:rm-pop .6s .3s cubic-bezier(.34,1.56,.64,1) backwards}
+@media(prefers-reduced-motion:reduce){body.reading button.rm-burger.rm-burger{animation:none}}
+/* مؤقّت التركيز جوه الدايرة: الوقت في النص وحواليه حلقة بتقل */
+.rm-burger.timing svg{display:none}
+.rm-burger.timing::before,.rm-burger.timing::after{grid-area:1/1;pointer-events:none}
+.rm-burger.timing::before{content:"";width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--ring) calc(var(--p,1)*1turn),var(--line) 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px))}
+.rm-burger.timing::after{content:attr(data-time);color:var(--text);font:800 .75rem/1 Alexandria,sans-serif;font-variant-numeric:tabular-nums;direction:ltr}
 .rm-burger.timing.paused::after{animation:rm-blink 1s steps(2,jump-none) infinite}
 @keyframes rm-blink{to{opacity:.3}}
 body.immersive .rm-burger.timing{opacity:.85}
+body.reading button.rm-burger.rm-burger.rest{--ring:#3dff9a}

@@ -1,4 +1,4 @@
-// ملاحظات الطالب بتتحفظ على الجهاز ده بس (localStorage)، ومش بتتبعت لأي سيرفر
+// ملاحظات الطالب بتتحفظ على الجهاز وبتتزامن مع حسابه (js/shared/notes-sync.js)
 (async () => {
   const root = document.getElementById('mynotes'), panel = document.getElementById('study'), num = document.getElementById('num');
   const params = new URLSearchParams(location.search), book = params.get('book');
@@ -14,13 +14,14 @@
   // بنقرا من جديد قبل كل تعديل عشان تبويب تاني ما يتمسحش شغله
   const read = () => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; } };
   const write = change => {
-    try { const all = change(read()); localStorage.setItem(key, JSON.stringify(all)); notes = all.filter(n => n.book_id === book); return true; }
+    try { const all = change(read()); localStorage.setItem(key, JSON.stringify(all)); notes = mine(all); sync(); return true; }
     catch { fail(); return false; }
   };
+  const mine = all => all.filter(n => n.book_id === book && !n.deleted);
   const insert = note => write(all => [{ id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, book_id: book, created_at: new Date().toISOString(), ...note }, ...all]);
-  const update = (id, body) => write(all => all.map(n => n.id === id ? { ...n, body } : n));
-  const remove = id => write(all => all.filter(n => n.id !== id));
-  let notes = read().filter(n => n.book_id === book), editing = null, draftPage = null, shown = null;
+  const update = (id, body) => write(all => all.map(n => n.id === id ? { ...n, body, synced: false } : n));
+  const remove = id => write(all => all.map(n => n.id === id ? { ...n, deleted: true } : n));
+  let notes = mine(read()), editing = null, draftPage = null, shown = null;
 
   const box = el('textarea', { rows: 3, maxLength: 1000, placeholder: t('ملاحظة جديدة', 'New note'), ariaLabel: t('ملاحظة جديدة', 'New note') });
   const add = el('button', { type: 'button', className: 'mn-save' });
@@ -153,7 +154,19 @@
     if (editing ? update(editing.id, body) : insert({ page: draftPage || current(), body })) reset();
   };
 
+  // بعد المزامنة نعيد رسم القائمة والنجوم
+  async function sync() {
+    const ok = await window.syncNotes(api, session.user.id);
+    notes = mine(read());
+    paint();
+    status.textContent = ok ? t('ملاحظاتك محفوظة في حسابك.', 'Your notes are saved to your account.')
+      : t('محفوظة على الجهاز، وهتترفع لحسابك لما الاتصال يرجع.', 'Saved on this device. It will upload when you reconnect.');
+  }
+  addEventListener('online', sync);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+
   paint();
+  sync();
   setInterval(() => {
     if (!panel.hidden && current() !== shown) paint();
   }, 400);

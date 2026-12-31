@@ -14,6 +14,13 @@ begin
     created_at timestamptz not null default now())', t);
 end $$;
 
+-- أعمدة المزامنة: مكان النجمة، ورقم الملاحظة على جهاز الطالب
+alter table public.student_notes
+  add column if not exists x int check (x between 0 and 1000),
+  add column if not exists y int check (y between 0 and 1000),
+  add column if not exists client_id text not null default gen_random_uuid()::text;
+create unique index if not exists student_notes_client on public.student_notes (user_id, client_id);
+
 create index if not exists student_notes_user on public.student_notes (user_id, book_id);
 alter table public.student_notes enable row level security;
 drop policy if exists "own notes" on public.student_notes;

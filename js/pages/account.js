@@ -28,9 +28,10 @@
     db.from('opens').select('book_id,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(1000)
   ]);
   if (books.error || study.error) return fail();
-  // الملاحظات محفوظة على الجهاز ده بس
+  // نجيب ملاحظات الحساب الأول، ولو مفيش نت نعرض اللي على الجهاز
+  if (!admin) await window.syncNotes(db, uid);
   let written = [];
-  try { written = admin ? [] : JSON.parse(localStorage.getItem(`notes-${uid}`)) || []; } catch {}
+  try { written = admin ? [] : (JSON.parse(localStorage.getItem(`notes-${uid}`)) || []).filter(n => !n.deleted); } catch {}
   const info = me.data || {}, meta = user.user_metadata;
   const name = info.full_name || meta.full_name || user.email || t('زائر', 'Guest');
   const rows = books.data.map(b => {

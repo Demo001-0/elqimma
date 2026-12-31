@@ -120,6 +120,8 @@ addEventListener('DOMContentLoaded', () => {
       burger.classList.toggle('timing', on);
       burger.classList.toggle('paused', on && timer.classList.contains('paused'));
       burger.dataset.time = on ? timer.textContent : '';
+      burger.classList.toggle('rest', on && timer.classList.contains('rest'));
+      burger.style.setProperty('--p', timer.dataset.progress || 1);
       burger.setAttribute('aria-label', on ? `${t('القائمة، المؤقّت', 'Menu, timer')} ${timer.textContent}` : t('القائمة', 'Menu'));
     };
     new MutationObserver(paint).observe(timer, { childList: true, characterData: true, subtree: true, attributeFilter: ['class'] });

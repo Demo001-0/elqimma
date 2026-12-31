@@ -132,11 +132,13 @@ addEventListener('reader:ready', () => {
   let end = 0, left = 0, resting = false, tick;   // left: الباقي وهو واقف مؤقتًا
   const reset = button('focus-reset', '✕', 'إنهاء المؤقّت');
   reset.hidden = true;
-  const stop = () => { clearInterval(tick); end = left = 0; resting = false; reset.hidden = true; timer.innerHTML = clockIcon; timer.classList.remove('on', 'paused'); };
+  const stop = () => { clearInterval(tick); end = left = 0; resting = false; reset.hidden = true; timer.innerHTML = clockIcon; timer.classList.remove('on', 'paused', 'rest'); };
   const pause = () => { left = Math.max(1000, end - Date.now()); clearInterval(tick); end = 0; timer.classList.add('paused'); };
   const start = minutes => { end = Date.now() + minutes * 60000; left = 0; reset.hidden = false; clearInterval(tick); tick = setInterval(paint, 1000); timer.classList.remove('paused'); timer.classList.add('on'); paint(); };
   function paint() {
     const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    timer.dataset.progress = left / ((resting ? 5 : 30) * 60);   // الباقي من 1 لـ 0
+    timer.classList.toggle('rest', resting);
     timer.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
     if (left) return;
     if (resting) { stop(); return toast('انتهت الاستراحة، هيا نتابع.'); }
