@@ -11,8 +11,6 @@ addEventListener('DOMContentLoaded', () => {
 
   const burger = make('button', { type: 'button', className: 'rm-burger', innerHTML: icon('M4 7h16M4 12h16M4 17h16') });
   burger.setAttribute('aria-label', t('القائمة', 'Menu'));
-  const clock = make('button', { type: 'button', className: 'rm-clock', hidden: true });   // عدّاد المؤقّت وهو شغال
-  header.append(clock);
   document.body.append(burger);   // كورة عايمة برّه الهيدر
 
   const menu = make('dialog', { className: 'rmenu' });
@@ -34,7 +32,7 @@ addEventListener('DOMContentLoaded', () => {
     menu.style.setProperty('--by', `${b.top + b.height / 2 - m.top}px`);
     box.focus();
   };
-  burger.onclick = clock.onclick = open;
+  burger.onclick = open;
   floating(burger);
   close.onclick = () => menu.close();
   // لمسة برّه القائمة تقفلها، وأي أداة بتقفلها ماعدا التكبير والوضع علشان تشوف النتيجة وتكمّل
@@ -101,9 +99,6 @@ addEventListener('DOMContentLoaded', () => {
     const fabs = pen.parentNode;
     (el('tocbtn') ? el('tocbtn').after.bind(el('tocbtn')) : tools.prepend.bind(tools))(item(pen, t('قلم التظليل', 'Highlighter')), item(timer, ''));
 
-    const pin = make('button', { type: 'button' });
-    pin.onclick = () => dispatchEvent(new Event('notes:pin'));
-    el('notes').after(item(pin, t('ملاحظة على مكان', 'Note on a spot'), 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z'));
 
     el('ink-clear').remove();
     pen.after(
@@ -122,8 +117,10 @@ addEventListener('DOMContentLoaded', () => {
       const on = timer.classList.contains('on');
       timer.dataset.label = on ? (timer.classList.contains('paused') ? t('استئناف المؤقّت', 'Resume the timer') : t('إيقاف مؤقت', 'Pause the timer')) : t('مؤقّت التركيز', 'Focus timer');
       timer.setAttribute('aria-label', timer.dataset.label);
-      clock.hidden = !on;
-      clock.textContent = on ? timer.textContent : '';
+      burger.classList.toggle('timing', on);
+      burger.classList.toggle('paused', on && timer.classList.contains('paused'));
+      burger.dataset.time = on ? timer.textContent : '';
+      burger.setAttribute('aria-label', on ? `${t('القائمة، المؤقّت', 'Menu, timer')} ${timer.textContent}` : t('القائمة', 'Menu'));
     };
     new MutationObserver(paint).observe(timer, { childList: true, characterData: true, subtree: true, attributeFilter: ['class'] });
     paint();
