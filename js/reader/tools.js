@@ -4,7 +4,9 @@ addEventListener('reader:ready', () => {
   const view = document.getElementById('view'), NS = 'http://www.w3.org/2000/svg';
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
   const toast = text => window.qimma?.toast(text);
-  const colors = ['#ffd21f', '#2fd475', '#ff5ca8'];
+  // الألوان الجديدة في الآخر: التظليل المحفوظ بيتسجّل برقم اللون
+  const colors = ['#ffd21f', '#2fd475', '#ff5ca8', '#35b6ff', '#ff8a1f', '#a66bff'];
+  const names = ['أصفر', 'أخضر', 'وردي', 'أزرق', 'برتقالي', 'بنفسجي'];
   let color = 0, erasing = false;
   const past = [];   // حالة الصفحة قبل كل خطوة، علشان «تراجع»
   const keep = n => past.push([n, [...(study.marks.ink[n] || [])]]);
@@ -92,16 +94,29 @@ addEventListener('reader:ready', () => {
   const undo = button('undo', '↶', 'تراجع عن آخر خطوة');
   const eraser = button('eraser', '', 'ممحاة');
   eraser.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12M4 15l9-10 7 6-8 9H8zM9 10l7 6"/></svg>';
-  const setEraser = on => { erasing = on; eraser.setAttribute('aria-pressed', on); };
+  const palette = make('div', { className: 'inks' });
+  box.append(palette);
+  const swatches = colors.map((value, i) => {
+    const b = make('button', { type: 'button', title: names[i] });
+    b.setAttribute('aria-label', `لون ${names[i]}`);
+    b.style.setProperty('--ink', value);
+    b.onclick = () => { color = i; setEraser(false); };
+    palette.append(b);
+    return b;
+  });
+  // يا لون متعلّم يا الممحاة، علشان تبان إنت شغال بإيه
+  const setEraser = on => {
+    erasing = on;
+    eraser.setAttribute('aria-pressed', on);
+    swatches.forEach((b, i) => b.setAttribute('aria-pressed', !on && i === color));
+  };
   eraser.onclick = () => { setEraser(!erasing); if (erasing) toast('مرّر على التظليل اللي عايز تمسحه.'); };
-  const dot = button('ink-color', '●', 'تغيير لون القلم');
+  setEraser(false);
   const pen = button('pen', '', 'قلم التظليل');
   pen.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/></svg>';
   const timer = button('focus', '', 'مؤقّت التركيز');
   const clockIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-12v4l3 2M9 2h6"/></svg>';
   timer.innerHTML = clockIcon;
-  dot.style.color = colors[0];
-  dot.onclick = () => { setEraser(false); color = (color + 1) % colors.length; dot.style.color = colors[color]; };
   pen.onclick = () => {
     const on = document.body.classList.toggle('pen');
     pen.setAttribute('aria-pressed', on);

@@ -1,11 +1,11 @@
 .ink{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .ink polyline{fill:none;stroke-width:18;stroke-opacity:.38;stroke-linecap:round;stroke-linejoin:round}
 body.pen .ink{pointer-events:auto;touch-action:none;cursor:crosshair}
-.fabs{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:5;display:grid;gap:8px;transition:translate .3s}
-.fabs button{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.15rem;box-shadow:0 8px 20px var(--shadow);cursor:pointer}
-.fabs :is(#pen,#eraser)[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
-.fabs #focus.on{font-size:.75rem;font-weight:800;border-color:var(--gold);color:var(--gold)}
-body:not(.pen) .fabs :is(#undo,#ink-color){display:none}
-body.immersive .fabs{translate:-80px 0}
+.fabs{position:fixed;left:50%;translate:-50% 0;bottom:calc(150px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100% - 16px);padding:10px;border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:0 8px 24px var(--shadow)}
+.fabs button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.15rem;cursor:pointer}
+.fabs .inks{order:-1;display:flex;justify-content:center;gap:10px;width:100%;padding:3px 0}
+body .fabs .inks button{width:34px;height:34px;min-height:0;border:2px solid var(--surface);background:var(--ink)}
+body .fabs .inks button[aria-pressed=true]{box-shadow:0 0 0 3px var(--text)}
+.fabs #eraser[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
 /* الزائر: قراءة فقط */
 body.guest :is(#stop,#notes,#paperbtn,#study,.fabs){display:none!important}
