@@ -105,6 +105,27 @@
   if (view) new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(x => x.nodeName === 'CANVAS' && stars(x.parentNode))))
     .observe(view, { subtree: true, childList: true });
 
+  // زرار العين في الهيدر: بيخفي النجوم ويظهرها، والاختيار بيتحفظ على الجهاز
+  const eye = el('button', { type: 'button', className: 'pins-toggle' });
+  eye.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/><path class="slash" d="M4 4l16 16"/></svg>';
+  const showPins = (on, save = true) => {
+    document.body.classList.toggle('hide-pins', !on);
+    eye.setAttribute('aria-pressed', String(on));
+    eye.title = on ? t('إخفاء النجوم', 'Hide stars') : t('إظهار النجوم', 'Show stars');
+    eye.setAttribute('aria-label', eye.title);
+    if (save) try { localStorage.setItem('pins-hidden', on ? '' : '1'); } catch {}
+  };
+  let hidden = false;
+  try { hidden = localStorage.getItem('pins-hidden') === '1'; } catch {}
+  showPins(!hidden, false);
+  eye.onclick = () => {
+    showPins(document.body.classList.contains('hide-pins'));
+    window.qimma?.toast(eye.getAttribute('aria-pressed') === 'true' ? t('النجوم ظاهرة.', 'Stars shown.') : t('النجوم مخفية.', 'Stars hidden.'));
+  };
+  document.querySelector('body.reading > header h1')?.after(eye);
+  // لو بيضيف ملاحظة جديدة نظهر النجوم، علشان يشوف اللي كتبها
+  addEventListener('notes:pin', () => showPins(true));
+
   const pinButton = el('button', { type: 'button', onclick: () => dispatchEvent(new Event('notes:pin')) }, t('★ ملاحظة على مكان في الصفحة', '★ Note on a spot'));
   status.before(el('div', { className: 'mn-row mn-spot' }, pinButton));
 

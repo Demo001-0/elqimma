@@ -96,8 +96,8 @@ addEventListener('DOMContentLoaded', () => {
     pin.onclick = () => dispatchEvent(new Event('notes:pin'));
     el('notes').after(item(pin, t('ملاحظة على مكان', 'Note on a spot'), 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z'));
 
+    el('ink-clear').remove();
     pen.after(
-      item(el('ink-clear'), t('مسح آخر تظليل', 'Remove last highlight'), 'M8 20h12M4 15l9-10 7 6-8 9H8zM9 10l7 6'),
       item(el('ink-clear-all'), t('مسح تظليل الكتاب كله', 'Erase all highlights in the book'), 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'));
 
     // وإنت بتظلّل: التراجع واللون وزرار إنهاء بيفضلوا جنب الصفحة

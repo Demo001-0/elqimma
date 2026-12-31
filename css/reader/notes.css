@@ -17,6 +17,15 @@
 #mynotes .mn-empty{border-style:dashed;font-size:.875rem}
 .pin{position:absolute;z-index:3;translate:-50% -50%;width:34px;height:34px;padding:0;border:0;background:none;color:#ffb300;font-size:28px;line-height:1;text-shadow:0 0 3px #000,0 1px 4px #0008;cursor:pointer}
 body.pen .pin{pointer-events:none}
+body.hide-pins .pin{display:none}
+/* زرار إظهار النجوم في الهيدر */
+.pins-toggle{display:grid;place-items:center;flex:none;width:36px;height:32px;padding:0;border:1px solid var(--gold);border-radius:12px 4px;background:color-mix(in srgb,var(--gold) 16%,#0000);color:var(--gold);cursor:pointer;transition:background .25s,border-color .25s,scale .15s}
+.pins-toggle:active{scale:.9}
+.pins-toggle svg{width:19px;height:19px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.pins-toggle .slash{display:none}
+.pins-toggle[aria-pressed=false]{border-color:var(--line);background:none}
+.pins-toggle[aria-pressed=false] svg{fill:none}
+.pins-toggle[aria-pressed=false] .slash{display:block}
 body.pinning #view .pg{cursor:crosshair}
 .pin-pop{box-sizing:border-box;width:min(92vw,420px);padding:16px;border:2px solid #c9a24b;border-radius:14px;background:var(--surface);color:var(--text)}
 .pin-pop::backdrop{background:#0009}
